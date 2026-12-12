@@ -59,6 +59,14 @@ describe('formatEpicFreeGame', () => {
     const el = { title: 'X', productSlug: 'x' } as any;
     expect(formatEpicFreeGame(el, false).img).toBe('/icon/128.png');
   });
+
+  // Epic often sends the title as the description (its mystery games always);
+  // the card would show the title twice.
+  it('drops a description that only repeats the title', () => {
+    expect(formatEpicFreeGame({ title: 'Mystery Game 2', productSlug: 'm', description: 'Mystery Game 2' } as any, false).description).toBe('');
+    expect(formatEpicFreeGame({ title: 'Mystery Game 2', productSlug: 'm', description: ' mystery game 2 ' } as any, false).description).toBe('');
+    expect(formatEpicFreeGame({ title: 'T', productSlug: 't', description: 'A real blurb' } as any, false).description).toBe('A real blurb');
+  });
 });
 
 describe('withEpicEnglishLocale', () => {

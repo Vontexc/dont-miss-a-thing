@@ -172,11 +172,17 @@ export function formatEpicFreeGame(game: EpicElement, future: boolean): FreeGame
         game.keyImages?.find((img: EpicKeyImage) => img.type === "Thumbnail")?.url ||
         game.keyImages?.[0]?.url ||
         "/icon/128.png",
-    description: game.description ?? "",
+    // Epic often sends the title again (mystery games always): nothing to add.
+    description: isTitleOnly(game.description, game.title) ? "" : game.description ?? "",
     startDate: new Date(promo.startDate ?? 0).toISOString(),
     endDate: new Date(promo.endDate ?? 0).toISOString(),
     future,
   };
+}
+
+function isTitleOnly(description: string | undefined, title: string | undefined): boolean {
+  const normalize = (text: string | undefined) => (text ?? "").trim().toLocaleLowerCase();
+  return normalize(description) === normalize(title);
 }
 
 // Whether the claim tab's page is an iOS giveaway the background listed (see
