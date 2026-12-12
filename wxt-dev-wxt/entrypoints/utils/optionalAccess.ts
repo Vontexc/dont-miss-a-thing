@@ -8,47 +8,16 @@
 // must stay free of runtime imports (no `browser`, no `@/` alias): the browser
 // APIs are passed in by the caller instead.
 
-// Amazon sends a visitor from luna.amazon.com to their country's Luna site,
-// by IP (a French one lands on luna.amazon.fr; confirmed Nov 2026). These are
-// the sites that answered a foreign IP with that geo redirect (`?g=s`).
-export const LUNA_REGIONAL_HOSTS = [
-  "luna.amazon.fr", "luna.amazon.de", "luna.amazon.co.uk", "luna.amazon.it", "luna.amazon.es",
-  "luna.amazon.ca", "luna.amazon.nl", "luna.amazon.com.be", "luna.amazon.pl", "luna.amazon.se",
-] as const;
-
-export type LunaRegionalHost = typeof LUNA_REGIONAL_HOSTS[number];
-
-// Each regional Luna site is a group of its own, named by its host: a user
-// only ever needs the one Amazon sends them to, so that's all they're asked
-// for (from the popup, once a check has found it). No toggle requires one.
-export type AccessGroup =
-    | "gog" | "indieGala" | "primeGaming" | "microsoft" | "legacyGames" | "epicStore" | "epicMobile"
-    | LunaRegionalHost;
-
-export function isLunaRegionalHost(host: unknown): host is LunaRegionalHost {
-  return typeof host === "string" && (LUNA_REGIONAL_HOSTS as readonly string[]).includes(host);
-}
-
-const LUNA_REGIONAL_ORIGINS = LUNA_REGIONAL_HOSTS.reduce(
-    (origins, host) => ({ ...origins, [host]: [`https://${host}/*`] }),
-    {} as Record<LunaRegionalHost, readonly string[]>
-);
+export type AccessGroup = "gog" | "epicStore" | "epicMobile";
 
 export const ACCESS_GROUP_ORIGINS: Readonly<Record<AccessGroup, readonly string[]>> = {
   gog: ["https://www.gog.com/*"],
-  indieGala: ["https://freebies.indiegala.com/*", "https://www.indiegala.com/*"],
-  primeGaming: ["https://gaming.amazon.com/*", "https://luna.amazon.com/*"],
-  // The account.microsoft.com redeem page embeds the actual redeem form as a
-  // cross-origin iframe on this separate host — confirmed live.
-  microsoft: ["https://account.microsoft.com/*", "https://www.microsoft.com/store/purchase/buynowui/*"],
-  legacyGames: ["https://legacygames.com/*", "https://promo.legacygames.com/*"],
   // The background's store search (/graphql, see epicStoreSearch.ts). Chrome
   // grants it through epic.content.ts's static match, so only Firefox asks
   // for it (see MV2_ONLY_GROUPS).
   epicStore: ["https://store.epicgames.com/*"],
   // Epic's mobile store data (see epicMobileGiveaways.ts).
   epicMobile: ["https://egs-platform-service.store.epicgames.com/*"],
-  ...LUNA_REGIONAL_ORIGINS,
 };
 
 export const OPTIONAL_ORIGINS: readonly string[] = [...new Set(Object.values(ACCESS_GROUP_ORIGINS).flat())];
@@ -60,21 +29,9 @@ export const OPTIONAL_ORIGINS: readonly string[] = [...new Set(Object.values(ACC
 const MV2_ONLY_GROUPS: readonly AccessGroup[] = ["epicStore"];
 const MV2_ONLY_ORIGINS: ReadonlySet<string> = new Set(MV2_ONLY_GROUPS.flatMap((group) => ACCESS_GROUP_ORIGINS[group]));
 
-// Storage toggle -> the groups it can't work without. A store-linked Prime
-// Gaming toggle also needs that store's group: its code is redeemed by our
-// content script on the store's own page (GOG's by gog.content.ts), and
-// claiming without it would reveal the code and then lose it on an un-scripted
-// page. Epic and Amazon Games App offers are redeemed with no script of ours.
+// Storage toggle -> the groups it can't work without.
 export const TOGGLE_ACCESS_GROUPS = {
   gogCheck: ["gog"],
-  indieGalaCheck: ["indieGala"],
-  indieGalaWheelCheck: ["indieGala"],
-  primeGamingCheck: ["primeGaming"],
-  primeGamingClaimEpic: ["primeGaming"],
-  primeGamingClaimAmazonGames: ["primeGaming"],
-  primeGamingClaimGog: ["primeGaming", "gog"],
-  primeGamingClaimWindows: ["primeGaming", "microsoft"],
-  primeGamingClaimLegacy: ["primeGaming", "legacyGames"],
   epicSalesCheck: ["epicStore"],
   epicAndroidCheck: ["epicMobile"],
   epicIosCheck: ["epicMobile"],
@@ -102,22 +59,9 @@ export function accessHosts(toggle: AccessToggle): string[] {
   return requestOrigins(toggle).map((origin) => origin.replace(/^[a-z]+:\/\//, "").split("/")[0]);
 }
 
-// Every group some Prime Gaming toggle needs (Amazon's own hosts plus each
-// store a Prime code is redeemed on).
-const PRIME_GAMING_GROUPS: readonly AccessGroup[] = [...new Set(
-    Object.values(TOGGLE_ACCESS_GROUPS)
-        .filter((groups) => (groups as readonly AccessGroup[]).includes("primeGaming"))
-        .flat()
-)];
-
-// What turning a toggle on asks for. Any Prime Gaming toggle asks for every
-// Prime Gaming store at once, so enabling it is one prompt rather than one per
-// store option. What each toggle *needs* stays per store (hasAccessFor), so a
-// site removed later in the browser's settings switches off only the options
-// that depend on it.
+// What turning a toggle on asks for: exactly the groups it needs.
 export function requestOrigins(toggle: AccessToggle): string[] {
-  const groups: readonly AccessGroup[] = TOGGLE_ACCESS_GROUPS[toggle];
-  return originsOf(groups.includes("primeGaming") ? PRIME_GAMING_GROUPS : groups);
+  return originsOf(TOGGLE_ACCESS_GROUPS[toggle]);
 }
 
 type OriginPermissions = { origins?: string[] };
@@ -155,12 +99,9 @@ export const PENDING_ACCESS_REQUEST_KEY = "pendingAccessRequest";
 // Firefox's add-on settings) must not revive.
 export const PENDING_ACCESS_REQUEST_TTL_MS = 2 * 60 * 1000;
 
-// Toggles switched on together with another once its access is granted —
-// the wheel needs IndieGala's hosts anyway, and most users would never find
-// and enable it on their own. The popup's IndieGala handler does the same.
-export const TOGGLES_ENABLED_WITH: Partial<Record<AccessToggle, readonly AccessToggle[]>> = {
-  indieGalaCheck: ["indieGalaWheelCheck"],
-};
+// Toggles switched on together with another once its access is granted.
+// None at the moment; kept so the background's grant handling stays generic.
+export const TOGGLES_ENABLED_WITH: Partial<Record<AccessToggle, readonly AccessToggle[]>> = {};
 
 // Must be called synchronously, first thing, from the checkbox's change
 // handler: Firefox only prompts for a request made inside the user gesture,
@@ -170,8 +111,8 @@ export const TOGGLES_ENABLED_WITH: Partial<Record<AccessToggle, readonly AccessT
 // feature. Firefox may close the popup when its prompt appears, so the
 // promise can go unanswered — the request is remembered for the background to
 // finish (see toggleToCompleteAfterGrant). Turning a toggle off only clears
-// its flag: groups are shared (GOG and GOG-linked Prime offers), so removing
-// one could break another feature. Groups already granted need no request:
+// its flag: a group may be shared by several features, so removing one could
+// break another feature. Groups already granted need no request:
 // one Chrome grants through a content script (MV2_ONLY_GROUPS) isn't
 // declared optional there, and requesting it would throw. So with `granted`
 // not read yet (null), turning one on does nothing: the switch stays as it

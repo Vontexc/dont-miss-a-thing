@@ -14,10 +14,6 @@ export function useCurrentGames(): FreeGame[] {
     const epicUnavailable = useStorageValue<string[]>(EPIC_UNAVAILABLE_KEY);
     const epicGames = withEpicClaimStatus(listedEpicGames, epicClaimed ?? [], epicUnavailable ?? []);
     const gogGames = useStorageValue<FreeGame[]>("gogGames") ?? [];
-    // The background marks IndieGala's claimed freebies in the list itself
-    // (see withIndieGalaClaimStatus).
-    const indieGalaGames = useStorageValue<FreeGame[]>("indieGalaGames") ?? [];
-    const primeGamingGames = useStorageValue<FreeGame[]>("primeGamingGames") ?? [];
     // A stored list can still hold giveaways that have ended (see withoutEnded).
-    return withoutEnded([...epicGames, ...primeGamingGames, ...steamGames, ...gogGames, ...indieGalaGames]);
+    return withoutEnded([...epicGames, ...steamGames, ...gogGames]);
 }

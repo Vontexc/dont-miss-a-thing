@@ -33,8 +33,6 @@ import {
   STEAM_GAMES_URL,
 } from '@/entrypoints/utils/steamGames';
 import { GOG_HOMEPAGE_URL, GOG_STATUS_URL, parseGiveawayFromHomepage } from '@/entrypoints/utils/gogGiveaway';
-import { fetchFreebies, INDIEGALA_FREEBIES_URL } from '@/entrypoints/utils/indieGalaGiveaway';
-import { fetchPrimeLookup, LUNA_CLAIMS_URL } from '@/entrypoints/utils/primeGamingApi';
 import { fetchWithRetry } from '@/entrypoints/utils/network';
 
 const PAGE_HYDRATION_TIMEOUT_MS = 45_000;
@@ -253,40 +251,5 @@ describe('GOG', () => {
     const html = await response.text();
 
     expect(() => parseGiveawayFromHomepage(html)).not.toThrow();
-  });
-});
-
-describe('IndieGala', () => {
-  // Can false-alarm on a week with no freebies at all, which hasn't been seen.
-  it('freebies page lists freebies the parser recognises', async (ctx) => {
-    const response = await storeFetch(INDIEGALA_FREEBIES_URL);
-    skipIfBlocked(response, 'IndieGala', ctx.skip);
-
-    const freebies = await fetchFreebies(async () => response);
-
-    expect(freebies.length).toBeGreaterThan(0);
-  });
-});
-
-describe('Prime Gaming', () => {
-  // Amazon answers a non-browser client with 418: the lookup runs from a
-  // luna.amazon.com page (see fetchFromPage).
-  it('claims lookup answers a signed-out request', async (ctx) => {
-    const page = await browser.newPage();
-    try {
-      const response = await page.goto(LUNA_CLAIMS_URL, { waitUntil: 'domcontentloaded' });
-      if (isBlockedPage(response?.status(), await page.title())) {
-        warnSkipped(`Amazon blocked the canary's browser (${response?.status()}); the Prime Gaming check was skipped`);
-        ctx.skip();
-      }
-
-      const lookup = await fetchPrimeLookup(fetchFromPage(page));
-
-      expect(lookup.status).toBe('signed-out');
-      // List-only mode lists these for a signed-out user.
-      expect(lookup.status === 'signed-out' && lookup.offers.length).toBeGreaterThan(0);
-    } finally {
-      await page.close();
-    }
   });
 });

@@ -14,13 +14,11 @@ export function isListOnly(value: unknown): boolean {
 }
 
 // The stores a card can claim one game from, each with the storage key of its
-// list: the background claims only a game it finds there. Not Prime Gaming:
-// its claims page claims every unclaimed offer in one visit.
+// list: the background claims only a game it finds there.
 export const PICKABLE_GAME_LISTS = {
     [Platforms.Epic]: "epicGames",
     [Platforms.Steam]: "steamGames",
     [Platforms.GOG]: "gogGames",
-    [Platforms.IndieGala]: "indieGalaGames",
 } as const;
 
 export type PickablePlatform = keyof typeof PICKABLE_GAME_LISTS;
@@ -32,8 +30,8 @@ export function isPickablePlatform(value: unknown): value is PickablePlatform {
 }
 
 // The stores whose games a card's "Claim" can claim right now: switched on,
-// and GOG and IndieGala with their site access too, since a claim tab there
-// needs their content script, registered only while that access is granted.
+// and GOG with its site access too, since a claim tab there
+// needs its content script, registered only while that access is granted.
 // The popup shows the button only for these, and the background refuses the
 // rest.
 export function pickablePlatforms(flags: PlatformFlags, granted: ReadonlySet<AccessGroup>): ReadonlySet<PickablePlatform> {

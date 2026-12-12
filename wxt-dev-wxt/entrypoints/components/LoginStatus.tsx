@@ -7,8 +7,8 @@ interface LoginStatusProps {
     state: LoginState;
     loginUrl: string;
     platform: Platforms;
-    // Signed in, but the account itself can't claim (Prime Gaming without a
-    // Prime membership): shown in place of "Logged in".
+    // Signed in, but the account itself can't claim: shown in place of
+    // "Logged in".
     accountWarning?: { label: string; title: string } | null;
 }
 

@@ -6,8 +6,6 @@ import {
   LOGIN_STATE_KEYS,
   readEpicLoginState,
   readSteamLoginState,
-  readIndieGalaLoginState,
-  readPrimeGamingLoginState,
   readLoginState,
   detectLoginState,
   recordLoginState,
@@ -57,60 +55,6 @@ describe('readSteamLoginState', () => {
   });
 });
 
-describe('readIndieGalaLoginState', () => {
-  it('is false when the signed-out marker is present', () => {
-    const doc = docFrom('<div class="header-top-user"><div class="header-top-notlogged">Login</div></div>');
-    expect(readIndieGalaLoginState(doc)).toBe(false);
-  });
-
-  it('is true when the container is present without the signed-out marker', () => {
-    const doc = docFrom('<div class="header-top-user"><div class="header-top-logged">Me</div></div>');
-    expect(readIndieGalaLoginState(doc)).toBe(true);
-  });
-
-  it('is null when the header has not rendered yet', () => {
-    const doc = docFrom('<div>no header here</div>');
-    expect(readIndieGalaLoginState(doc)).toBeNull();
-  });
-
-  // www.indiegala.com (confirmed live, Nov 2026): the user menu is served as
-  // .not-logged to everyone, and the site's own script swaps in .logged once
-  // its /ajax/user/get-data call says the visitor is signed in.
-  it('is true on the main site once the signed-in menu has rendered', () => {
-    const doc = docFrom('<li id="main-menu-user"><div class="logged"><a href="/library">me</a></div></li>');
-    expect(readIndieGalaLoginState(doc)).toBe(true);
-  });
-
-  it('is null on the main site while only the served signed-out menu is there', () => {
-    const doc = docFrom('<li id="main-menu-user"><div class="not-logged"><a href="/login">LOGIN</a></div></li>');
-    expect(readIndieGalaLoginState(doc)).toBeNull();
-  });
-});
-
-describe('readPrimeGamingLoginState', () => {
-  it('is true when the user dropdown is present', () => {
-    const doc = docFrom('<span data-a-target="user-dropdown-first-name-text">Jane</span>');
-    expect(readPrimeGamingLoginState(doc)).toBe(true);
-  });
-
-  it('is false when a "Sign in" button is present', () => {
-    const doc = docFrom('<button>Sign in</button>');
-    expect(readPrimeGamingLoginState(doc)).toBe(false);
-  });
-
-  // Confirmed live (Nov 2026): Luna translates the label ("Se connecter",
-  // "Fazer login", ...) but keeps this attribute in every language.
-  it('is false when Luna\'s sign-in button is present, whatever its language', () => {
-    const doc = docFrom('<button data-a-target="sign-in-button"><p>Se connecter</p></button>');
-    expect(readPrimeGamingLoginState(doc)).toBe(false);
-  });
-
-  it('is null when neither signal has rendered yet', () => {
-    const doc = docFrom('<div>loading…</div>');
-    expect(readPrimeGamingLoginState(doc)).toBeNull();
-  });
-});
-
 describe('readLoginState', () => {
   it('dispatches to the Epic reader', () => {
     const doc = docFrom('<egs-navigation isloggedin="true"></egs-navigation>');
@@ -120,16 +64,6 @@ describe('readLoginState', () => {
   it('dispatches to the Steam reader', () => {
     const doc = docFrom('<div id="global_actions"><div id="account_pulldown"></div></div>');
     expect(readLoginState(Platforms.Steam, doc)).toBe(true);
-  });
-
-  it('dispatches to the IndieGala reader', () => {
-    const doc = docFrom('<div class="header-top-user"><div class="header-top-logged">Me</div></div>');
-    expect(readLoginState(Platforms.IndieGala, doc)).toBe(true);
-  });
-
-  it('dispatches to the PrimeGaming reader', () => {
-    const doc = docFrom('<span data-a-target="user-dropdown-first-name-text">Jane</span>');
-    expect(readLoginState(Platforms.PrimeGaming, doc)).toBe(true);
   });
 
   it('does not confuse one platform signal for the other', () => {

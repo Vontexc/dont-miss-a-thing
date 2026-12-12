@@ -12,18 +12,7 @@ export const LOGIN_STATE_KEYS: Record<Platforms, string> = {
     [Platforms.Epic]: "epicLoggedIn",
     [Platforms.Steam]: "steamLoggedIn",
     [Platforms.GOG]: "gogLoggedIn",
-    [Platforms.IndieGala]: "indieGalaLoggedIn",
-    [Platforms.PrimeGaming]: "primeGamingLoggedIn",
 };
-
-// Prime Gaming only: signed in isn't enough to claim anything — a signed-in
-// account without Prime can't, and must not read as a plain "Logged in" in
-// the popup as if all were fine. Unset means not known yet.
-export const PRIME_MEMBERSHIP_KEY = "primeGamingHasPrime";
-
-export async function recordPrimeMembership(hasPrime: boolean): Promise<void> {
-    await setStorageItem(PRIME_MEMBERSHIP_KEY, hasPrime);
-}
 
 const POLL_INTERVAL_MS = 250;
 const DETECT_TIMEOUT_MS = 5_000;
@@ -53,33 +42,6 @@ export function readSteamLoginState(doc: QueryRoot): LoginState {
     return !!actions.querySelector('#account_pulldown');
 }
 
-// Two hosts, two headers (both confirmed live, Nov 2026):
-// - freebies.indiegala.com serves .header-top-user on every page, wrapping a
-//   .header-top-notlogged child only when signed out.
-// - www.indiegala.com serves #main-menu-user as .not-logged to everyone; the
-//   site's own script swaps in .logged once it learns the visitor is signed
-//   in. So .not-logged there proves nothing, and only .logged counts.
-export function readIndieGalaLoginState(doc: QueryRoot): LoginState {
-    const userCont = doc.querySelector('.header-top-user');
-    if (userCont) return !userCont.querySelector('.header-top-notlogged');
-    return doc.querySelector('#main-menu-user > .logged') ? true : null;
-}
-
-// Confirmed live by vogler/free-games-claimer's prime-gaming.js: the user
-// dropdown only renders once signed in; a "Sign in" button renders only when
-// signed out. Neither present yet means the page hasn't hydrated.
-// Confirmed live (Nov 2026): Luna translates the button's label but not its
-// data-a-target; the English label is only a fallback.
-export function readPrimeGamingLoginState(doc: Document): LoginState {
-    if (doc.querySelector('[data-a-target="user-dropdown-first-name-text"]')) return true;
-    const hasSignIn = doc.querySelector('[data-a-target="sign-in-button"]') !== null
-        || Array.from(doc.querySelectorAll('button')).some(
-            (btn) => (btn.textContent ?? '').trim().toLowerCase() === 'sign in'
-        );
-    if (hasSignIn) return false;
-    return null;
-}
-
 // GOG is deliberately absent: its session is proven by /giveaway/status
 // answering 401 or not, so the GOG content script calls recordLoginState
 // directly instead of reading the DOM. Returning null here keeps
@@ -91,10 +53,6 @@ export function readLoginState(platform: Platforms, doc: Document): LoginState {
             return readEpicLoginState(doc);
         case Platforms.Steam:
             return readSteamLoginState(doc);
-        case Platforms.IndieGala:
-            return readIndieGalaLoginState(doc);
-        case Platforms.PrimeGaming:
-            return readPrimeGamingLoginState(doc);
         default:
             return null;
     }

@@ -5,7 +5,7 @@ import { FreeGame } from '@/entrypoints/types/freeGame';
 import { AccessGroup } from '@/entrypoints/utils/optionalAccess';
 import { canClaimFromCard, canOpenFromCard, isListOnly, parseGamePick, pickablePlatforms } from './listOnly';
 
-const ALL_GROUPS: ReadonlySet<AccessGroup> = new Set(['gog', 'indieGala', 'primeGaming'] as AccessGroup[]);
+const ALL_GROUPS: ReadonlySet<AccessGroup> = new Set(['gog'] as AccessGroup[]);
 
 function game(platform: Platforms, extra: Partial<FreeGame> = {}): FreeGame {
   return { title: 'A game', platform, link: 'https://example.com/a', img: '', ...extra };
@@ -25,25 +25,20 @@ describe('pickablePlatforms', () => {
     expect([...pickablePlatforms({}, ALL_GROUPS)].sort()).toEqual([Platforms.Epic, Platforms.Steam]);
   });
 
-  it('adds GOG and IndieGala once switched on with their site access', () => {
-    const platforms = pickablePlatforms({ gogCheck: true, indieGalaCheck: true, primeGamingCheck: true }, ALL_GROUPS);
-    expect([...platforms].sort()).toEqual([Platforms.Epic, Platforms.GOG, Platforms.IndieGala, Platforms.Steam]);
+  it('adds GOG once switched on with its site access', () => {
+    const platforms = pickablePlatforms({ gogCheck: true }, ALL_GROUPS);
+    expect([...platforms].sort()).toEqual([Platforms.Epic, Platforms.GOG, Platforms.Steam]);
   });
 
   // A claim tab there needs the store's content script, registered only
   // while its hosts are granted.
-  it('leaves out GOG and IndieGala without their site access', () => {
-    const platforms = pickablePlatforms({ gogCheck: true, indieGalaCheck: true }, new Set());
+  it('leaves out GOG without its site access', () => {
+    const platforms = pickablePlatforms({ gogCheck: true }, new Set());
     expect([...platforms].sort()).toEqual([Platforms.Epic, Platforms.Steam]);
   });
 
   it('leaves out a store that is switched off', () => {
     expect([...pickablePlatforms({ epicCheck: false, steamCheck: false }, ALL_GROUPS)]).toEqual([]);
-  });
-
-  // Its claims page claims every unclaimed offer in one visit.
-  it('never has Prime Gaming', () => {
-    expect(pickablePlatforms({ primeGamingCheck: true }, ALL_GROUPS).has(Platforms.PrimeGaming as never)).toBe(false);
   });
 });
 
@@ -64,18 +59,14 @@ describe('canOpenFromCard', () => {
 });
 
 describe('canClaimFromCard', () => {
-  const stores = pickablePlatforms({ gogCheck: true, indieGalaCheck: true, primeGamingCheck: true }, ALL_GROUPS);
+  const stores = pickablePlatforms({ gogCheck: true }, ALL_GROUPS);
 
-  it.each([Platforms.Epic, Platforms.Steam, Platforms.GOG, Platforms.IndieGala])('shows Claim on a free %s game in list-only mode', (platform) => {
+  it.each([Platforms.Epic, Platforms.Steam, Platforms.GOG])('shows Claim on a free %s game in list-only mode', (platform) => {
     expect(canClaimFromCard(game(platform), true, stores)).toBe(true);
   });
 
   it('shows no Claim while list-only is off: runs claim then', () => {
     expect(canClaimFromCard(game(Platforms.Epic), false, stores)).toBe(false);
-  });
-
-  it('shows no Claim on Prime Gaming cards', () => {
-    expect(canClaimFromCard(game(Platforms.PrimeGaming), true, stores)).toBe(false);
   });
 
   it('shows no Claim on an upcoming game', () => {
@@ -93,12 +84,12 @@ describe('canClaimFromCard', () => {
 
 describe('parseGamePick', () => {
   it('reads a pickable store and a link', () => {
-    expect(parseGamePick({ platform: Platforms.IndieGala, link: 'https://freebies.indiegala.com/leaper' }))
-      .toEqual({ platform: Platforms.IndieGala, link: 'https://freebies.indiegala.com/leaper' });
+    expect(parseGamePick({ platform: Platforms.GOG, link: 'https://www.gog.com/de/game/dead_age_2' }))
+      .toEqual({ platform: Platforms.GOG, link: 'https://www.gog.com/de/game/dead_age_2' });
   });
 
   it.each([
-    ['Prime Gaming', { platform: Platforms.PrimeGaming, link: 'https://luna.amazon.com/claims/home' }],
+    ['a removed store', { platform: 'Prime Gaming', link: 'https://luna.amazon.com/claims/home' }],
     ['an unknown store', { platform: 'Origin', link: 'https://example.com' }],
     ['no link', { platform: Platforms.Epic }],
     ['an empty link', { platform: Platforms.Epic, link: '' }],

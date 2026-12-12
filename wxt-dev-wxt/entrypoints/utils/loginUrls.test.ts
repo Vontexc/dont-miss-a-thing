@@ -4,14 +4,13 @@ import { Platforms } from '../enums/platforms';
 import { storeLoginUrl } from './loginUrls';
 
 describe('storeLoginUrl', () => {
-  it('signs in on Epic\'s login page, which returns to the store', () => {
-    expect(storeLoginUrl(Platforms.Epic, null)).toBe(
-      'https://www.epicgames.com/id/login?redirectUrl=https%3A%2F%2Fstore.epicgames.com%2Fen-US%2F');
+  it('signs in on Epic\'s login page, which returns to the German store', () => {
+    expect(storeLoginUrl(Platforms.Epic)).toBe(
+      'https://www.epicgames.com/id/login?redirectUrl=https%3A%2F%2Fstore.epicgames.com%2Fde%2F');
   });
 
-  it('signs in to Prime Gaming on the user\'s own Luna site once it is known', () => {
-    expect(storeLoginUrl(Platforms.PrimeGaming, 'luna.amazon.de')).toBe('https://luna.amazon.de/claims/home');
-    expect(storeLoginUrl(Platforms.PrimeGaming, null)).toBe('https://gaming.amazon.com/home');
-    expect(storeLoginUrl(Platforms.PrimeGaming, 'example.com')).toBe('https://gaming.amazon.com/home');
+  it('opens the German store pages for Steam\'s login and GOG', () => {
+    expect(storeLoginUrl(Platforms.Steam)).toBe('https://store.steampowered.com/login/');
+    expect(storeLoginUrl(Platforms.GOG)).toBe('https://www.gog.com/de');
   });
 });

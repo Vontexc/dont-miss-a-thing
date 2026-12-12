@@ -1,8 +1,7 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing';
-import { canRetryClaim, firstClaimLabel, lastCheckLabel, loginDisplay, claimedCountLabel, gameDateLabel, gameMetaLine, healthHelp, healthTooltip, manualRunLabel, pendingReasonText, platformLabel, runStatusLabel } from './popupText';
+import { canRetryClaim, firstClaimLabel, lastCheckLabel, loginDisplay, claimedCountLabel, gameDateLabel, gameMetaLine, healthHelp, healthTooltip, manualRunLabel, platformLabel, runStatusLabel } from './popupText';
 import { HealthDetailKey, HealthError } from './health';
-import { PendingReasonKey, PendingRedemption } from './pendingRedemptions';
 import { Platforms } from '../enums/platforms';
 import { FreeGame } from '../types/freeGame';
 
@@ -38,9 +37,6 @@ describe('platformLabel', () => {
     expect(platformLabel(game({ platform: Platforms.Steam }))).toBe('Steam');
   });
 
-  it('names the store a Prime Gaming offer goes to', () => {
-    expect(platformLabel(game({ platform: Platforms.PrimeGaming, store: 'GOG' }))).toBe('Prime Gaming → GOG');
-  });
 });
 
 describe('gameMetaLine', () => {
@@ -51,11 +47,6 @@ describe('gameMetaLine', () => {
   it('follows the platform with the date range of an upcoming giveaway', () => {
     const upcoming = game({ future: true, startDate: localNoon(2026, 11, 13), endDate: localNoon(2026, 11, 20) });
     expect(gameMetaLine(upcoming, NOW, 'en-US')).toBe('Epic Games · Nov 13 – Nov 20');
-  });
-
-  it('names the store a Prime Gaming offer goes to before the date', () => {
-    const prime = game({ platform: Platforms.PrimeGaming, store: 'GOG', endDate: localNoon(2026, 11, 13) });
-    expect(gameMetaLine(prime, NOW, 'en-US')).toBe('Prime Gaming → GOG · Free until Nov 13');
   });
 
   it('is the platform alone when the store gave no dates', () => {
@@ -126,24 +117,6 @@ describe('healthTooltip', () => {
   it('falls back to the warning\'s name when a stored explanation no longer resolves', () => {
     expect(healthTooltip(error({ detailKey: 'renamedKey' as HealthDetailKey }), 'en-US')).toBe(`Needs captcha (${time})`);
     expect(healthTooltip(error({ problem: 'unfinished' }), 'en-US')).toBe(`Claim unfinished (${time})`);
-  });
-});
-
-describe('pendingReasonText', () => {
-  const entry = (overrides: Partial<PendingRedemption>): PendingRedemption =>
-    ({ code: 'K', platform: 'Steam', title: 'T', redeemUrl: 'https://x', addedAt: '2026-11-13T09:30:00.000Z', ...overrides });
-
-  it('translates a stored reason key', () => {
-    expect(pendingReasonText(entry({ reasonKey: 'pendingReasonSteamSignedOut' }))).toBe('Sign in to Steam, then activate it');
-  });
-
-  it('shows the English reason earlier versions stored', () => {
-    expect(pendingReasonText(entry({ reason: 'Steam says the key isn\'t valid' }))).toBe('Steam says the key isn\'t valid');
-  });
-
-  it('gives nothing, not an empty line, when a stored key no longer resolves', () => {
-    expect(pendingReasonText(entry({ reasonKey: 'renamedKey' as PendingReasonKey }))).toBeUndefined();
-    expect(pendingReasonText(entry({}))).toBeUndefined();
   });
 });
 

@@ -4,7 +4,6 @@ import { formatLocale, MessageKey, t, tPlural } from "@/entrypoints/utils/i18n.t
 import { HealthError, HealthProblem } from "@/entrypoints/utils/health.ts";
 import { Platforms } from "@/entrypoints/enums/platforms.ts";
 import { LoginState } from "@/entrypoints/utils/loginState.ts";
-import { PendingRedemption } from "@/entrypoints/utils/pendingRedemptions.ts";
 import { ClaimProgress } from "@/entrypoints/utils/claimProgress.ts";
 
 // Short copy the popup builds from stored data, kept here so it can be tested.
@@ -49,9 +48,9 @@ export function claimedCountLabel(count: number): string {
     return tPlural("headerClaimedCount", count);
 }
 
-// "Prime Gaming → GOG" for a Prime offer that goes to another store.
+// The store a game is listed under ("Epic Games").
 export function platformLabel(game: FreeGame): string {
-    return game.store ? `${game.platform} → ${game.store}` : game.platform;
+    return game.platform;
 }
 
 function shortDate(date: Date, now: Date, locale: string): string {
@@ -131,12 +130,6 @@ const LIST_ONLY_HELP_KEYS: Partial<Record<HealthProblem, MessageKey>> = {
 export function healthHelp(problem: HealthProblem, store: string, listOnly: boolean = false): string {
     const key = (listOnly && LIST_ONLY_HELP_KEYS[problem]) || HEALTH_HELP_KEYS[problem];
     return t(key, store);
-}
-
-// Why a code is still pending: its stored key, translated, or the English
-// text earlier versions stored. Undefined when neither gives any text.
-export function pendingReasonText(entry: PendingRedemption): string | undefined {
-    return (entry.reasonKey && t(entry.reasonKey)) || entry.reason || undefined;
 }
 
 /**

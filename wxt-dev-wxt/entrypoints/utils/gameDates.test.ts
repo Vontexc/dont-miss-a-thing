@@ -6,7 +6,7 @@ import { FreeGame } from '../types/freeGame';
 const NOW = new Date('2026-11-09T12:00:00.000Z');
 
 function game(overrides: Partial<FreeGame> = {}): FreeGame {
-  return { title: 'T', platform: Platforms.PrimeGaming, link: 'https://x', img: '', ...overrides };
+  return { title: 'T', platform: Platforms.Epic, link: 'https://x', img: '', ...overrides };
 }
 
 describe('hasEnded', () => {
@@ -22,7 +22,7 @@ describe('hasEnded', () => {
     expect(hasEnded(game({ endDate: '2026-11-25T18:00:00.000Z' }), NOW)).toBe(false);
   });
 
-  it('is false without an end date: Steam, GOG and IndieGala give none', () => {
+  it('is false without an end date: Steam and GOG give none', () => {
     expect(hasEnded(game({ platform: Platforms.Steam }), NOW)).toBe(false);
   });
 

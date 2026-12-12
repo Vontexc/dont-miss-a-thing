@@ -2,7 +2,7 @@ import type { Browser } from "wxt/browser";
 // Relative, from a module with no runtime imports of its own: wxt.config.ts
 // imports this one outside Vite (see optionalAccess.ts), so it can't use the
 // `@/` alias or pull in `browser`.
-import { ACCESS_GROUP_ORIGINS, type AccessGroup, LUNA_REGIONAL_HOSTS } from "./optionalAccess.ts";
+import { type AccessGroup } from "./optionalAccess.ts";
 
 // The content scripts for optional hosts are `registration: "runtime"`: a
 // static manifest entry's matches count as install-time host permissions. The
@@ -12,7 +12,12 @@ import { ACCESS_GROUP_ORIGINS, type AccessGroup, LUNA_REGIONAL_HOSTS } from "./o
 
 type RegisteredContentScript = Browser.scripting.RegisteredContentScript;
 
-export type RuntimeScriptId = "gog" | "indiegala" | "indiegalaWheel" | "primegaming" | "microsoft" | "legacygames";
+export type RuntimeScriptId = "gog";
+
+// Scripts earlier versions registered (IndieGala, Prime Gaming and its redeem
+// pages). Their files are gone: a registration left from before the update is
+// removed on the first sync, so no page tries to load a missing script.
+export const RETIRED_SCRIPT_IDS: readonly string[] = ["indiegala", "indiegalaWheel", "primegaming", "microsoft", "legacygames"];
 
 export type RuntimeContentScript = {
   group: AccessGroup;
@@ -26,37 +31,6 @@ export type RuntimeContentScript = {
 // Keyed by entrypoint name (<id>.content.ts), which is also the bundle's name.
 export const RUNTIME_CONTENT_SCRIPTS: Readonly<Record<RuntimeScriptId, RuntimeContentScript>> = {
   gog: { group: "gog", matches: ["https://www.gog.com/*"], runAt: "document_idle", allFrames: false },
-  indiegala: { group: "indieGala", matches: ["https://freebies.indiegala.com/*"], runAt: "document_idle", allFrames: false },
-  indiegalaWheel: { group: "indieGala", matches: ["https://www.indiegala.com/*"], runAt: "document_idle", allFrames: false },
-  // gaming.amazon.com/home now redirects to luna.amazon.com/claims/home — the
-  // page that actually renders the offer list and per-game claim links lives
-  // on luna.amazon.com, so both hosts must be matched for the script to ever
-  // get injected.
-  primegaming: {
-    group: "primeGaming",
-    matches: ["https://gaming.amazon.com/*", "https://luna.amazon.com/*"],
-    // Where both redirect a visitor from a country with its own Luna site,
-    // each added once the user has granted it.
-    extraMatches: LUNA_REGIONAL_HOSTS.map((host) => ({ group: host, matches: [...ACCESS_GROUP_ORIGINS[host]] })),
-    runAt: "document_idle",
-    allFrames: false,
-  },
-  // The redeem form lives in a cross-origin iframe on www.microsoft.com inside
-  // the account.microsoft.com page, hence allFrames.
-  microsoft: {
-    group: "microsoft",
-    matches: ["https://account.microsoft.com/billing/redeem*", "https://www.microsoft.com/store/purchase/buynowui/*"],
-    runAt: "document_idle",
-    allFrames: true,
-  },
-  // A submission lands on the legacygames.com/amazon-luna-x-legacy-games-{game}/
-  // page, an error back on the promo page — hence both patterns.
-  legacygames: {
-    group: "legacyGames",
-    matches: ["https://promo.legacygames.com/*", "https://legacygames.com/amazon-luna-x-legacy-games-*"],
-    runAt: "document_idle",
-    allFrames: false,
-  },
 };
 
 const RUNTIME_SCRIPT_IDS = Object.keys(RUNTIME_CONTENT_SCRIPTS) as RuntimeScriptId[];
@@ -113,18 +87,19 @@ function registrationKey(script: RegisteredContentScript): string {
 }
 
 export type ContentScriptSyncPlan = {
-  unregister: RuntimeScriptId[];
+  unregister: string[];
   register: RegisteredContentScript[];
 };
 
 // Only our own ids are touched. A registration whose config changed (e.g. an
-// update widened its matches) is unregistered and registered again.
+// update widened its matches) is unregistered and registered again; a retired
+// script's registration is only unregistered.
 export function planContentScriptSync(
     granted: ReadonlySet<AccessGroup>,
     registered: readonly RegisteredContentScript[]
 ): ContentScriptSyncPlan {
   const registeredById = new Map(registered.map((script) => [script.id, script]));
-  const unregister: RuntimeScriptId[] = [];
+  const unregister: string[] = RETIRED_SCRIPT_IDS.filter((id) => registeredById.has(id));
   const register: RegisteredContentScript[] = [];
 
   for (const id of RUNTIME_SCRIPT_IDS) {

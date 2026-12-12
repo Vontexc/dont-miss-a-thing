@@ -6,7 +6,6 @@ import {
   accessOrigins,
   requestOrigins,
   hasAccessFor,
-  isLunaRegionalHost,
   OPTIONAL_ORIGINS,
   readGrantedAccessGroups,
   PendingAccessRequest,
@@ -27,23 +26,9 @@ function containsFor(grantedOrigins: string[]) {
 }
 
 describe('hasAccessFor', () => {
-  it('needs only the platform group for a plain platform toggle', () => {
+  it('needs only the GOG group for the GOG toggle', () => {
     expect(hasAccessFor('gogCheck', new Set<AccessGroup>(['gog']))).toBe(true);
-    expect(hasAccessFor('gogCheck', new Set<AccessGroup>(['primeGaming']))).toBe(false);
-  });
-
-  it('gates the IndieGala wheel on the same group as IndieGala', () => {
-    expect(hasAccessFor('indieGalaWheelCheck', new Set<AccessGroup>(['indieGala']))).toBe(true);
-    expect(hasAccessFor('indieGalaWheelCheck', new Set<AccessGroup>())).toBe(false);
-  });
-
-  // gog.content.ts redeems a GOG-linked offer's code, so Prime alone isn't enough.
-  it('needs both Prime Gaming and the redeem store for a store-linked Prime toggle', () => {
-    expect(hasAccessFor('primeGamingClaimGog', new Set<AccessGroup>(['primeGaming']))).toBe(false);
-    expect(hasAccessFor('primeGamingClaimGog', new Set<AccessGroup>(['primeGaming', 'gog']))).toBe(true);
-    expect(hasAccessFor('primeGamingClaimWindows', new Set<AccessGroup>(['primeGaming', 'gog']))).toBe(false);
-    expect(hasAccessFor('primeGamingClaimWindows', new Set<AccessGroup>(['primeGaming', 'microsoft']))).toBe(true);
-    expect(hasAccessFor('primeGamingClaimLegacy', new Set<AccessGroup>(['primeGaming', 'legacyGames']))).toBe(true);
+    expect(hasAccessFor('gogCheck', new Set<AccessGroup>(['epicStore']))).toBe(false);
   });
 
   it('gates the Epic sales search and mobile giveaways on their own Epic hosts', () => {
@@ -54,86 +39,37 @@ describe('hasAccessFor', () => {
       expect(hasAccessFor(toggle, new Set<AccessGroup>(['epicStore']))).toBe(false);
     }
   });
-
-  it('needs only Prime Gaming for offers redeemed without one of our content scripts', () => {
-    const primeOnly = new Set<AccessGroup>(['primeGaming']);
-    expect(hasAccessFor('primeGamingClaimEpic', primeOnly)).toBe(true);
-    expect(hasAccessFor('primeGamingClaimAmazonGames', primeOnly)).toBe(true);
-    expect(hasAccessFor('primeGamingCheck', primeOnly)).toBe(true);
-  });
 });
 
 describe('accessOrigins', () => {
-  it('unions the origins of every group a toggle needs', () => {
-    expect(accessOrigins('primeGamingClaimGog')).toEqual([
-      ...ACCESS_GROUP_ORIGINS.primeGaming,
-      ...ACCESS_GROUP_ORIGINS.gog,
-    ]);
+  it('lists the origins of the groups a toggle needs', () => {
+    expect(accessOrigins('gogCheck')).toEqual([...ACCESS_GROUP_ORIGINS.gog]);
   });
 });
 
 describe('requestOrigins', () => {
-  const PRIME_BUNDLE = [
-    'https://gaming.amazon.com/*',
-    'https://luna.amazon.com/*',
-    'https://www.gog.com/*',
-    'https://account.microsoft.com/*',
-    'https://www.microsoft.com/store/purchase/buynowui/*',
-    'https://legacygames.com/*',
-    'https://promo.legacygames.com/*',
-  ];
-
-  // One prompt for Prime Gaming rather than one per store it can redeem on.
-  it('asks for every Prime Gaming store at once, from any Prime Gaming toggle', () => {
-    for (const toggle of ['primeGamingCheck', 'primeGamingClaimEpic', 'primeGamingClaimGog', 'primeGamingClaimLegacy'] as const) {
-      expect([...requestOrigins(toggle)].sort()).toEqual([...PRIME_BUNDLE].sort());
-    }
-  });
-
-  // Only a user Amazon redirects needs a regional Luna site, and only their
-  // own one; the popup asks for it once a check has found it.
-  it('asks for no regional Luna site with Prime Gaming', () => {
-    expect(requestOrigins('primeGamingCheck').some((origin) => /luna\.amazon\.(?!com\/)/.test(origin))).toBe(false);
-    expect(hasAccessFor('primeGamingCheck', new Set<AccessGroup>(['primeGaming']))).toBe(true);
-  });
-
-  it('gives each regional Luna site a group of its own', () => {
-    expect(ACCESS_GROUP_ORIGINS['luna.amazon.fr']).toEqual(['https://luna.amazon.fr/*']);
-    expect(OPTIONAL_ORIGINS).toContain('https://luna.amazon.de/*');
-    expect(isLunaRegionalHost('luna.amazon.de')).toBe(true);
-    expect(isLunaRegionalHost('luna.amazon.com')).toBe(false);
-    expect(isLunaRegionalHost('www.amazon.fr')).toBe(false);
-  });
-
-  it('asks only for its own hosts outside Prime Gaming', () => {
+  it('asks only for its own hosts', () => {
     expect(requestOrigins('gogCheck')).toEqual(['https://www.gog.com/*']);
-    expect(requestOrigins('indieGalaWheelCheck')).toEqual(accessOrigins('indieGalaWheelCheck'));
     expect(requestOrigins('epicSalesCheck')).toEqual(['https://store.epicgames.com/*']);
     expect(requestOrigins('epicAndroidCheck')).toEqual(['https://egs-platform-service.store.epicgames.com/*']);
     expect(requestOrigins('epicIosCheck')).toEqual(['https://egs-platform-service.store.epicgames.com/*']);
   });
 
-  // What a toggle needs to work stays per store: a site removed later in the
-  // browser's settings switches off only the options that depend on it.
-  it('still only needs its own groups to count as granted', () => {
-    expect(hasAccessFor('primeGamingClaimEpic', new Set<AccessGroup>(['primeGaming']))).toBe(true);
-    expect(hasAccessFor('primeGamingClaimGog', new Set<AccessGroup>(['primeGaming']))).toBe(false);
+  it('asks for no host of a removed store', () => {
+    expect(OPTIONAL_ORIGINS.some((origin) => /amazon|indiegala|microsoft|legacygames/.test(origin))).toBe(false);
   });
 });
 
 describe('accessHosts', () => {
   it("names the sites a toggle asks for, for the popup's messages", () => {
     expect(accessHosts('epicSalesCheck')).toEqual(['store.epicgames.com']);
-    expect(accessHosts('indieGalaCheck')).toEqual(['freebies.indiegala.com', 'www.indiegala.com']);
+    expect(accessHosts('gogCheck')).toEqual(['www.gog.com']);
   });
 });
 
 describe('readGrantedAccessGroups', () => {
   it('reports a group only when every one of its origins is granted', async () => {
-    const contains = containsFor([
-      ...ACCESS_GROUP_ORIGINS.gog,
-      ACCESS_GROUP_ORIGINS.indieGala[0],
-    ]);
+    const contains = containsFor([...ACCESS_GROUP_ORIGINS.gog]);
 
     const granted = await readGrantedAccessGroups({ contains });
 
@@ -154,11 +90,11 @@ describe('toggleWithAccess', () => {
     const calls: string[] = [];
     const request = vi.fn(() => { calls.push('request'); return new Promise<boolean>(() => {}); });
 
-    toggleWithAccess('primeGamingClaimWindows', true, (value) => calls.push(`set:${value}`), { request },
+    toggleWithAccess('epicAndroidCheck', true, (value) => calls.push(`set:${value}`), { request },
         (pending: Pending) => calls.push(`pending:${pending?.toggle ?? null}`));
 
-    expect(request).toHaveBeenCalledWith({ origins: requestOrigins('primeGamingClaimWindows') });
-    expect(calls).toEqual(['request', 'pending:primeGamingClaimWindows']);
+    expect(request).toHaveBeenCalledWith({ origins: requestOrigins('epicAndroidCheck') });
+    expect(calls).toEqual(['request', 'pending:epicAndroidCheck']);
   });
 
   it('turns the flag on and forgets the request once access is granted', async () => {
@@ -264,8 +200,8 @@ describe('toggleWithAccess', () => {
     errors.mockRestore();
   });
 
-  // Groups are shared between toggles (GOG and GOG-linked Prime offers), so
-  // turning one off must never revoke what the other still uses.
+  // Groups are shared between toggles (Android and iOS), so turning one off
+  // must never revoke what the other still uses.
   it('turning a toggle off only clears the flag, without requesting or removing anything', () => {
     const request = vi.fn();
     const values: boolean[] = [];
@@ -279,16 +215,21 @@ describe('toggleWithAccess', () => {
 
 describe('toggleToCompleteAfterGrant', () => {
   const NOW = new Date('2026-10-20T12:00:00.000Z');
-  const ALL: ReadonlySet<AccessGroup> = new Set(['primeGaming', 'gog']);
+  const ALL: ReadonlySet<AccessGroup> = new Set(['epicMobile', 'gog']);
 
   it('returns the requested toggle once all its groups are granted', () => {
-    const pending = { toggle: 'primeGamingClaimGog', requestedAt: '2026-10-20T11:59:00.000Z' };
-    expect(toggleToCompleteAfterGrant(pending, ALL, NOW)).toBe('primeGamingClaimGog');
+    const pending = { toggle: 'gogCheck', requestedAt: '2026-10-20T11:59:00.000Z' };
+    expect(toggleToCompleteAfterGrant(pending, ALL, NOW)).toBe('gogCheck');
   });
 
   it('returns null while one of its groups is still missing', () => {
-    const pending = { toggle: 'primeGamingClaimGog', requestedAt: '2026-10-20T11:58:00.000Z' };
+    const pending = { toggle: 'epicIosCheck', requestedAt: '2026-10-20T11:58:00.000Z' };
     expect(toggleToCompleteAfterGrant(pending, new Set<AccessGroup>(['gog']), NOW)).toBeNull();
+  });
+
+  // A request stored by an earlier version for a store that is gone.
+  it('ignores a pending request for a removed toggle', () => {
+    expect(toggleToCompleteAfterGrant({ toggle: 'primeGamingCheck', requestedAt: '2026-10-20T11:59:00.000Z' }, ALL, NOW)).toBeNull();
   });
 
   // A prompt is answered within moments; an older request is more likely one
@@ -307,14 +248,10 @@ describe('toggleToCompleteAfterGrant', () => {
 });
 
 describe('withOptionalHostAccess', () => {
-  const runtimeMatches = [
-    'https://www.gog.com/*',
-    'https://account.microsoft.com/billing/redeem*',
-    'https://legacygames.com/amazon-luna-x-legacy-games-*',
-  ];
+  const runtimeMatches = ['https://www.gog.com/*'];
   // What WXT generates: the config's hosts plus every runtime script's matches.
   const generated = {
-    host_permissions: [...REQUIRED_HOSTS, ...runtimeMatches, 'https://luna.amazon.com/*'],
+    host_permissions: [...REQUIRED_HOSTS, ...runtimeMatches],
   };
 
   it('MV3: keeps only the required hosts and declares every other group origin as optional', () => {

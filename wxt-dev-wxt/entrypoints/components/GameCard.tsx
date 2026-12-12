@@ -7,10 +7,9 @@ import {cardImageUrl} from "@/entrypoints/utils/cardImage.ts";
 
 const FALLBACK_IMAGE = "/icon/128.png";
 
-// Prime Gaming's mark is Amazon's "collected" (a code may still need
-// redeeming); everywhere else it means the game is on the account.
-function claimedLabel(game: FreeGame): string {
-    return t(game.platform === Platforms.PrimeGaming ? "gameClaimedPrime" : "gameInLibrary");
+// The game is on the account.
+function claimedLabel(): string {
+    return t("gameInLibrary");
 }
 
 // The card-sized image first, then the store's own in case that is refused,
@@ -81,7 +80,7 @@ function GameCard({game, isNew = false, canOpen = false, canClaim = false, isRun
                     </p>
                     <p className="game-meta">
                         {gameMetaLine(game)}
-                        {game.claimed && <> · <span className="game-claimed">{claimedLabel(game)}</span></>}
+                        {game.claimed && <> · <span className="game-claimed">{claimedLabel()}</span></>}
                         {game.unavailable && !game.claimed && <> · {t("gameUnavailableRegion")}</>}
                     </p>
                     {game.description && <p className="game-description">{game.description}</p>}

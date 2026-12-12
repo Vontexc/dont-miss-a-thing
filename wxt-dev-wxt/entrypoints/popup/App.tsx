@@ -36,7 +36,7 @@ function App() {
         markBadgeSeen().catch((e: unknown) => console.error("Clearing the badge failed:", e));
     }, []);
 
-    // Picks up sign-ins GOG, IndieGala and Prime Gaming can't report from their
+    // Picks up a GOG sign-in GOG can't report from its
     // own pages. Nothing listens during tests or an extension reload.
     useEffect(() => {
         browser.runtime.sendMessage({target: "background", action: "recheckLogins"}).catch(() => {});

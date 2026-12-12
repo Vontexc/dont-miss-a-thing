@@ -11,16 +11,12 @@ describe('resolvePlatformToggles', () => {
   // (a real bug this caught) must still resolve to "enabled" for Steam/Epic
   // despite getEpicGamesList/getSteamGamesList's own `= true` default params
   // never actually firing for a raw `null` argument.
-  // GOG is opt-in like the other optional-access platforms: defaulting it on
-  // meant that granting gog.com for GOG-linked Prime offers also switched on
-  // GOG giveaway claiming as a side effect.
-  it('treats Steam and Epic as enabled by default (unset) but GOG, IndieGala and Prime Gaming as disabled', () => {
+  // GOG is opt-in: it needs optional site access.
+  it('treats Steam and Epic as enabled by default (unset) but GOG as disabled', () => {
     expect(resolvePlatformToggles({})).toEqual({
       claimSteam: true,
       claimEpic: true,
       claimGog: false,
-      claimIndieGala: false,
-      claimPrimeGaming: false,
     });
   });
 
@@ -30,17 +26,9 @@ describe('resolvePlatformToggles', () => {
     expect(result.claimEpic).toBe(false);
   });
 
-  it('respects an explicit true for GOG, IndieGala and Prime Gaming', () => {
-    const result = resolvePlatformToggles({ gogCheck: true, indieGalaCheck: true, primeGamingCheck: true });
-    expect(result.claimGog).toBe(true);
-    expect(result.claimIndieGala).toBe(true);
-    expect(result.claimPrimeGaming).toBe(true);
-  });
-
-  it('respects an explicit false for IndieGala and Prime Gaming', () => {
-    const result = resolvePlatformToggles({ indieGalaCheck: false, primeGamingCheck: false });
-    expect(result.claimIndieGala).toBe(false);
-    expect(result.claimPrimeGaming).toBe(false);
+  it('respects an explicit true and false for GOG', () => {
+    expect(resolvePlatformToggles({ gogCheck: true }).claimGog).toBe(true);
+    expect(resolvePlatformToggles({ gogCheck: false }).claimGog).toBe(false);
   });
 });
 
@@ -79,19 +67,17 @@ describe('resolveEpicExtras', () => {
 });
 
 describe('enabledStores', () => {
-  const all = new Set<AccessGroup>(['gog', 'indieGala', 'primeGaming']);
+  const all = new Set<AccessGroup>(['gog']);
 
   it('has Steam and Epic on a fresh install', () => {
     expect(enabledStores({}, new Set())).toEqual([Platforms.Steam, Platforms.Epic]);
   });
 
   it('needs a store\'s site access as well as its switch', () => {
-    const flags = { gogCheck: true, indieGalaCheck: true, primeGamingCheck: true };
+    const flags = { gogCheck: true };
 
-    expect(enabledStores(flags, new Set<AccessGroup>(['indieGala']))).toEqual([Platforms.Steam, Platforms.Epic, Platforms.IndieGala]);
-    expect(enabledStores(flags, all)).toEqual([
-      Platforms.Steam, Platforms.Epic, Platforms.GOG, Platforms.IndieGala, Platforms.PrimeGaming,
-    ]);
+    expect(enabledStores(flags, new Set<AccessGroup>())).toEqual([Platforms.Steam, Platforms.Epic]);
+    expect(enabledStores(flags, all)).toEqual([Platforms.Steam, Platforms.Epic, Platforms.GOG]);
   });
 
   it('leaves out a store switched off', () => {

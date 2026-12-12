@@ -4,6 +4,7 @@ import { ACCESS_GROUP_ORIGINS, AccessGroup } from './optionalAccess';
 import {
   contentScriptRegistration,
   planContentScriptSync,
+  RETIRED_SCRIPT_IDS,
   RUNTIME_CONTENT_SCRIPT_MATCHES,
   RUNTIME_CONTENT_SCRIPTS,
   runtimeContentScriptOptions,
@@ -48,17 +49,15 @@ describe('RUNTIME_CONTENT_SCRIPTS', () => {
   });
 
   it('lists every runtime match pattern for the manifest hook', () => {
-    expect(RUNTIME_CONTENT_SCRIPT_MATCHES).toContain('https://account.microsoft.com/billing/redeem*');
-    expect(RUNTIME_CONTENT_SCRIPT_MATCHES).toContain('https://www.gog.com/*');
-    expect(RUNTIME_CONTENT_SCRIPT_MATCHES).toContain('https://luna.amazon.fr/*');
+    expect(RUNTIME_CONTENT_SCRIPT_MATCHES).toEqual(['https://www.gog.com/*']);
   });
 });
 
 describe('runtimeContentScriptOptions', () => {
   // A static manifest entry's matches would count as install-time host access.
   it('keeps the script out of the manifest, with the same options the background registers', () => {
-    expect(runtimeContentScriptOptions('legacygames')).toEqual({
-      matches: RUNTIME_CONTENT_SCRIPTS.legacygames.matches,
+    expect(runtimeContentScriptOptions('gog')).toEqual({
+      matches: RUNTIME_CONTENT_SCRIPTS.gog.matches,
       runAt: 'document_idle',
       allFrames: false,
       registration: 'runtime',
@@ -68,12 +67,12 @@ describe('runtimeContentScriptOptions', () => {
 
 describe('contentScriptRegistration', () => {
   it('points at the bundle WXT emits for that entrypoint and does not persist', () => {
-    expect(contentScriptRegistration('microsoft')).toEqual({
-      id: 'microsoft',
-      js: ['content-scripts/microsoft.js'],
-      matches: RUNTIME_CONTENT_SCRIPTS.microsoft.matches,
+    expect(contentScriptRegistration('gog')).toEqual({
+      id: 'gog',
+      js: ['content-scripts/gog.js'],
+      matches: RUNTIME_CONTENT_SCRIPTS.gog.matches,
       runAt: 'document_idle',
-      allFrames: true,
+      allFrames: false,
       persistAcrossSessions: false,
     });
   });
@@ -82,39 +81,27 @@ describe('contentScriptRegistration', () => {
 describe('planContentScriptSync', () => {
   const idsOf = (scripts: { id: string }[]) => scripts.map((script) => script.id).sort();
 
-  // The claims tab of a French user lands on luna.amazon.fr (3.3.0 report).
-  it('adds a regional Luna site to the Prime Gaming script once it is granted, and only that one', () => {
-    const without = planContentScriptSync(new Set<AccessGroup>(['primeGaming']), []);
-    const withFrance = planContentScriptSync(new Set<AccessGroup>(['primeGaming', 'luna.amazon.fr']), []);
-
-    expect(without.register[0].matches).not.toContain('https://luna.amazon.fr/*');
-    expect(withFrance.register[0].matches).toContain('https://luna.amazon.fr/*');
-    expect(withFrance.register[0].matches).toContain('https://luna.amazon.com/*');
-    expect(withFrance.register[0].matches).not.toContain('https://luna.amazon.de/*');
-  });
-
-  it('re-registers the Prime Gaming script when a regional site is granted later', () => {
-    const registered = [contentScriptRegistration('primegaming')];
-
-    const plan = planContentScriptSync(new Set<AccessGroup>(['primeGaming', 'luna.amazon.fr']), registered);
-
-    expect(plan.unregister).toEqual(['primegaming']);
-    expect(idsOf(plan.register)).toEqual(['primegaming']);
-  });
-
-  it('registers the scripts of newly granted groups', () => {
-    const plan = planContentScriptSync(new Set<AccessGroup>(['indieGala', 'microsoft']), []);
+  it('registers the GOG script once gog.com is granted', () => {
+    const plan = planContentScriptSync(new Set<AccessGroup>(['gog']), []);
 
     expect(plan.unregister).toEqual([]);
-    expect(idsOf(plan.register)).toEqual(['indiegala', 'indiegalaWheel', 'microsoft']);
+    expect(idsOf(plan.register)).toEqual(['gog']);
   });
 
-  it('unregisters the scripts of groups no longer granted', () => {
-    const registered = [contentScriptRegistration('gog'), contentScriptRegistration('primegaming')];
+  it('unregisters the GOG script once gog.com is no longer granted', () => {
+    const plan = planContentScriptSync(new Set<AccessGroup>(), [contentScriptRegistration('gog')]);
 
-    const plan = planContentScriptSync(new Set<AccessGroup>(['gog']), registered);
+    expect(plan.unregister).toEqual(['gog']);
+    expect(plan.register).toEqual([]);
+  });
 
-    expect(plan.unregister).toEqual(['primegaming']);
+  // Registrations left from a version that still had IndieGala and Prime Gaming.
+  it.each(RETIRED_SCRIPT_IDS)('unregisters the retired %s script left from an earlier version', (id) => {
+    const leftover = { id, js: [`content-scripts/${id}.js`], matches: ['https://example.com/*'] };
+
+    const plan = planContentScriptSync(new Set<AccessGroup>(['gog']), [leftover, contentScriptRegistration('gog')]);
+
+    expect(plan.unregister).toEqual([id]);
     expect(plan.register).toEqual([]);
   });
 
@@ -145,11 +132,11 @@ describe('planContentScriptSync', () => {
 
 describe('syncRuntimeContentScripts', () => {
   it('brings the registrations in line with the granted groups', async () => {
-    const scripting = fakeScripting([contentScriptRegistration('legacygames')]);
+    const scripting = fakeScripting([{ id: 'primegaming', js: ['content-scripts/primegaming.js'], matches: ['https://luna.amazon.com/*'] }]);
 
-    await syncRuntimeContentScripts(scripting, new Set<AccessGroup>(['gog', 'primeGaming']));
+    await syncRuntimeContentScripts(scripting, new Set<AccessGroup>(['gog']));
 
-    expect(scripting.ids()).toEqual(['gog', 'primegaming']);
+    expect(scripting.ids()).toEqual(['gog']);
   });
 
   it('is idempotent: a second sync with the same access makes no calls', async () => {
@@ -174,7 +161,7 @@ describe('syncRuntimeContentScripts', () => {
   });
 
   it('covers every runtime script id', () => {
-    const ids: RuntimeScriptId[] = ['gog', 'indiegala', 'indiegalaWheel', 'primegaming', 'microsoft', 'legacygames'];
+    const ids: RuntimeScriptId[] = ['gog'];
     expect(Object.keys(RUNTIME_CONTENT_SCRIPTS).sort()).toEqual([...ids].sort());
   });
 });

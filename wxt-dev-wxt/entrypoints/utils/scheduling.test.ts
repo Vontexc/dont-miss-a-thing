@@ -8,7 +8,6 @@ import {
   isDailyClaimDue,
   isFirstClaimWaiting,
   nextHourStart,
-  shouldCheckPrimeGamingToday,
 } from './scheduling';
 
 describe('areDatesDifferent', () => {
@@ -52,38 +51,6 @@ describe('isActive', () => {
 
   it('is false only when explicitly disabled', () => {
     expect(isActive(false)).toBe(false);
-  });
-});
-
-describe('shouldCheckPrimeGamingToday', () => {
-  // Local times, as the rule counts the user's calendar days: fixed UTC
-  // times fell on other days in Hong Kong or Auckland and failed there (PR #108).
-  const at = (day: number, hour = 12) => new Date(2026, 8, day, hour);
-
-  it('is true when Prime Gaming has never been checked before', () => {
-    // 2026-09-19 is a Saturday — not a check day — proving "never checked"
-    // overrides the day-of-week restriction entirely.
-    expect(shouldCheckPrimeGamingToday(null, at(19))).toBe(true);
-  });
-
-  it('is false when already checked earlier the same calendar day, even on a Thursday', () => {
-    expect(shouldCheckPrimeGamingToday(at(17, 8).toISOString(), at(17, 18))).toBe(false);
-  });
-
-  it('is true on a Thursday once the calendar day has changed', () => {
-    expect(shouldCheckPrimeGamingToday(at(16).toISOString(), at(17))).toBe(true); // Wednesday, then Thursday
-  });
-
-  it('is true on a Friday once the calendar day has changed', () => {
-    expect(shouldCheckPrimeGamingToday(at(17).toISOString(), at(18))).toBe(true); // Thursday, then Friday
-  });
-
-  it('is false on a non-Thu/Fri day within the catch-up window', () => {
-    expect(shouldCheckPrimeGamingToday(at(18).toISOString(), at(19))).toBe(false); // Friday, then Saturday
-  });
-
-  it('is true on a non-Thu/Fri day once the catch-up interval is exceeded', () => {
-    expect(shouldCheckPrimeGamingToday(at(13).toISOString(), at(19))).toBe(true); // Sunday, then Saturday 6 days later
   });
 });
 

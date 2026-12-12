@@ -17,14 +17,10 @@ interface GeckoSettings {
 
 const GECKO_SETTINGS: GeckoSettings = {
   id: '{116f2aed-395e-42cd-8bf1-1b221519911d}',
-  // declarativeNetRequestWithHostAccess (the Luna lookup's Origin rewrite)
-  // needs Firefox 113.
   strict_min_version: '113.0',
-  // Firefox 140+ shows this at install. "none": FGC needs no data collected
-  // for its operation. Two things do leave the browser, and the AMO reviewer
-  // notes name them: a Legacy Games email the user typed, which goes only into
-  // Legacy Games' own redeem form, and the version and browser in the uninstall
-  // page's address. On Firefox the problem report copies its diagnostics to
+  // Firefox 140+ shows this at install. "none": the extension needs no data
+  // collected for its operation. Only the version and browser in the
+  // uninstall page's address leave the browser. On Firefox the problem report copies its diagnostics to
   // the clipboard instead of putting them in the form's address
   // (utils/problemReport.ts).
   data_collection_permissions: {
@@ -57,7 +53,7 @@ export default defineConfig({
     default_locale: 'en',
     name: '__MSG_extName__',
     description: '__MSG_extDescription__',
-    permissions: ['storage', "tabs", "scripting", "alarms", "declarativeNetRequestWithHostAccess"],
+    permissions: ['storage', "tabs", "scripting", "alarms"],
     // Only the hosts 2.6.1 shipped with: Chrome disables an extension on update
     // until the user approves any new install-time host. Every other host is
     // optional, requested from the popup (see entrypoints/utils/optionalAccess.ts).

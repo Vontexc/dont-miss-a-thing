@@ -4,10 +4,8 @@ import { t } from "@/entrypoints/utils/i18n.ts";
 // Matches the Free Games tab's own list order (see GamesList.tsx).
 const ALL_PLATFORMS: Platforms[] = [
     Platforms.Epic,
-    Platforms.PrimeGaming,
     Platforms.Steam,
     Platforms.GOG,
-    Platforms.IndieGala,
 ];
 
 // Short chip labels only — the underlying Platforms values (used for storage
@@ -16,8 +14,6 @@ const CHIP_LABELS: Record<Platforms, string> = {
     [Platforms.Steam]: "Steam",
     [Platforms.Epic]: "Epic",
     [Platforms.GOG]: "GOG",
-    [Platforms.IndieGala]: "IndieGala",
-    [Platforms.PrimeGaming]: "Prime",
 };
 
 interface PlatformFilterProps {

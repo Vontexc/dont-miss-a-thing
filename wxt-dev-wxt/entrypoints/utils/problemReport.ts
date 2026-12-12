@@ -9,7 +9,6 @@ import { EPIC_CLAIMED_KEY, EPIC_UNAVAILABLE_KEY, readProductKeys, withEpicClaimS
 import { ALARM_NAME, FIRST_CLAIM_ALARM, FIRST_CLAIM_AT_KEY, isActive, OFFLINE_RETRY_ALARM, readClaimHour } from "@/entrypoints/utils/scheduling.ts";
 import { LOGIN_STATE_KEYS, LoginState } from "@/entrypoints/utils/loginState.ts";
 import { isListOnly, LIST_ONLY_KEY } from "@/entrypoints/utils/listOnly.ts";
-import { copyToClipboardBestEffort } from "@/entrypoints/utils/pendingRedemptions.ts";
 import { STEAM_CLAIM_ATTEMPTS_KEY } from "@/entrypoints/utils/steamGames.ts";
 import {
     AccessGroup,
@@ -41,8 +40,6 @@ const STORE_TOGGLES: Record<Platforms, string> = {
     [Platforms.Steam]: "steamCheck",
     [Platforms.Epic]: "epicCheck",
     [Platforms.GOG]: "gogCheck",
-    [Platforms.IndieGala]: "indieGalaCheck",
-    [Platforms.PrimeGaming]: "primeGamingCheck",
 };
 
 // Where each store keeps its listed games, and (where it has one) its record
@@ -51,9 +48,28 @@ const STORE_GAMES: Record<Platforms, { games: string; attempts?: string }> = {
     [Platforms.Steam]: { games: "steamGames", attempts: STEAM_CLAIM_ATTEMPTS_KEY },
     [Platforms.Epic]: { games: "epicGames", attempts: "epicClaimAttempts" },
     [Platforms.GOG]: { games: "gogGames" },
-    [Platforms.IndieGala]: { games: "indieGalaGames", attempts: "indieGalaClaimAttempts" },
-    [Platforms.PrimeGaming]: { games: "primeGamingGames", attempts: "primeGamingClaimAttempts" },
 };
+
+// Best-effort, for Firefox's report: clipboard access can be denied by the
+// browser regardless of permissions, and from some contexts the write stays
+// pending forever instead of rejecting, so it's bounded by a timeout.
+const CLIPBOARD_TIMEOUT_MS = 2000;
+
+export async function copyToClipboardBestEffort(text: string, timeoutMs = CLIPBOARD_TIMEOUT_MS): Promise<boolean> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timedOut = new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error(`clipboard write timed out after ${timeoutMs}ms`)), timeoutMs);
+    });
+    try {
+        await Promise.race([navigator.clipboard.writeText(text), timedOut]);
+        return true;
+    } catch (error: unknown) {
+        console.warn("[clipboard] copy failed:", error);
+        return false;
+    } finally {
+        clearTimeout(timer);
+    }
+}
 
 // GitHub refuses a new-issue URL much past 8 KB, and one store message (an
 // error's own text) could be long: each is cut, and so is the whole.

@@ -1,7 +1,7 @@
 import {EpicElement, EpicKeyImage} from "@/entrypoints/types/epicGame.ts";
 import {FreeGame} from "@/entrypoints/types/freeGame.ts";
 import {Platforms} from "@/entrypoints/enums/platforms.ts";
-import type {ClaimAttempts} from "@/entrypoints/utils/primeGamingApi.ts";
+import type {ClaimAttempts} from "@/entrypoints/utils/claimAttempts.ts";
 
 export const EPIC_API_URL = "https://store-site-backend-static-ipv4.ak.epicgames.com/freeGamesPromotions?locale=en-US";
 export const EPIC_GAMES_URL =

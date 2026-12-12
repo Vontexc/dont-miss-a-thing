@@ -1,6 +1,5 @@
 import GameCard from "@/entrypoints/components/GameCard.tsx";
 import {ManualClaimBtn} from "@/entrypoints/components/ManualClaimBtn.tsx";
-import PendingRedemptions from "@/entrypoints/components/PendingRedemptions.tsx";
 import {useStorage, useStorageValue} from "@/entrypoints/hooks/useStorage.ts";
 import {FreeGame} from "@/entrypoints/types/freeGame.ts";
 import PlatformFilter, {ALL_PLATFORMS} from "@/entrypoints/components/PlatformFilter.tsx";
@@ -36,7 +35,6 @@ function GamesList({freeGames, newGames}: GamesListProps) {
     return (
         <div className="tab-content">
             <LastCheckLine newCount={newGames.count}/>
-            <PendingRedemptions/>
 
             {freeGames.length === 0 && futureGames.length === 0 ? (
                 <div className="empty-state">
@@ -81,7 +79,7 @@ function GameList({games, isNew, canOpen, canClaim, isRunning}: GameListProps) {
         <div className="game-list">
             {games.map((game) => (
                 <GameCard game={game} isNew={isNew(game)} canOpen={canOpen(game)} canClaim={canClaim(game)} isRunning={isRunning}
-                          key={`${game.platform}|${game.store ?? ''}|${game.link}|${game.title}`}/>
+                          key={`${game.platform}|${game.link}|${game.title}`}/>
             ))}
         </div>
     );

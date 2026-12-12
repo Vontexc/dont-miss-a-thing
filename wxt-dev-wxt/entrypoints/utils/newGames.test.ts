@@ -12,11 +12,11 @@ describe('gameKey', () => {
     expect(gameKey(game('https://x', Platforms.Epic))).not.toBe(gameKey(game('https://x', Platforms.Steam)));
   });
 
-  // Prime Gaming offers without a claim page of their own all link to the claims page.
+  // Games without a page of their own can share a fallback link.
   it('tells two games sharing a link apart by title', () => {
-    const shared = 'https://luna.amazon.com/claims/home';
-    expect(gameKey({ ...game(shared, Platforms.PrimeGaming), title: 'A' }))
-        .not.toBe(gameKey({ ...game(shared, Platforms.PrimeGaming), title: 'B' }));
+    const shared = 'https://www.gog.com/';
+    expect(gameKey({ ...game(shared, Platforms.GOG), title: 'A' }))
+        .not.toBe(gameKey({ ...game(shared, Platforms.GOG), title: 'B' }));
   });
 });
 

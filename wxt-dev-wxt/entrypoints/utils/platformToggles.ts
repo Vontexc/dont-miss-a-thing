@@ -7,14 +7,10 @@ import type {LoginState} from "@/entrypoints/utils/loginState.ts";
 // optionalAccess.ts); Steam and Epic use only required hosts.
 export const PLATFORM_ACCESS_TOGGLES: Partial<Record<Platforms, AccessToggle>> = {
   [Platforms.GOG]: "gogCheck",
-  [Platforms.IndieGala]: "indieGalaCheck",
-  [Platforms.PrimeGaming]: "primeGamingCheck",
 };
 
-// Steam and Epic default ON; GOG, IndieGala and Prime Gaming default OFF on a
-// fresh install (they need optional host access, and GOG defaulting on meant
-// granting gog.com for GOG-linked Prime offers also switched on GOG giveaway
-// claiming) — so an unset ("never stored") value must resolve opposite ways
+// Steam and Epic default ON; GOG defaults OFF on a fresh install (it needs
+// optional host access) — so an unset ("never stored") value must resolve opposite ways
 // for the two groups. This is a pure, testable extraction of that asymmetry:
 // getStorageItems returns raw storage, not the useStorage hook's own
 // defaultValue, and the popup never writes its defaults to storage (only a
@@ -30,25 +26,19 @@ export interface PlatformFlags {
   steamCheck?: boolean | null;
   epicCheck?: boolean | null;
   gogCheck?: boolean | null;
-  indieGalaCheck?: boolean | null;
-  primeGamingCheck?: boolean | null;
 }
 
-export const PLATFORM_FLAG_KEYS = ["steamCheck", "epicCheck", "gogCheck", "indieGalaCheck", "primeGamingCheck"] as const;
+export const PLATFORM_FLAG_KEYS = ["steamCheck", "epicCheck", "gogCheck"] as const;
 
 export function resolvePlatformToggles(flags: PlatformFlags): {
   claimSteam: boolean;
   claimEpic: boolean;
   claimGog: boolean;
-  claimIndieGala: boolean;
-  claimPrimeGaming: boolean;
 } {
   return {
     claimSteam: flags.steamCheck !== false,
     claimEpic: flags.epicCheck !== false,
     claimGog: flags.gogCheck === true,
-    claimIndieGala: flags.indieGalaCheck === true,
-    claimPrimeGaming: flags.primeGamingCheck === true,
   };
 }
 
@@ -59,8 +49,6 @@ export function enabledStores(flags: PlatformFlags, granted: ReadonlySet<AccessG
     [Platforms.Steam]: toggles.claimSteam,
     [Platforms.Epic]: toggles.claimEpic,
     [Platforms.GOG]: toggles.claimGog,
-    [Platforms.IndieGala]: toggles.claimIndieGala,
-    [Platforms.PrimeGaming]: toggles.claimPrimeGaming,
   };
   return (Object.keys(isOn) as Platforms[]).filter((platform) => {
     const toggle = PLATFORM_ACCESS_TOGGLES[platform];
