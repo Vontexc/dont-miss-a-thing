@@ -1,32 +1,35 @@
-/* Free Game Claimer popup. Dark in every OS theme: one bold element (the
-   header with the Donate button), then quiet, left-aligned groups. Chrome caps a
-   popup at 600 px, so the Settings tab with a prompt card has to fit in that. */
+/* Don't Miss a Thing — popup.
+   Night blue with one warm accent (the gift's gold), dark in every OS theme.
+   Cards on a deep background, store colours only on their badges. Chrome caps
+   a popup at 600 px tall, so the Settings tab with the welcome card fits in that. */
 
 :root {
-  --bg: #1f2023;
-  --header: #18191b;
-  --surface: #2a2b2f;
-  --surface-hover: #323338;
-  --field: #18191b;
-  --line: #3a3b40;
-  --text: #ececec;
-  --muted: #a4a6ab;
-  --faint: #96989e;
-  --brand: #60ea67;
-  --brand-hover: #7ef084;
-  --brand-line: rgba(96, 234, 103, 0.4);
-  --on-brand: #0d2a10;
-  --warn: #f0ad4e;
-  --danger: #ef6b65;
-  /* Contrast (WCAG AA, 4.5:1): white on --sponsor 5.1, --sponsor-text on
-     --sponsor-soft 4.9, --faint on --surface 4.9. */
-  --sponsor: #bf3989;
-  --sponsor-dark: #a62d73;
-  --sponsor-text: #ec8bc0;
-  --sponsor-soft: rgba(219, 97, 162, 0.16);
-  --sponsor-line: rgba(219, 97, 162, 0.45);
-  --radius: 6px;
-  --radius-sm: 4px;
+  --bg: #0e1020;
+  --bg-glow: #1a1d45;
+  --surface: #161936;
+  --surface-hover: #1d2145;
+  --surface-raised: #20244d;
+  --field: #0b0d1c;
+  --line: #262a55;
+  --line-strong: #353a72;
+  --text: #eef0fb;
+  --muted: #a5aacb;
+  --faint: #8c92b8;
+  --accent: #ffb52e;
+  --accent-hover: #ffc75c;
+  --accent-soft: rgba(255, 181, 46, 0.14);
+  --accent-line: rgba(255, 181, 46, 0.45);
+  --on-accent: #241500;
+  --ok: #4ade9b;
+  --warn: #ffb52e;
+  --danger: #ff6b81;
+  --steam: #66c0f4;
+  --epic: #e8e8ee;
+  --gog: #c084fc;
+  --radius-lg: 14px;
+  --radius: 10px;
+  --radius-sm: 7px;
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 
   color-scheme: dark;
   background: var(--bg);
@@ -41,23 +44,25 @@ body {
   width: 360px;
   margin: 0;
   overflow-x: hidden;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--text);
-  background: var(--bg);
+  background:
+    radial-gradient(120% 60% at 100% 0%, var(--bg-glow) 0%, transparent 60%),
+    var(--bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Scroll here, never the page. Firefox sizes a popup to the page's width without
-   the vertical scrollbar it adds past the 600 px cap, so a classic (non-overlay)
-   scrollbar, e.g. on macOS with a mouse, covered the right 15 px. A scrollbar on
-   this box sits inside the 360 px instead. Both browsers cap a popup at 600 px. */
+/* Scroll here, never the page: a classic scrollbar on the page would cover
+   the popup's right edge in Firefox. Both browsers cap a popup at 600 px. */
 #root {
   max-height: 600px;
   overflow-x: hidden;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
 }
 
 /* Firefox for Android (main.tsx sets the class): fill the screen, scroll the page. */
@@ -76,12 +81,12 @@ p {
 }
 
 a {
-  color: var(--brand);
+  color: var(--accent);
   text-decoration: none;
 }
 
 a:hover {
-  color: var(--brand-hover);
+  color: var(--accent-hover);
 }
 
 button,
@@ -92,22 +97,25 @@ input {
 }
 
 :focus-visible {
-  outline: 2px solid var(--brand);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-select,
-input[type="email"] {
+select {
   min-width: 0;
-  height: 28px;
-  padding: 0 8px;
-  border: 1px solid var(--line);
+  height: 30px;
+  padding: 0 28px 0 10px;
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
-  background: var(--field);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a5aacb' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center,
+    var(--field);
+  appearance: none;
+  cursor: pointer;
 }
 
-select {
-  cursor: pointer;
+select:hover {
+  border-color: var(--faint);
 }
 
 .App {
@@ -120,16 +128,13 @@ select {
 .app-header {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  background: var(--header);
-  border-bottom: 1px solid var(--line);
+  gap: 11px;
+  padding: 14px 14px 12px;
 }
 
 .app-logo {
   flex: none;
-  width: 32px;
-  height: 32px;
+  filter: drop-shadow(0 4px 10px rgba(255, 181, 46, 0.18));
 }
 
 .app-title {
@@ -138,60 +143,93 @@ select {
 }
 
 .app-title h1 {
-  font-size: 14px;
-  font-weight: 650;
-  line-height: 1.25;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .app-title p {
-  min-height: 1.4em;
+  min-height: 18px;
   color: var(--muted);
   font-size: 12px;
 }
 
-.app-claiming {
-  color: var(--warn);
-}
-
-.sponsor-button {
+/* Auto-claim at a glance: on, paused, or the run going on. */
+.status-pill {
   flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  max-width: 150px;
   padding: 4px 10px;
-  border: 1px solid var(--sponsor-line);
-  border-radius: var(--radius-sm);
-  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11.5px;
   font-weight: 600;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.sponsor-button svg {
+.status-pill__dot {
   flex: none;
-  color: var(--sponsor-text);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--faint);
 }
 
-.sponsor-button:hover {
-  color: var(--text);
-  background: var(--sponsor-soft);
+.status-pill--on .status-pill__dot {
+  background: var(--ok);
+  box-shadow: 0 0 0 3px rgba(74, 222, 155, 0.18);
 }
 
-/* ---------- Tabs ---------- */
+.status-pill--running {
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+.status-pill--running .status-pill__dot {
+  background: var(--accent);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ---------- Tabs (a segmented control) ---------- */
 
 .tabs {
   display: flex;
-  border-bottom: 1px solid var(--line);
+  gap: 4px;
+  margin: 8px 14px 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--field);
 }
 
 .tabs button {
   flex: 1;
-  padding: 9px 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 32px;
   border: none;
-  border-bottom: 2px solid transparent;
-  background: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
   color: var(--muted);
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
 }
 
 .tabs button:hover {
@@ -199,185 +237,178 @@ select {
 }
 
 .tabs button.active {
-  color: var(--brand);
-  border-bottom-color: var(--brand);
-  font-weight: 600;
+  background: var(--surface-raised);
+  color: var(--text);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
-/* New games waiting on the Free Games tab, shown from Settings. */
+.tabs button.active svg {
+  color: var(--accent);
+}
+
 .tab-count {
-  margin-left: 5px;
-  color: var(--brand);
-  font-weight: 650;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
 }
 
 .tab-content {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 10px 12px;
+  padding: 12px 14px 4px;
 }
 
 /* ---------- Buttons ---------- */
 
 .btn {
-  height: 30px;
-  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
-  font-weight: 600;
-  cursor: pointer;
+  font-weight: 650;
   white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .btn:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: default;
 }
 
 .btn-primary {
-  background: var(--brand);
-  color: var(--on-brand);
+  background: linear-gradient(180deg, var(--accent-hover), var(--accent));
+  color: var(--on-accent);
 }
 
-.btn-primary:hover {
-  background: var(--brand-hover);
+.btn-primary:not(:disabled):hover {
+  background: var(--accent-hover);
 }
 
 .btn-secondary {
-  background: var(--surface-hover);
-  border-color: var(--line);
-}
-
-.btn-secondary:not(:disabled):hover {
-  border-color: var(--brand);
-}
-
-.btn-quiet {
-  background: none;
-  border-color: var(--line);
-  color: var(--muted);
-  font-weight: 500;
-}
-
-.btn-quiet:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-raised);
   color: var(--text);
 }
 
-/* ---------- Settings groups ---------- */
-
-.group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+.btn-secondary:not(:disabled):hover {
+  border-color: var(--faint);
+  background: var(--surface-hover);
 }
 
-/* Wraps when a translation is long: the switch keeps its line, and Claim
-   now moves under it, flush right. */
-.setting-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 10px;
+/* Claim now / Check now: the popup's main action, in the accent. */
+.claim-now {
+  border: none;
+  background: linear-gradient(180deg, var(--accent-hover), var(--accent));
+  color: var(--on-accent);
+  box-shadow: 0 4px 14px rgba(255, 181, 46, 0.22);
 }
 
-.switch-label {
-  flex: 1;
-  min-width: max-content;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.claim-now:not(:disabled):hover {
+  border: none;
+  background: var(--accent-hover);
 }
 
-.setting-label {
-  display: flex;
+.link-button {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 5px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-size: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 
-.setting-note {
-  color: var(--warn);
-  font-weight: 500;
+.link-button:hover {
+  color: var(--accent-hover);
 }
 
-.schedule-row {
+/* ---------- Groups and switches ---------- */
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.setting-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: var(--muted);
+  justify-content: space-between;
+  gap: 10px;
 }
 
-.schedule-row select {
-  flex: 1;
+.switch-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
 }
 
-/* A label and its dropdown. Layout-neutral unless field-sizing is there. */
-.schedule-pair {
-  display: contents;
+.setting-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  cursor: pointer;
 }
 
-/* Each dropdown at least as wide as its chosen option, so a translation too
-   long for one row moves "at [hour]" to its own line instead of cutting the
-   text. The 8.5em floor is above English's chosen options ("Once a day",
-   "Any time", the hours), so both dropdowns stay the same width as without
-   this. Browsers without field-sizing keep the plain one-line row. */
-@supports (field-sizing: content) {
-  .schedule-row {
-    flex-wrap: wrap;
-  }
-
-  .schedule-pair {
-    flex: 1 1 auto;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .schedule-pair select {
-    flex: 1 1 auto;
-    min-width: 8.5em;
-    field-sizing: content;
-  }
+.setting-note {
+  color: var(--faint);
+  font-size: 12px;
 }
 
-.claim-now {
-  flex: none;
-  height: 28px;
-}
-
-/* "Only list games" and its hint, which lines up with the switch's label. */
 .list-only {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
 }
 
 .switch-hint {
-  padding-left: 44px;
+  padding-left: 46px;
 }
 
 /* A switch drawn on the native checkbox, so it keeps its keyboard and form behaviour. */
-.switch {
+.switch,
+.platform-group > .check-row input[type="checkbox"] {
   flex: none;
   position: relative;
-  width: 34px;
+  width: 36px;
   height: 20px;
   margin: 0;
+  border: none;
   border-radius: 999px;
-  background: var(--line);
+  background: var(--line-strong);
   appearance: none;
   cursor: pointer;
   transition: background-color 0.15s;
 }
 
-.switch::after {
+.switch::after,
+.platform-group > .check-row input[type="checkbox"]::after {
   content: "";
   position: absolute;
   top: 2px;
@@ -386,15 +417,49 @@ select {
   height: 16px;
   border-radius: 50%;
   background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   transition: transform 0.15s;
 }
 
-.switch:checked {
-  background: var(--brand);
+.switch:checked,
+.platform-group > .check-row input[type="checkbox"]:checked {
+  background: var(--accent);
 }
 
-.switch:checked::after {
-  transform: translateX(14px);
+.switch:checked::after,
+.platform-group > .check-row input[type="checkbox"]:checked::after {
+  transform: translateX(16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch,
+  .switch::after,
+  .platform-group > .check-row input[type="checkbox"],
+  .platform-group > .check-row input[type="checkbox"]::after {
+    transition: none;
+  }
+}
+
+/* "Check [Once a day] at [Any time]": each label stays with its dropdown and
+   the pair moves to its own line when a translation is too long for one. */
+.schedule-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.schedule-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.schedule-pair select {
+  color: var(--text);
 }
 
 /* ---------- Store rows ---------- */
@@ -402,19 +467,19 @@ select {
 .platform-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .platform-group + .platform-group {
-  padding-top: 8px;
+  padding-top: 10px;
   border-top: 1px solid var(--line);
 }
 
 .check-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 22px;
+  gap: 9px;
+  min-height: 24px;
 }
 
 /* A store's row: when its status labels don't fit beside the name, they
@@ -426,36 +491,77 @@ select {
 
 .check-row input[type="checkbox"] {
   flex: none;
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   margin: 0;
-  accent-color: var(--brand);
+  accent-color: var(--accent);
   cursor: pointer;
 }
 
 .check-row label {
   flex: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
   cursor: pointer;
 }
 
 .platform-group > .check-row label {
   min-width: max-content;
-  font-weight: 600;
+  font-weight: 650;
+}
+
+/* A store's monogram in its colour. */
+.store-badge {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.store-badge--small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  vertical-align: -3px;
+}
+
+.store-badge--steam {
+  background: rgba(102, 192, 244, 0.16);
+  color: var(--steam);
+  box-shadow: inset 0 0 0 1px rgba(102, 192, 244, 0.35);
+}
+
+.store-badge--epic {
+  background: rgba(232, 232, 238, 0.12);
+  color: var(--epic);
+  box-shadow: inset 0 0 0 1px rgba(232, 232, 238, 0.3);
+}
+
+.store-badge--gog {
+  background: rgba(192, 132, 252, 0.16);
+  color: var(--gog);
+  box-shadow: inset 0 0 0 1px rgba(192, 132, 252, 0.35);
 }
 
 /* A store's own options, shown while it is on: indented under its name. */
 .sub-options {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding-left: 23px;
-}
-
-.option-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px 10px;
+  gap: 7px;
+  margin-left: 45px;
+  color: var(--muted);
 }
 
 .sub-row {
@@ -471,6 +577,7 @@ select {
 .sub-row select {
   flex: 1 1 auto;
   min-width: auto;
+  color: var(--text);
 }
 
 .hint {
@@ -478,99 +585,59 @@ select {
   font-size: 12px;
 }
 
-/* When the stores were last checked: under Check now, and over the game list. */
-.last-check {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.group .last-check {
-  margin-top: -4px;
-}
-
 .hint-warn {
   color: var(--warn);
 }
 
-/* Prime Gaming's request for the user's regional Luna site. */
-.hint.regional-access {
-  padding-left: 23px;
-  color: var(--warn);
-}
-
-.link-button {
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--brand);
-  font-size: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.link-button:hover {
-  color: var(--brand-hover);
-  text-decoration: underline;
-}
-
-.legacy-email {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+/* When the stores were last checked: under Check now, and over the game list. */
+.last-check {
+  color: var(--faint);
   font-size: 12px;
 }
 
-.legacy-email label {
-  color: var(--muted);
-}
+/* ---------- Login and health status, flush to the row's right edge ---------- */
 
-.legacy-email input[aria-invalid="true"] {
-  border-color: var(--danger);
-}
-
-/* Login and health status, flush to the row's right edge. */
 .login-status {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
 .login-status.logged-in {
-  color: var(--muted);
+  background: rgba(74, 222, 155, 0.12);
+  color: var(--ok);
+}
+
+.login-status.logged-in::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .login-status.logged-out,
 .login-status.account-warning {
+  background: var(--accent-soft);
   color: var(--warn);
-  font-weight: 600;
 }
 
 .login-status.unchecked {
+  border: 1px solid var(--line-strong);
   color: var(--muted);
 }
 
-.login-status.logged-out:hover {
-  color: var(--warn);
-  text-decoration: underline;
-}
-
+.login-status.logged-out:hover,
 .login-status.unchecked:hover {
-  color: var(--muted);
-  text-decoration: underline;
+  color: var(--accent-hover);
 }
 
 .login-status.account-warning {
-  cursor: help;
-}
-
-.health-status {
-  margin-right: 6px;
-  color: var(--danger);
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
   cursor: help;
 }
 
@@ -578,15 +645,20 @@ button.health-status {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 0;
+  margin-right: 4px;
+  padding: 2px 8px;
   border: none;
-  background: none;
+  border-radius: 999px;
+  background: rgba(255, 107, 129, 0.14);
   color: var(--danger);
+  font-size: 11.5px;
+  font-weight: 650;
+  white-space: nowrap;
   cursor: pointer;
 }
 
 button.health-status:hover {
-  text-decoration: underline;
+  background: rgba(255, 107, 129, 0.22);
 }
 
 /* A store warning's explanation, opened from its button. */
@@ -594,37 +666,40 @@ button.health-status:hover {
   width: calc(100% - 32px);
   max-width: 320px;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
   background: var(--surface);
   color: var(--text);
+  box-shadow: var(--shadow);
 }
 
 /* Padding lives here, not on the dialog: a click on the dialog element
    itself is then always on the backdrop (see HealthStatus). */
 .health-dialog__body {
-  padding: 14px;
+  padding: 16px;
 }
 
 .health-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(5, 6, 15, 0.65);
+  backdrop-filter: blur(2px);
 }
 
 .health-dialog__title {
   margin: 0 0 8px;
-  color: var(--text);
   font-size: 14px;
 }
 
 .health-dialog__help {
   margin: 0 0 8px;
-  font-size: 13px;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 /* The diagnostic: selectable, and long URLs wrap instead of widening the popup. */
 .health-dialog__detail {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--field);
   color: var(--muted);
   font-size: 12px;
   overflow-wrap: anywhere;
@@ -632,7 +707,7 @@ button.health-status:hover {
 }
 
 .health-dialog__report {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   color: var(--muted);
   font-size: 12px;
 }
@@ -650,56 +725,63 @@ button.health-status:hover {
 .sign-in-notice {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin: 10px 12px 0;
-  padding: 8px 12px;
+  gap: 5px;
+  margin: 4px 14px 0;
+  padding: 9px 12px;
   list-style: none;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--accent-line);
   border-radius: var(--radius);
-  color: var(--warn);
+  background: var(--accent-soft);
+  color: var(--text);
   font-size: 12px;
 }
 
 .sign-in-notice li {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
+  gap: 7px;
 }
 
 /* On the first line when the text wraps. */
 .sign-in-notice__icon {
   flex: none;
   margin-top: 2px;
+  color: var(--warn);
 }
 
 .sign-in-notice a {
-  font-weight: 600;
+  font-weight: 650;
   white-space: nowrap;
 }
 
-/* ---------- Prompt cards ---------- */
+/* ---------- Welcome card ---------- */
 
 .prompt-card {
-  margin: 10px 12px 0;
-  padding: 10px 12px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  margin: 4px 14px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(135deg, rgba(255, 181, 46, 0.12), transparent 60%),
+    var(--surface);
 }
 
 .prompt-card h2 {
-  margin-bottom: 2px;
-  font-size: 13px;
-  font-weight: 650;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .prompt-card p {
-  margin-bottom: 9px;
+  margin-bottom: 10px;
   color: var(--muted);
 }
 
-/* Wraps: a link that doesn't fit drops to its own line. */
+.prompt-card .welcome-status {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .prompt-actions {
   display: flex;
   flex-wrap: wrap;
@@ -707,97 +789,31 @@ button.health-status:hover {
   gap: 8px;
 }
 
-.prompt-actions .btn {
-  flex: 1;
-}
-
-.prompt-link {
-  flex: none;
-  color: var(--faint);
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-.prompt-link:hover {
-  color: var(--text);
-  text-decoration: underline;
-}
-
-.sponsor-card {
-  border-color: var(--sponsor-line);
-}
-
-.prompt-count {
-  color: var(--sponsor-text);
-  font-weight: 700;
-}
-
-.prompt-actions .btn-sponsor {
-  flex: 1.5;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background: var(--sponsor);
-  color: #fff;
-}
-
-.prompt-actions .btn-sponsor:hover {
-  background: var(--sponsor-dark);
-}
-
-/* A green border marks news, not an ask. */
-.whats-new-card {
-  border-color: var(--brand-line);
-}
-
-/* A status line under a card's text. */
-.welcome-status {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.whats-new-list {
-  margin: 4px 0 10px;
-  padding-left: 16px;
-  color: var(--muted);
-}
-
-.whats-new-list li + li {
-  margin-top: 4px;
-}
-
-.whats-new-list li::marker {
-  color: var(--brand);
-}
-
 /* ---------- Free games ---------- */
 
-/* Wraps rather than widening the popup where a system font runs wider. */
 .filter-bar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 4px 3px;
 }
 
 .platform-filter {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 3px;
+  gap: 6px;
 }
 
 .chip {
   flex: none;
-  height: 24px;
-  padding: 0 6px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
   background: transparent;
   color: var(--muted);
-  font-size: 11.5px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
 
 .chip:hover {
@@ -805,14 +821,15 @@ button.health-status:hover {
 }
 
 .chip.active {
-  background: var(--surface-hover);
-  color: var(--text);
-  border-color: var(--faint);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .game-list {
   display: flex;
   flex-direction: column;
+  gap: 8px;
 }
 
 /* The card holds the game's link and, in list-only mode, its Claim button. */
@@ -820,22 +837,24 @@ button.health-status:hover {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 4px;
-}
-
-.game-card + .game-card {
-  border-top: 1px solid var(--line);
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 0.15s, background-color 0.15s;
 }
 
 .game-card:hover {
-  background: var(--surface);
+  border-color: var(--line-strong);
+  background: var(--surface-hover);
 }
 
 .game-link {
   flex: 1;
   min-width: 0;
   display: flex;
-  gap: 10px;
+  align-items: center;
+  gap: 11px;
   color: var(--text);
 }
 
@@ -852,27 +871,22 @@ button.health-status:hover {
 }
 
 .game-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   height: 28px;
-  color: var(--text);
-}
-
-.game-action:hover {
-  color: var(--text);
+  padding: 0 12px;
+  font-size: 12px;
 }
 
 .game-card img {
   flex: none;
-  width: 104px;
-  height: 58px;
+  width: 108px;
+  height: 61px;
   border-radius: var(--radius-sm);
   object-fit: cover;
   background: var(--field);
 }
 
 .game-card img.is-fallback {
+  padding: 8px;
   object-fit: contain;
 }
 
@@ -882,21 +896,29 @@ button.health-status:hover {
 
 @keyframes card-image-loading {
   50% {
-    background: var(--surface-hover);
+    background: var(--surface-raised);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .game-card img.is-loading {
+  .game-card img.is-loading,
+  .status-pill--running .status-pill__dot {
     animation: none;
   }
 }
 
-/* A game the popup hasn't shown before: plain text after its title. */
+/* A game the popup hasn't shown before. */
 .game-new {
-  color: var(--brand);
-  font-size: 12px;
-  font-weight: 650;
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 10.5px;
+  font-weight: 750;
+  line-height: 17px;
+  vertical-align: 1px;
   white-space: nowrap;
 }
 
@@ -905,12 +927,12 @@ button.health-status:hover {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .game-title {
   font-weight: 650;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .game-meta {
@@ -919,8 +941,8 @@ button.health-status:hover {
 }
 
 .game-claimed {
-  color: var(--brand);
-  font-weight: 600;
+  color: var(--ok);
+  font-weight: 650;
   white-space: nowrap;
 }
 
@@ -931,17 +953,24 @@ button.health-status:hover {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  margin-top: 6px;
+  gap: 8px 0;
+  margin-top: 4px;
 }
 
 .upcoming-section .game-list {
   flex: 0 0 100%;
 }
 
+.game-card.future {
+  border-style: dashed;
+}
+
 .section-heading {
   color: var(--muted);
-  font-size: 12px;
-  font-weight: 650;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .game-description {
@@ -962,90 +991,12 @@ button.health-status:hover {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 16px 0;
+  gap: 12px;
+  padding: 22px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
   color: var(--muted);
   text-align: center;
-}
-
-/* ---------- Pending redemptions ---------- */
-
-.pending-redemptions {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.pending-redemptions-title {
-  color: var(--warn);
-  font-size: 12px;
-  font-weight: 650;
-}
-
-/* The actions move under the text when they'd leave it less than 8em. */
-.pending-redemption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-
-.pending-redemption-info {
-  flex: 1 1 8em;
-  min-width: 0;
-}
-
-/* The game's title is shortened before the store after it is. */
-.pending-redemption-title {
-  display: flex;
-  font-weight: 650;
-  white-space: nowrap;
-}
-
-.pending-redemption-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.pending-redemption-platform {
-  flex: none;
-  color: var(--faint);
-  font-weight: 400;
-  white-space: pre;
-}
-
-.pending-redemption-code {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.pending-redemption-actions {
-  flex: none;
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.pending-redemption-actions button,
-.pending-redemption-actions a {
-  padding: 3px 8px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: none;
-  color: var(--text);
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.pending-redemption-actions button:hover,
-.pending-redemption-actions a:hover {
-  color: var(--text);
-  border-color: var(--brand);
 }
 
 /* ---------- Footer ---------- */
@@ -1053,28 +1004,26 @@ button.health-status:hover {
 .app-footer {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  padding: 0 12px 8px;
-}
-
-.app-footer a {
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-top: 10px;
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--line);
   color: var(--faint);
   font-size: 12px;
 }
 
-.app-footer a:hover {
-  color: var(--text);
-  text-decoration: underline;
-}
-
+.app-footer a,
 .app-footer .link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: var(--faint);
-  font-size: 12px;
-  font-weight: 400;
+  font-weight: 500;
 }
 
+.app-footer a:hover,
 .app-footer .link-button:hover {
   color: var(--text);
-  text-decoration: underline;
 }

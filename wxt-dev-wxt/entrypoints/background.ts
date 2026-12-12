@@ -118,11 +118,7 @@ import {
 import {logActivity, logError, pageAddress} from "@/entrypoints/utils/activityLog.ts";
 import {scrubText} from "@/entrypoints/utils/diagnosticText.ts";
 import {t} from "@/entrypoints/utils/i18n.ts";
-import {markWhatsNewSeen} from "@/entrypoints/utils/whatsNew.ts";
-import {WELCOME_PENDING_KEY, WELCOME_URL} from "@/entrypoints/utils/welcome.ts";
-import {withSiteLanguage} from "@/entrypoints/utils/siteLanguage.ts";
-import {INSTALLED_ON_KEY, setUninstallPage} from "@/entrypoints/utils/uninstallPage.ts";
-import {todayUtc} from "@/entrypoints/utils/lifecycleUrls.ts";
+import {WELCOME_PENDING_KEY} from "@/entrypoints/utils/welcome.ts";
 import {
   CLAIM_TAB_SPACING_MS,
   EPIC_CLAIM_TAB_MAX_WAIT_MS,
@@ -1031,18 +1027,14 @@ export const background = {
 
   async handleStartup() {
     void logActivity("browser started");
-    // Firefox forgets the uninstall address when it restarts. Never rejects.
-    await setUninstallPage();
     return this.checkIfActiveAndDue();
   },
 
   // A fresh install claims nothing: the user first logs in to the stores (the
-  // website's setup page opens for that), the games are only listed, and the
+  // popup's welcome card explains that), the games are only listed, and the
   // first automatic claim is a one-shot alarm 30 minutes later, kept in
   // storage too so a browser restart can re-create it (initializeAlarms). An
-  // update badges and sets the uninstall address again, and leaves the popup's "What's new" unseen; a fresh
-  // install has nothing to compare with, so it starts with this release's
-  // notes seen.
+  // update badges and removes what the removed stores left in storage.
   async handleInstall(r: Browser.runtime.InstalledDetails) {
     if (r.reason === "update") {
       void setActionBadgeBackgroundColor("#50ca26");
@@ -1053,32 +1045,12 @@ export const background = {
       }
       await logActivity(`updated from ${r.previousVersion ?? "?"} to ${extensionVersion()}`);
       await removeRetiredStoreData().catch((e) => logError("removeRetiredStoreData", e));
-      await setUninstallPage();
     } else if (r.reason === "install") {
-      // Before the listing, which can run for minutes with the popup opened
-      // meanwhile. A failed write only shows the card once; it can't stop the setup.
-      await markWhatsNewSeen().catch((e) => {
-        console.error("Could not mark What's new as seen:", e);
-        void logError("markWhatsNewSeen", e);
-      });
       const firstClaimAt = firstClaimTime(new Date());
       await setStorageItem(FIRST_CLAIM_AT_KEY, firstClaimAt);
       await setStorageItem(WELCOME_PENDING_KEY, true);
       await browser.alarms.create(FIRST_CLAIM_ALARM, { when: Date.parse(firstClaimAt) });
       await logActivity(`installed ${extensionVersion()}; first claim ${firstClaimAt}`);
-      // Before the welcome tab. The install date is what the uninstall address reports
-      // as "kept for"; a failed write only leaves `installed` out of the address.
-      try {
-        await setStorageItem(INSTALLED_ON_KEY, todayUtc(new Date()));
-      } catch (e) {
-        await logError("saveInstalledOn", e);
-      }
-      await setUninstallPage();
-      try {
-        await browser.tabs.create({ url: withSiteLanguage(WELCOME_URL), active: true });
-      } catch (e) {
-        await logError("openWelcomePage", e);
-      }
       await this.listGamesAfterInstall();
     }
   },

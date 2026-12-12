@@ -16,7 +16,7 @@ afterEach(() => {
 
 describe('t', () => {
   it('returns a plain message', () => {
-    expect(t('extActionTitle')).toBe('Free Game Claimer');
+    expect(t('extActionTitle')).toBe("Don't Miss a Thing");
   });
 
   it('fills in a substitution', () => {

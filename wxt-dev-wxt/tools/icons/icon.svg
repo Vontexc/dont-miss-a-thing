@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Don't Miss a Thing: a gift with a notification dot on a night-blue tile.
+       48, 96 and 128 px; the toolbar sizes use toolbar.svg. Same drawing as AppLogo.tsx. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b2f6b"/>
+      <stop offset="1" stop-color="#12142b"/>
+    </linearGradient>
+    <linearGradient id="gift" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd36b"/>
+      <stop offset="1" stop-color="#ffa41f"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#tile)"/>
+  <rect x="26" y="52" width="76" height="20" rx="6" fill="url(#gift)"/>
+  <rect x="32" y="72" width="64" height="34" rx="6" fill="url(#gift)"/>
+  <rect x="58" y="52" width="12" height="54" fill="#12142b" opacity="0.55"/>
+  <path d="M64 52c-6-14-22-20-27-11-4 7 6 11 27 11Zm0 0c6-14 22-20 27-11 4 7-6 11-27 11Z" fill="none"
+        stroke="#ffd36b" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="100" cy="28" r="14" fill="#ff5d73" stroke="#12142b" stroke-width="5"/>
+</svg>

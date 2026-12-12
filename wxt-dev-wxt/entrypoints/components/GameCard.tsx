@@ -4,6 +4,7 @@ import {Platforms} from "@/entrypoints/enums/platforms.ts";
 import {gameMetaLine} from "@/entrypoints/utils/popupText.ts";
 import {t} from "@/entrypoints/utils/i18n.ts";
 import {cardImageUrl} from "@/entrypoints/utils/cardImage.ts";
+import StoreBadge from "@/entrypoints/components/StoreBadge.tsx";
 
 const FALLBACK_IMAGE = "/icon/128.png";
 
@@ -79,6 +80,7 @@ function GameCard({game, isNew = false, canOpen = false, canClaim = false, isRun
                         {isNew && <> <span className="game-new">{t("gameNewTag")}</span></>}
                     </p>
                     <p className="game-meta">
+                        <StoreBadge platform={game.platform} small/>
                         {gameMetaLine(game)}
                         {game.claimed && <> · <span className="game-claimed">{claimedLabel()}</span></>}
                         {game.unavailable && !game.claimed && <> · {t("gameUnavailableRegion")}</>}

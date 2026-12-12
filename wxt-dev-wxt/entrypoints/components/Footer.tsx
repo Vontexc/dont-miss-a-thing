@@ -1,16 +1,21 @@
 import {t} from "@/entrypoints/utils/i18n.ts";
-import {openProblemReport} from "@/entrypoints/utils/problemReport.ts";
-import {withSiteLanguage} from "@/entrypoints/utils/siteLanguage.ts";
+import {useCopyFeedback} from "@/entrypoints/hooks/useCopyFeedback.ts";
+import Icon from "@/entrypoints/components/Icon.tsx";
 
-// No Donate here: the header's Donate button is always on screen.
+// The project this one is built on; GPL-3.0 asks for the source to be named.
+const UPSTREAM_URL = "https://github.com/spin311/epic-free-games-claim";
+
 function Footer() {
+    const copied = useCopyFeedback();
     return (
         <footer className="app-footer">
-            <a href="https://github.com/spin311/epic-free-games-claim" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <button type="button" className="link-button" onClick={() => void openProblemReport()}>
-                {t("reportProblemFooter")}
+            <button type="button" className="link-button" onClick={copied.copy}>
+                <Icon name={copied.state === "copied" ? "check" : "copy"}/>
+                {copied.label}
             </button>
-            <a href={withSiteLanguage("https://svitspindler.com/contact")} target="_blank" rel="noopener noreferrer">{t("footerContact")}</a>
+            <a href={UPSTREAM_URL} target="_blank" rel="noopener noreferrer" title={t("footerBasedOnTooltip")}>
+                {t("footerBasedOn")}
+            </a>
         </footer>
     );
 }

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { CAPTCHA_NOTICE_ID, showCaptchaNotice } from './captchaNotice';
 
-const MESSAGE = 'Free Game Claimer: solve the captcha and the claim will finish by itself.';
+const MESSAGE = "Don't Miss a Thing: solve the captcha and the claim will finish by itself.";
 const PREFIX = '⚠ Captcha · ';
 
 describe('showCaptchaNotice', () => {

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The toolbar's 16 and 32 px: the same gift, cut down to shapes that stay
+       sharp on a 16 px grid, edge to edge so it reads on light and dark toolbars. -->
+  <rect x="0" y="0" width="32" height="32" rx="8" fill="#1d2050"/>
+  <rect x="5" y="13" width="22" height="6" rx="1.5" fill="#ffc23d"/>
+  <rect x="7" y="19" width="18" height="9" rx="1.5" fill="#ffb01f"/>
+  <rect x="14.5" y="13" width="3" height="15" fill="#1d2050" opacity="0.6"/>
+  <path d="M16 13c-2-4-6.5-5.5-7.6-3.2C7.5 11.6 10 13 16 13Zm0 0c2-4 6.5-5.5 7.6-3.2.9 1.8-1.6 3.2-7.6 3.2Z" fill="#ffc23d"/>
+  <circle cx="26" cy="6" r="5" fill="#ff5d73" stroke="#1d2050" stroke-width="1.5"/>
+</svg>

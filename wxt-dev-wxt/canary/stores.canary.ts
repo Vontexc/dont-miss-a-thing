@@ -69,11 +69,13 @@ function warnSkipped(message: string): void {
 // One real browser for the stores that only answer browsers. Headed:
 // confirmed Oct 2026, Epic's store answers any headless Chromium (old or new
 // mode) with 403, even from a home connection. CI provides a virtual display
-// (xvfb-run, see .github/workflows/canary.yml).
+// (xvfb-run, see .github/workflows/canary.yml). CANARY_BROWSER_CHANNEL=chrome
+// runs the installed Google Chrome instead (fresh temporary profile), for a
+// machine whose policy blocks Playwright's unsigned Chromium.
 let browser: Browser;
 
 beforeAll(async () => {
-  browser = await chromium.launch({ headless: false });
+  browser = await chromium.launch({ headless: false, channel: process.env.CANARY_BROWSER_CHANNEL || undefined });
 });
 
 afterAll(async () => {

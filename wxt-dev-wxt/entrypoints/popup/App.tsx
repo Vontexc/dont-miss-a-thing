@@ -7,11 +7,9 @@ import {ActiveTabs} from "@/entrypoints/enums/activeTabs.ts";
 import Settings from "@/entrypoints/components/Settings.tsx";
 import Footer from "@/entrypoints/components/Footer.tsx";
 import PopupHeader from "@/entrypoints/components/PopupHeader.tsx";
-import ReviewPrompt from "@/entrypoints/components/ReviewPrompt.tsx";
-import SponsorMilestonePrompt from "@/entrypoints/components/SponsorMilestonePrompt.tsx";
 import WelcomeCard from "@/entrypoints/components/WelcomeCard.tsx";
-import WhatsNewCard from "@/entrypoints/components/WhatsNewCard.tsx";
 import SignInNotice from "@/entrypoints/components/SignInNotice.tsx";
+import Icon from "@/entrypoints/components/Icon.tsx";
 import {usePromptChoice} from "@/entrypoints/hooks/usePromptChoice.ts";
 import {useCurrentGames} from "@/entrypoints/hooks/useCurrentGames.ts";
 import {useNewGames} from "@/entrypoints/hooks/useNewGames.ts";
@@ -21,7 +19,7 @@ import {t, tPlural} from "@/entrypoints/utils/i18n.ts";
 
 function App() {
     const [activeTab, setActiveTab] = useStorage<ActiveTabs>("activeTab", ActiveTabs.MAIN);
-    const {choice, claimedCount, answered} = usePromptChoice();
+    const {choice, answered} = usePromptChoice();
     // Read here for both tabs: what's new is decided once, as the popup opens.
     const freeGames = useCurrentGames();
     const newGames = useNewGames(freeGames);
@@ -44,24 +42,22 @@ function App() {
 
     return (
         <div className="App">
-            {/* choice is undefined until storage is read. One card at a time: no
-                Donate button while a card shows or before the choice is known.
-                Above the tabs, so a card shows on whichever tab opens. */}
-            <PopupHeader isReady={choice !== undefined} showSponsor={choice === null}/>
+            <PopupHeader isReady={choice !== undefined}/>
+            {/* Above the tabs, so it shows on whichever tab opens. */}
             {choice === 'welcome' && <WelcomeCard onAnswered={answered}/>}
-            {choice === 'whatsNew' && <WhatsNewCard onAnswered={answered}/>}
-            {choice === 'review' && <ReviewPrompt claimedCount={claimedCount} onAnswered={answered}/>}
-            {choice === 'sponsor' && <SponsorMilestonePrompt claimedCount={claimedCount} onAnswered={answered}/>}
             <SignInNotice/>
             <nav className="tabs" aria-label={t("tabsLabel")}>
                 <button type="button" onClick={() => setActiveTab(ActiveTabs.MAIN)}
                         className={activeTab === ActiveTabs.MAIN ? 'active' : ''}
-                        aria-current={activeTab === ActiveTabs.MAIN ? 'page' : undefined}>{t("settingsTab")}
+                        aria-current={activeTab === ActiveTabs.MAIN ? 'page' : undefined}>
+                    <Icon name="gear" size={14}/>
+                    {t("settingsTab")}
                 </button>
                 <button type="button" onClick={() => setActiveTab(ActiveTabs.FREE_GAMES)}
                         className={activeTab === ActiveTabs.FREE_GAMES ? 'active' : ''}
                         aria-current={activeTab === ActiveTabs.FREE_GAMES ? 'page' : undefined}
                         aria-label={tabNewCount > 0 ? `${t("freeGamesTab")}, ${tPlural("newGamesCount", tabNewCount)}` : undefined}>
+                    <Icon name="gift" size={14}/>
                     {t("freeGamesTab")}
                     {tabNewCount > 0 && <span className="tab-count">{tabNewCount}</span>}
                 </button>

@@ -4,8 +4,8 @@ import { useStorageValue } from "@/entrypoints/hooks/useStorage.ts";
 import { Platforms } from "@/entrypoints/enums/platforms.ts";
 import { activeProblem, HealthError, healthKey, PlatformHealth } from "@/entrypoints/utils/health.ts";
 import { canRetryClaim, healthHelp, healthLabel, healthTooltip } from "@/entrypoints/utils/popupText.ts";
-import { openProblemReport } from "@/entrypoints/utils/problemReport.ts";
 import Icon from "@/entrypoints/components/Icon.tsx";
+import { useCopyFeedback } from "@/entrypoints/hooks/useCopyFeedback.ts";
 import { t } from "@/entrypoints/utils/i18n.ts";
 import { isListOnly, LIST_ONLY_KEY } from "@/entrypoints/utils/listOnly.ts";
 
@@ -16,7 +16,7 @@ interface HealthStatusProps {
 // Shown next to a store's login status only while its list check or its
 // latest claim failed (see health.ts), the newer problem first. Clicking it
 // opens a dialog: what the problem means, what to try, the diagnostic and
-// when it happened, and a prefilled report (see problemReport.ts). A hover
+// when it happened, and a button that copies the diagnostics (see problemReport.ts). A hover
 // tooltip alone went unseen: reports came without the error.
 function HealthStatus({ platform }: HealthStatusProps) {
     const check = useStorageValue<PlatformHealth>(healthKey(platform, "check"));
@@ -30,6 +30,8 @@ function HealthStatus({ platform }: HealthStatusProps) {
     // backdrop must not close the dialog.
     const isPressOnBackdrop = useRef(false);
     const problem = newer(activeProblem(check), activeProblem(claim));
+    // Before the early return: hooks run on every render.
+    const copied = useCopyFeedback(problem ? { platform, problem: problem.problem } : undefined);
     if (!problem) return null;
     const isRetryable = canRetryClaim(platform, problem.problem, listOnly);
 
@@ -47,8 +49,6 @@ function HealthStatus({ platform }: HealthStatusProps) {
             .catch((e: unknown) => console.error("Asking for Epic's claim again failed:", e));
         close();
     };
-
-    const report = () => void openProblemReport({ platform, problem: problem.problem });
 
     return (
         <>
@@ -74,8 +74,8 @@ function HealthStatus({ platform }: HealthStatusProps) {
                             </>
                         ) : (
                             <>
-                                <button type="button" className="btn btn-primary" onClick={report}>
-                                    {t("reportProblem")}
+                                <button type="button" className="btn btn-primary" onClick={copied.copy}>
+                                    {copied.label}
                                 </button>
                                 <button type="button" className="btn btn-secondary" onClick={close}>{t("dialogClose")}</button>
                             </>
@@ -84,7 +84,7 @@ function HealthStatus({ platform }: HealthStatusProps) {
                     {isRetryable && (
                         <p className="health-dialog__report">
                             {t("healthReportIfRepeats")}{" "}
-                            <button type="button" className="link-button" onClick={report}>{t("healthReportIt")}</button>
+                            <button type="button" className="link-button" onClick={copied.copy}>{copied.label}</button>
                         </p>
                     )}
                 </div>

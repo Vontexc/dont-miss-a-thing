@@ -1,0 +1,498 @@
+{
+  "extName": {
+    "message": "Don't Miss a Thing"
+  },
+  "extDescription": {
+    "message": "Holt dir automatisch die Gratisspiele von Epic Games Store, Steam und GOG. Einfach angemeldet bleiben."
+  },
+  "extActionTitle": {
+    "message": "Don't Miss a Thing"
+  },
+  "catalogLocale": {
+    "message": "de"
+  },
+  "headerClaimedCount_one": {
+    "message": "$COUNT$ Spiel geholt",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "headerClaimedCount_other": {
+    "message": "$COUNT$ Spiele geholt",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "47"
+      }
+    }
+  },
+  "headerClaimingStatus": {
+    "message": "Wird geholt …"
+  },
+  "headerClaimingProgress": {
+    "message": "Hole $CURRENT$ von $TOTAL$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "2"
+      },
+      "total": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "lastCheckJustNow": {
+    "message": "Gerade eben geprüft"
+  },
+  "lastCheckToday": {
+    "message": "Geprüft um $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "14:05"
+      }
+    }
+  },
+  "lastCheckEarlier": {
+    "message": "Geprüft am $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Dec 11, 14:05"
+      }
+    }
+  },
+  "newGamesCount_one": {
+    "message": "$COUNT$ neues Spiel",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "newGamesCount_other": {
+    "message": "$COUNT$ neue Spiele",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "newGamesNone": {
+    "message": "keine neuen Spiele"
+  },
+  "gameNewTag": {
+    "message": "Neu"
+  },
+  "tabsLabel": {
+    "message": "Bereiche"
+  },
+  "settingsTab": {
+    "message": "Einstellungen"
+  },
+  "freeGamesTab": {
+    "message": "Gratisspiele"
+  },
+  "autoClaimSwitch": {
+    "message": "Automatisch holen"
+  },
+  "autoClaimPaused": {
+    "message": "pausiert"
+  },
+  "claimNowButton": {
+    "message": "Jetzt holen"
+  },
+  "claimNowButtonBusy": {
+    "message": "Wird geholt …"
+  },
+  "checkNowButton": {
+    "message": "Jetzt prüfen"
+  },
+  "checkNowButtonBusy": {
+    "message": "Wird geprüft …"
+  },
+  "listOnlySwitch": {
+    "message": "Spiele nur auflisten"
+  },
+  "listOnlyHint": {
+    "message": "Prüft die Stores und listet ihre Gratisspiele auf; du holst jedes Spiel selbst über seine Karte."
+  },
+  "scheduleCheckLabel": {
+    "message": "Prüfen"
+  },
+  "scheduleAtLabel": {
+    "message": "um"
+  },
+  "scheduleHourTooltip": {
+    "message": "Die tägliche Prüfung wartet bis zu dieser Uhrzeit. Ist der Browser dann geschlossen, läuft sie, sobald du ihn an diesem Tag wieder öffnest."
+  },
+  "scheduleAnyTime": {
+    "message": "Beliebig"
+  },
+  "frequencyBrowserStart": {
+    "message": "Beim Browserstart"
+  },
+  "frequencyHourly": {
+    "message": "Stündlich"
+  },
+  "frequencyEvery6Hours": {
+    "message": "Alle 6 Stunden"
+  },
+  "frequencyEvery12Hours": {
+    "message": "Alle 12 Stunden"
+  },
+  "frequencyDaily": {
+    "message": "Einmal täglich"
+  },
+  "storesLabel": {
+    "message": "Stores"
+  },
+  "loginLoggedIn": {
+    "message": "Angemeldet"
+  },
+  "loginLoggedInTooltip": {
+    "message": "Beim letzten Durchlauf angemeldet"
+  },
+  "loginLogIn": {
+    "message": "Anmelden"
+  },
+  "signedOutNotice": {
+    "message": "$STORE$: nicht angemeldet, daher können die Gratisspiele nicht geholt werden.",
+    "placeholders": {
+      "store": {
+        "content": "$1",
+        "example": "Epic Games"
+      }
+    }
+  },
+  "loginSignedOutTooltip": {
+    "message": "Beim letzten Durchlauf nicht angemeldet – Gratisspiele können nicht geholt werden. Klicken zum Anmelden."
+  },
+  "loginUncheckedTooltip": {
+    "message": "Noch nicht geprüft – klicken zum Anmelden."
+  },
+  "healthNetwork": {
+    "message": "Store nicht erreichbar"
+  },
+  "healthChanged": {
+    "message": "Store geändert"
+  },
+  "healthCaptcha": {
+    "message": "Captcha nötig"
+  },
+  "healthAction": {
+    "message": "Braucht dich"
+  },
+  "healthUnfinished": {
+    "message": "Nicht fertig geholt"
+  },
+  "healthTooltip": {
+    "message": "$DETAIL$ ($TIME$)",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "Epic's checkout didn't finish; it's retried tomorrow"
+      },
+      "time": {
+        "content": "$2",
+        "example": "11/14/2026, 9:30:00 AM"
+      }
+    }
+  },
+  "healthOpenDetails": {
+    "message": "Zeigen, was los ist"
+  },
+  "healthNetworkHelp": {
+    "message": "Die Erweiterung konnte $STORE$ auch nach mehreren Versuchen nicht erreichen. Das gibt sich oft von selbst. Passiert es weiter, prüfe, ob $STORE$ in diesem Browser aufgeht und ob ein VPN, DNS-Filter oder Werbeblocker die Seite blockiert.",
+    "placeholders": {
+      "store": {
+        "content": "$1",
+        "example": "Epic Games"
+      }
+    }
+  },
+  "healthChangedHelp": {
+    "message": "$STORE$ hat anders geantwortet als erwartet; der Store hat sich vermutlich geändert. Die Erweiterung braucht ein Update – kopiere dafür die Diagnose.",
+    "placeholders": {
+      "store": {
+        "content": "$1",
+        "example": "Epic Games"
+      }
+    }
+  },
+  "healthCaptchaHelp": {
+    "message": "$STORE$ möchte im geöffneten Tab ein Captcha gelöst haben. Löse es dort, dann wird das Spiel von selbst fertig geholt.",
+    "placeholders": {
+      "store": {
+        "content": "$1",
+        "example": "Epic Games"
+      }
+    }
+  },
+  "healthActionHelp": {
+    "message": "$STORE$ möchte, dass du auf der Seite eines Spiels erst etwas erledigst, etwa dein Alter bestätigst oder eine Sicherheitsprüfung bestehst. Erledige es im geöffneten Tab, dann geht es von selbst weiter – oder drück danach auf „Nochmal versuchen“.",
+    "placeholders": {
+      "store": {
+        "content": "$1",
+        "example": "Epic Games"
+      }
+    }
+  },
+  "healthUnfinishedHelp": {
+    "message": "Beim Holen auf $STORE$ wurde abgebrochen, bevor das Spiel hinzugefügt war. Drück auf „Nochmal versuchen“, sonst wird es beim nächsten Durchlauf erneut versucht.",
+    "placeholders": {
+      "store": {
+        "content": "$1",
+        "example": "Epic Games"
+      }
+    }
+  },
+  "healthActionHelpListOnly": {
+    "message": "$STORE$ möchte, dass du auf der Seite eines Spiels erst etwas erledigst, etwa dein Alter bestätigst oder eine Sicherheitsprüfung bestehst. Erledige es im geöffneten Tab, dann geht es von selbst weiter – oder drück danach auf der Karte des Spiels auf „Holen“.",
+    "placeholders": {
+      "store": {
+        "content": "$1",
+        "example": "Epic Games"
+      }
+    }
+  },
+  "healthUnfinishedHelpListOnly": {
+    "message": "Beim Holen auf $STORE$ wurde abgebrochen, bevor das Spiel hinzugefügt war. Drück auf der Karte des Spiels auf „Holen“, um es nochmal zu versuchen.",
+    "placeholders": {
+      "store": {
+        "content": "$1",
+        "example": "Epic Games"
+      }
+    }
+  },
+  "dialogClose": {
+    "message": "Schließen"
+  },
+  "healthEpicGetButtonMissing": {
+    "message": "Auf der Seite eines Gratisspiels fehlt der „Get“-Button"
+  },
+  "healthEpicCheckoutUnfinished": {
+    "message": "Der Epic-Checkout wurde nicht abgeschlossen; morgen wird es erneut versucht"
+  },
+  "healthEpicCaptcha": {
+    "message": "Epic möchte im geöffneten Tab ein Captcha gelöst haben, um das Spiel fertig zu holen"
+  },
+  "healthEpicGate": {
+    "message": "Epic bittet dich, auf der Seite eines Spiels etwas zu bestätigen, etwa dein Geburtsdatum"
+  },
+  "healthEpicSecurityCheck": {
+    "message": "Epic hat statt der Spielseite eine Sicherheitsprüfung („Verify you are human“) gezeigt"
+  },
+  "steamMinRatingLabel": {
+    "message": "Mind. Bewertung"
+  },
+  "steamMinRatingTooltip": {
+    "message": "Kostenlose Steam-Spiele mit schlechteren Bewertungen als dieser überspringen."
+  },
+  "steamMinRatingAny": {
+    "message": "Alle"
+  },
+  "steamMinRatingOption": {
+    "message": "$PERCENT$ %+ · $RATING$",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "80"
+      },
+      "rating": {
+        "content": "$2",
+        "example": "Very Positive"
+      }
+    }
+  },
+  "steamMinRatingCustom": {
+    "message": "$PERCENT$ %+ · Eigener Wert",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "73"
+      }
+    }
+  },
+  "steamRatingVeryPositive": {
+    "message": "Sehr positiv"
+  },
+  "steamRatingMostlyPositive": {
+    "message": "Größtenteils positiv"
+  },
+  "steamRatingMixed": {
+    "message": "Ausgeglichen"
+  },
+  "steamRatingMostlyNegative": {
+    "message": "Größtenteils negativ"
+  },
+  "epicSales": {
+    "message": "Zeitlich begrenzte 100-%-Rabatte"
+  },
+  "epicAndroid": {
+    "message": "Gratisspiele für Android"
+  },
+  "epicIos": {
+    "message": "Gratisspiele für iPhone und iPad (nur EU)"
+  },
+  "accessRequestFailed": {
+    "message": "Der Browser hat dieser Erweiterung den Zugriff auf $SITE$ nicht erlaubt. Erlaube ihn in den Erweiterungseinstellungen des Browsers und versuch es dann nochmal.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "store.epicgames.com"
+      }
+    }
+  },
+  "captchaNotice": {
+    "message": "Don't Miss a Thing: Löse das Captcha, dann wird das Spiel von selbst fertig geholt."
+  },
+  "epicActionNotice": {
+    "message": "Don't Miss a Thing: Erledige, worum diese Seite bittet, dann wird das Spiel von selbst fertig geholt."
+  },
+  "captchaTabTitle": {
+    "message": "Captcha"
+  },
+  "healthReportIfRepeats": {
+    "message": "Passiert das öfter?"
+  },
+  "healthRetry": {
+    "message": "Nochmal versuchen"
+  },
+  "gamesEmpty": {
+    "message": "Gerade gibt es keine Gratisspiele."
+  },
+  "gamesFilterEmpty": {
+    "message": "Kein Spiel passt zu diesem Filter."
+  },
+  "platformFilterLabel": {
+    "message": "Nach Plattform filtern"
+  },
+  "comingNextTitle": {
+    "message": "Demnächst ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "comingNextHide": {
+    "message": "Ausblenden"
+  },
+  "comingNextShow": {
+    "message": "Anzeigen"
+  },
+  "gameInLibrary": {
+    "message": "In der Bibliothek"
+  },
+  "gameUnavailableRegion": {
+    "message": "In deiner Region nicht verfügbar"
+  },
+  "gameOpenButton": {
+    "message": "Öffnen"
+  },
+  "gameClaimButton": {
+    "message": "Holen"
+  },
+  "gameClaimStarted": {
+    "message": "Gestartet"
+  },
+  "gameFreeUntil": {
+    "message": "Gratis bis $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Nov 13"
+      }
+    }
+  },
+  "gameFreeFrom": {
+    "message": "Ab $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Nov 13"
+      }
+    }
+  },
+  "gameDateRange": {
+    "message": "$START$ – $END$",
+    "placeholders": {
+      "start": {
+        "content": "$1",
+        "example": "Nov 13"
+      },
+      "end": {
+        "content": "$2",
+        "example": "Nov 20"
+      }
+    }
+  },
+  "badgeUpdated": {
+    "message": "Neu"
+  },
+  "welcomeTitle": {
+    "message": "So funktioniert Don't Miss a Thing"
+  },
+  "welcomeText": {
+    "message": "Die Erweiterung holt Gratisspiele mit den Store-Konten, mit denen du in diesem Browser angemeldet bist. Bist du schon angemeldet, musst du nichts weiter tun."
+  },
+  "welcomeFirstClaimAt": {
+    "message": "Erster Durchlauf um $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "10:30"
+      }
+    }
+  },
+  "welcomeFirstClaimTomorrow": {
+    "message": "Erster Durchlauf morgen um $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "10:30"
+      }
+    }
+  },
+  "welcomeFirstClaimSoon": {
+    "message": "Der erste Durchlauf startet gleich"
+  },
+  "welcomeFirstClaimRunning": {
+    "message": "Erster Durchlauf läuft …"
+  },
+  "welcomeAutoClaimOff": {
+    "message": "„Automatisch holen“ ist aus: Drück auf „Jetzt holen“."
+  },
+  "welcomeGotIt": {
+    "message": "Verstanden"
+  },
+  "headerAutoOn": {
+    "message": "Auto an"
+  },
+  "headerAutoOff": {
+    "message": "Pausiert"
+  },
+  "copyDiagnostics": {
+    "message": "Diagnose kopieren"
+  },
+  "diagnosticsCopied": {
+    "message": "Kopiert"
+  },
+  "diagnosticsCopyFailed": {
+    "message": "Kopieren fehlgeschlagen"
+  },
+  "footerBasedOn": {
+    "message": "Basiert auf Free Game Claimer"
+  },
+  "footerBasedOnTooltip": {
+    "message": "Free Game Claimer von spin311, lizenziert unter GPL-3.0"
+  }
+}

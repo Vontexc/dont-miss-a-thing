@@ -7,18 +7,12 @@ import { HEALTH_KEYS, PlatformHealth } from '@/entrypoints/utils/health.ts';
 import { ACCESS_GROUP_ORIGINS } from '@/entrypoints/utils/optionalAccess.ts';
 import { logActivity } from '@/entrypoints/utils/activityLog.ts';
 import { ALARM_NAME } from '@/entrypoints/utils/scheduling.ts';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import {
-  buildReportUrl,
   collectDiagnostics,
+  copyDiagnostics,
   describeHealth,
   MAX_DETAIL_LENGTH,
   MAX_DIAGNOSTICS_LENGTH,
-  MAX_REPORT_URL_LENGTH,
-  openProblemReport,
-  pasteReportUrl,
-  REPORT_TEMPLATE,
   reportClipboardText,
 } from './problemReport';
 
@@ -96,38 +90,8 @@ describe('describeHealth', () => {
   });
 });
 
-describe('buildReportUrl', () => {
-  it('opens the problem-report form with the diagnostics filled in', () => {
-    const url = new URL(buildReportUrl('Extension: 3.7.0'));
-
-    expect(`${url.origin}${url.pathname}`).toBe('https://github.com/spin311/epic-free-games-claim/issues/new');
-    expect(url.searchParams.get('template')).toBe(REPORT_TEMPLATE);
-    expect(url.searchParams.get('diagnostics')).toBe('Extension: 3.7.0');
-    expect(url.searchParams.has('title')).toBe(false);
-  });
-
-  it('titles a store warning\'s report in English with the store and the problem', () => {
-    const url = new URL(buildReportUrl('d', { platform: Platforms.Epic, problem: 'network' }));
-
-    expect(url.searchParams.get('title')).toBe('[Epic Games] Can\'t reach store');
-    expect(url.searchParams.get('store')).toBe('Epic Games');
-  });
-});
-
-// Firefox: FGC declares to Mozilla that it collects no data, so nothing from
-// the browser goes into the form's address. The details go to the clipboard,
-// and the form's required Diagnostics field opens empty for the paste.
-describe('pasteReportUrl', () => {
-  it('opens the form with only the template, leaving Diagnostics empty', () => {
-    const url = new URL(pasteReportUrl());
-
-    expect(`${url.origin}${url.pathname}`).toBe('https://github.com/spin311/epic-free-games-claim/issues/new');
-    expect([...url.searchParams.entries()]).toEqual([['template', REPORT_TEMPLATE]]);
-  });
-});
-
 describe('reportClipboardText', () => {
-  it("starts with the store warning's title, which Firefox can't put in the address", () => {
+  it("starts with the store warning's title", () => {
     expect(reportClipboardText('Extension: 4.1.5', { platform: Platforms.Epic, problem: 'network' }))
       .toBe("[Epic Games] Can't reach store\nExtension: 4.1.5");
   });
@@ -137,19 +101,13 @@ describe('reportClipboardText', () => {
   });
 });
 
-describe('openProblemReport', () => {
+describe('copyDiagnostics', () => {
   const writeText = vi.fn<(text: string) => Promise<void>>();
-  const openedUrls: string[] = [];
 
   beforeEach(() => {
     fakeBrowser.reset();
     fakeBrowser.runtime.getManifest = (() => ({ version: '4.1.5' })) as unknown as typeof fakeBrowser.runtime.getManifest;
     vi.spyOn(fakeBrowser.permissions, 'contains').mockResolvedValue(false);
-    openedUrls.length = 0;
-    vi.spyOn(fakeBrowser.tabs, 'create').mockImplementation((async ({ url }: { url?: string }) => {
-      openedUrls.push(url ?? '');
-      return {};
-    }) as unknown as typeof fakeBrowser.tabs.create);
     writeText.mockReset().mockResolvedValue(undefined);
     vi.stubGlobal('navigator', { userAgent: 'Test browser', clipboard: { writeText } });
   });
@@ -159,39 +117,20 @@ describe('openProblemReport', () => {
     vi.restoreAllMocks();
   });
 
-  it('in Firefox copies the details and keeps them out of the address', async () => {
-    await openProblemReport({ platform: Platforms.Epic, problem: 'network' }, true);
+  it("copies a store warning's title, then the diagnostics, and opens no tab", async () => {
+    const create = vi.spyOn(fakeBrowser.tabs, 'create');
 
-    expect(writeText).toHaveBeenCalledOnce();
-    const copied = writeText.mock.calls[0][0];
-    expect(copied).toMatch(/^\[Epic Games\] Can't reach store\nExtension: 4\.1\.5\n/);
-    expect(openedUrls).toEqual([pasteReportUrl()]);
+    expect(await copyDiagnostics({ platform: Platforms.Epic, problem: 'network' })).toBe(true);
+
+    expect(writeText.mock.calls[0][0]).toMatch(/^\[Epic Games\] Can't reach store\nExtension: 4\.1\.5\n/);
+    expect(create).not.toHaveBeenCalled();
   });
 
-  it('in Firefox opens the bare form when the clipboard refuses', async () => {
+  it('answers false when the clipboard refuses', async () => {
     writeText.mockRejectedValue(new Error('Clipboard write was blocked'));
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 
-    await openProblemReport(undefined, true);
-
-    expect(openedUrls).toEqual([pasteReportUrl()]);
-  });
-
-  it('in Chrome fills the details into the address, as before', async () => {
-    await openProblemReport({ platform: Platforms.Epic, problem: 'network' }, false);
-
-    expect(writeText).not.toHaveBeenCalled();
-    const url = new URL(openedUrls[0]);
-    expect(url.searchParams.get('title')).toBe("[Epic Games] Can't reach store");
-    expect(url.searchParams.get('store')).toBe('Epic Games');
-    expect(url.searchParams.get('diagnostics')).toMatch(/^Extension: 4\.1\.5\n/);
-  });
-
-  it('opens one form for a double click', async () => {
-    await Promise.all([openProblemReport(undefined, true), openProblemReport(undefined, true)]);
-
-    expect(writeText).toHaveBeenCalledOnce();
-    expect(openedUrls).toHaveLength(1);
+    expect(await copyDiagnostics()).toBe(false);
   });
 });
 
@@ -380,43 +319,13 @@ describe('collectDiagnostics', () => {
 });
 
 describe('report size', () => {
-  it('cuts a long store message and the whole diagnostics, so GitHub accepts the URL', () => {
+  it('cuts a long store message', () => {
     const health: PlatformHealth = {
       lastOkAt: null,
       lastError: { problem: 'changed', detail: 'x'.repeat(5000), at: '2026-11-14T05:30:00.000Z' },
     };
-    const line = describeHealth(health);
-    const url = buildReportUrl('y'.repeat(20_000), { platform: Platforms.Steam, problem: 'changed' });
 
-    expect(line.length).toBeLessThan(MAX_DETAIL_LENGTH + 100);
-    expect(new URL(url).searchParams.get('diagnostics')?.length).toBe(MAX_DIAGNOSTICS_LENGTH);
-    expect(url.length).toBeLessThan(8000);
-  });
-
-  // Encoded, one "–" or CJK character takes 9 characters of the URL.
-  it('keeps the URL within its limit for text that encodes long', () => {
-    const url = buildReportUrl('Bread – 面包\n'.repeat(400), { platform: Platforms.Epic, problem: 'changed' });
-
-    expect(url.length).toBeLessThanOrEqual(MAX_REPORT_URL_LENGTH);
-    expect(new URL(url).searchParams.get('diagnostics')).toMatch(/^Bread – 面包\n/);
-  });
-});
-
-// The form's field ids are what buildReportUrl fills in.
-describe('problem-report issue form', () => {
-  it('exists under the template name and has the store and diagnostics fields', () => {
-    const form = readFileSync(fileURLToPath(new URL(`../../../.github/ISSUE_TEMPLATE/${REPORT_TEMPLATE}`, import.meta.url)), 'utf8');
-
-    expect(form).toMatch(/^\s+id: store$/m);
-    expect(form).toMatch(/^\s+id: diagnostics$/m);
-  });
-
-  // Firefox reports came in with the old paste note left in place (#120, #122).
-  it('requires Diagnostics and asks for the paste in its placeholder', () => {
-    const form = readFileSync(fileURLToPath(new URL(`../../../.github/ISSUE_TEMPLATE/${REPORT_TEMPLATE}`, import.meta.url)), 'utf8');
-    const field = form.slice(form.indexOf('id: diagnostics'));
-
-    expect(field).toMatch(/^\s+placeholder: .*[Pp]aste/m);
-    expect(field).toMatch(/validations:\s+required: true/);
+    expect(describeHealth(health).length).toBeLessThan(MAX_DETAIL_LENGTH + 100);
+    expect(MAX_DIAGNOSTICS_LENGTH).toBe(4000);
   });
 });

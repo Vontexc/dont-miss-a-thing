@@ -1,14 +1,14 @@
 {
   "extName": {
-    "message": "Free Game Claimer: Epic, Steam, GOG, Prime",
-    "description": "Extension name in the browser's extension list and on the store pages. At most 45 characters (addons.mozilla.org limit). Keep \"Free Game Claimer\" and the store names in English."
+    "message": "Don't Miss a Thing",
+    "description": "Extension name in the browser's extension list and on the store pages. At most 45 characters (addons.mozilla.org limit). Keep \"Don't Miss a Thing\" and the store names in English."
   },
   "extDescription": {
-    "message": "Automatically claim free games from Epic Games Store, Steam, GOG, IndieGala and Prime Gaming. Just stay signed in.",
+    "message": "Claims the free games of the Epic Games Store, Steam and GOG for you. Just stay signed in.",
     "description": "Short description in the browser's extension list and on the store pages. At most 132 characters (Chrome Web Store limit). Keep the store names in English."
   },
   "extActionTitle": {
-    "message": "Free Game Claimer",
+    "message": "Don't Miss a Thing",
     "description": "Tooltip on the extension's toolbar button. The product name: keep it in English."
   },
   "catalogLocale": {
@@ -98,14 +98,6 @@
   "gameNewTag": {
     "message": "New",
     "description": "Popup, Free Games tab: a small tag after a game's title when the popup hasn't shown that game before."
-  },
-  "sponsorPill": {
-    "message": "Donate",
-    "description": "Small button-like link after a heart in the popup header's right corner; opens the website's donate page. About 10 characters fit."
-  },
-  "sponsorPillTooltip": {
-    "message": "Donate once or monthly. From $$5 a month, your name goes in the README.",
-    "description": "Tooltip on the header's Donate link. Write $$ for a dollar sign: $$5 shows as $5."
   },
   "tabsLabel": {
     "message": "Sections",
@@ -258,7 +250,7 @@
     }
   },
   "healthChangedHelp": {
-    "message": "$STORE$ answered in a way the extension doesn't recognise, so the store has probably changed. The extension needs an update: please report it.",
+    "message": "$STORE$ answered in a way the extension doesn't recognise, so the store has probably changed. The extension needs an update; copy the diagnostics for it.",
     "description": "Explanation of the \"Store changed\" warning. $STORE$ is the store's name.",
     "placeholders": {
       "store": { "content": "$1", "example": "Epic Games" }
@@ -298,14 +290,6 @@
     "placeholders": {
       "store": { "content": "$1", "example": "Epic Games" }
     }
-  },
-  "reportProblem": {
-    "message": "Report this problem",
-    "description": "Button in a store warning's explanation: opens a GitHub issue prefilled with diagnostics."
-  },
-  "reportProblemFooter": {
-    "message": "Report a problem",
-    "description": "Link at the bottom of the popup: opens a GitHub issue prefilled with diagnostics."
   },
   "dialogClose": {
     "message": "Close",
@@ -394,12 +378,12 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: solve the captcha and the claim will finish by itself.",
-    "description": "Banner shown on Epic's page while a captcha waits for the user. Keep \"Free Game Claimer\" in English."
+    "message": "Don't Miss a Thing: solve the captcha and the claim will finish by itself.",
+    "description": "Banner shown on Epic's page while a captcha waits for the user. Keep \"Don't Miss a Thing\" in English."
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: do what this page asks and the claim will finish by itself.",
-    "description": "Banner shown on Epic's page while an age check or a security check waits for the user. Keep \"Free Game Claimer\" in English."
+    "message": "Don't Miss a Thing: do what this page asks and the claim will finish by itself.",
+    "description": "Banner shown on Epic's page while an age check or a security check waits for the user. Keep \"Don't Miss a Thing\" in English."
   },
   "captchaTabTitle": {
     "message": "Captcha",
@@ -408,10 +392,6 @@
   "healthReportIfRepeats": {
     "message": "Keeps happening?",
     "description": "Dialog of a warning that offers Try again (such as \"Claim unfinished\"), small line under the buttons, followed by a link-style button (healthReportIt) that opens a problem report. Short question, up to about 25 characters."
-  },
-  "healthReportIt": {
-    "message": "Report it",
-    "description": "Link-style button after \"Keeps happening?\" in a warning's dialog that offers Try again: opens a prefilled problem report. One or two words."
   },
   "healthRetry": {
     "message": "Try again",
@@ -486,98 +466,12 @@
       "end": { "content": "$2", "example": "Nov 20" }
     }
   },
-  "reviewPromptTitle": {
-    "message": "Enjoying Free Game Claimer?",
-    "description": "Heading of a card above the tabs that asks for a store rating. Keep \"Free Game Claimer\" in English."
-  },
-  "reviewPromptBody_one": {
-    "message": "It has claimed $COUNT$ game for you. A quick rating helps other players find it.",
-    "description": "Text of the rating card. \"It\" is the extension. Form for counts your language treats as singular.",
-    "placeholders": {
-      "count": { "content": "$1", "example": "1" }
-    }
-  },
-  "reviewPromptBody_other": {
-    "message": "It has claimed $COUNT$ games for you. A quick rating helps other players find it.",
-    "description": "Text of the rating card. \"It\" is the extension. Form for all other counts.",
-    "placeholders": {
-      "count": { "content": "$1", "example": "5" }
-    }
-  },
-  "reviewPromptRate": {
-    "message": "Rate it",
-    "description": "Button on the rating card that opens the store's review page. Shares a row with two other actions."
-  },
-  "promptNotNow": {
-    "message": "Not now",
-    "description": "Button on the rating card and on the donate card that hides the card."
-  },
-  "reviewPromptReport": {
-    "message": "Not working? Report it",
-    "description": "Link at the end of the rating card's button row; opens the issue tracker. Shares the row with two buttons and doesn't wrap: keep it short."
-  },
-  "sponsorCardTitle_one": {
-    "message": "It has claimed $COUNT$ game for you",
-    "description": "Heading of a thank-you card that asks for a donation, shown after 20 or more claims. \"It\" is the extension; the number is in bold. Form for counts your language treats as singular.",
-    "placeholders": {
-      "count": { "content": "$1", "example": "1" }
-    }
-  },
-  "sponsorCardTitle_other": {
-    "message": "It has claimed $COUNT$ games for you",
-    "description": "Heading of a thank-you card that asks for a donation, shown after 20 or more claims. \"It\" is the extension; the number is in bold. Form for all other counts.",
-    "placeholders": {
-      "count": { "content": "$1", "example": "20" }
-    }
-  },
-  "sponsorCardBody": {
-    "message": "Free and built in my spare time. Donations keep it working when stores change.",
-    "description": "Text of the donation card. \"my\" is the developer; \"it\" is the extension."
-  },
-  "sponsorCardButton": {
-    "message": "Donate from $$2",
-    "description": "Main button of the donation card, after a heart; opens the website's donate page. Doesn't wrap. Write $$ for a dollar sign: $$2 shows as $2."
-  },
-  "footerContact": {
-    "message": "Contact",
-    "description": "Link at the bottom of the popup, after GitHub and Report a problem."
-  },
   "badgeUpdated": {
     "message": "New",
     "description": "Text on the toolbar button's badge after the extension updates. At most 4 characters: the badge cuts off the rest."
   },
-  "whatsNewTitle": {
-    "message": "What's new in $VERSION$",
-    "description": "Title of the \"What's new\" card shown once at the top of the popup after an update. $VERSION$ is the release, like 4.0.",
-    "placeholders": {
-      "version": { "content": "$1", "example": "4.0" }
-    }
-  },
-  "whatsNewListOnly": {
-    "message": "Turn on \"$SWITCH$\" to claim only the games you pick, each from its card.",
-    "description": "What's new card, first point: the new switch under Auto-claim. While it is on, nothing is claimed by itself, and each game's card in the Free Games tab has a Claim button. $SWITCH$ is that switch's name (listOnlySwitch); keep the quotation marks around it.",
-    "placeholders": {
-      "switch": { "content": "$1", "example": "Only list games" }
-    }
-  },
-  "whatsNewEpicOneByOne": {
-    "message": "Epic games are claimed one at a time, with a pause between them, to run into fewer captchas.",
-    "description": "What's new card, second point: Epic's claim tabs now open one after another, with a pause of 30 to 90 seconds, meant to make Epic ask for a captcha less often. One short sentence."
-  },
-  "whatsNewSteamFixed": {
-    "message": "Steam claims are fixed: free games now get added to your account.",
-    "description": "What's new card, third point: before this release Steam's free-to-keep games were often not added to the account; now they are. One short sentence."
-  },
-  "whatsNewGotIt": {
-    "message": "Got it",
-    "description": "Button on the What's new card that hides it for good."
-  },
-  "whatsNewReadMore": {
-    "message": "Read more",
-    "description": "Link on the What's new card to the release notes on the website. Shares a row with the button: keep it short."
-  },
   "welcomeTitle": {
-    "message": "How Free Game Claimer works",
+    "message": "How Don't Miss a Thing works",
     "description": "Title of the welcome card at the top of the popup, shown to fresh installs."
   },
   "welcomeText": {
@@ -620,8 +514,32 @@
     "message": "Got it",
     "description": "Button on the welcome card that dismisses it."
   },
-  "welcomeHowItWorks": {
-    "message": "How it works",
-    "description": "Link on the welcome card to the setup page on the website. Shares a row with the buttons: keep it short."
+  "headerAutoOn": {
+    "message": "Auto on",
+    "description": "Popup header, right corner: scheduled checks are on. Very short."
+  },
+  "headerAutoOff": {
+    "message": "Paused",
+    "description": "Popup header, right corner: scheduled checks are off (the Auto-claim switch). Very short."
+  },
+  "copyDiagnostics": {
+    "message": "Copy diagnostics",
+    "description": "Button in a store warning's explanation and link at the bottom of the popup: copies the extension's diagnostics to the clipboard."
+  },
+  "diagnosticsCopied": {
+    "message": "Copied",
+    "description": "Replaces \"Copy diagnostics\" for a few seconds once the copy went through."
+  },
+  "diagnosticsCopyFailed": {
+    "message": "Couldn't copy",
+    "description": "Replaces \"Copy diagnostics\" for a few seconds when the browser refused the clipboard."
+  },
+  "footerBasedOn": {
+    "message": "Based on Free Game Claimer",
+    "description": "Link at the bottom of the popup to the project this extension is built on. Keep \"Free Game Claimer\" in English."
+  },
+  "footerBasedOnTooltip": {
+    "message": "Free Game Claimer by spin311, licensed under GPL-3.0",
+    "description": "Tooltip on \"Based on Free Game Claimer\"."
   }
 }

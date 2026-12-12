@@ -19,15 +19,10 @@ import {
     TOGGLE_ACCESS_GROUPS,
 } from "@/entrypoints/utils/optionalAccess.ts";
 
-// A problem report is a GitHub issue the user opens and submits themselves.
-// The form (.github/ISSUE_TEMPLATE/problem-report.yml) takes the diagnostics
-// below in its "diagnostics" field and the store in its "store" field. Chrome
-// fills them in through the form's address, so GitHub receives them when the
-// tab opens; Firefox copies them to the clipboard instead (see pasteReportUrl).
-const NEW_ISSUE_URL = "https://github.com/spin311/epic-free-games-claim/issues/new";
-export const REPORT_TEMPLATE = "problem-report.yml";
+// The diagnostics go to the clipboard, nowhere else: the user pastes them
+// wherever they ask for help. Nothing leaves the browser by itself.
 
-// English on purpose: these titles are for the maintainer to search and sort.
+// English on purpose, like the diagnostics: they are for whoever debugs it.
 const PROBLEM_TITLES: Record<HealthProblem, string> = {
     network: "Can't reach store",
     changed: "Store changed",
@@ -50,8 +45,8 @@ const STORE_GAMES: Record<Platforms, { games: string; attempts?: string }> = {
     [Platforms.GOG]: { games: "gogGames" },
 };
 
-// Best-effort, for Firefox's report: clipboard access can be denied by the
-// browser regardless of permissions, and from some contexts the write stays
+// Best-effort: clipboard access can be denied by the browser regardless of
+// permissions, and from some contexts the write stays
 // pending forever instead of rejecting, so it's bounded by a timeout.
 const CLIPBOARD_TIMEOUT_MS = 2000;
 
@@ -71,11 +66,10 @@ export async function copyToClipboardBestEffort(text: string, timeoutMs = CLIPBO
     }
 }
 
-// GitHub refuses a new-issue URL much past 8 KB, and one store message (an
-// error's own text) could be long: each is cut, and so is the whole.
+// One store message (an error's own text) could be long: each is cut, and so
+// is the whole, to stay readable when pasted.
 export const MAX_DETAIL_LENGTH = 440;
 export const MAX_DIAGNOSTICS_LENGTH = 4000;
-export const MAX_REPORT_URL_LENGTH = 8000;
 const MAX_GAMES_LISTED = 6;
 const MAX_TITLE_LENGTH = 40;
 const ACTIVITY_HEADER = "Recent activity (newest first):";
@@ -89,41 +83,11 @@ export interface ReportContext {
     problem: HealthProblem;
 }
 
-export function buildReportUrl(diagnostics: string, context?: ReportContext): string {
-    const url = new URL(NEW_ISSUE_URL);
-    url.searchParams.set("template", REPORT_TEMPLATE);
-    if (context) {
-        url.searchParams.set("title", reportTitle(context));
-        url.searchParams.set("store", context.platform);
-    }
-    // Encoded, a character can take 9 of the URL's (a dash, CJK): cut from
-    // the end, where the oldest activity is, until it fits.
-    let text = truncate(diagnostics, MAX_DIAGNOSTICS_LENGTH);
-    url.searchParams.set("diagnostics", text);
-    while (url.href.length > MAX_REPORT_URL_LENGTH && text.length > 1) {
-        text = truncate(text, Math.floor(text.length * 0.9));
-        url.searchParams.set("diagnostics", text);
-    }
-    return url.href;
-}
-
 function reportTitle(context: ReportContext): string {
     return `[${context.platform}] ${PROBLEM_TITLES[context.problem]}`;
 }
 
-// Firefox: FGC declares to Mozilla that it collects no data
-// (data_collection_permissions in wxt.config.ts), so nothing from the browser
-// goes into the form's address. The details go to the clipboard, and the form's
-// Diagnostics field opens empty and required: a prefilled paste note was
-// submitted as it was (#120, #122).
-export function pasteReportUrl(): string {
-    const url = new URL(NEW_ISSUE_URL);
-    url.searchParams.set("template", REPORT_TEMPLATE);
-    return url.href;
-}
-
-// A store warning's title leads the copied text, since Firefox can't set it
-// in the address.
+// A store warning's title leads the copied text.
 export function reportClipboardText(diagnostics: string, context?: ReportContext): string {
     return context ? `${reportTitle(context)}\n${diagnostics}` : diagnostics;
 }
@@ -289,27 +253,12 @@ export async function collectDiagnostics(
     return activity.length > 0 ? [base, ACTIVITY_HEADER, ...activity].join("\n") : base;
 }
 
-// Opens the form in a new tab, once per click: a double click would
-// otherwise open two forms. Never rejects: a report that can't gather
-// everything still opens with what it has, and if the browser won't open a
-// tab from the extension, the page tries window.open. The copy comes before
-// the tab, while the click still allows writing to the clipboard, and gives up
-// after 2 s so a write that never settles can't leave the button dead.
-let isOpening = false;
-export async function openProblemReport(
-    context?: ReportContext,
-    isFirefox: boolean = import.meta.env.FIREFOX === true,
-): Promise<void> {
-    if (isOpening) return;
-    isOpening = true;
-    try {
-        const diagnostics = await collectDiagnosticsOrNote();
-        if (isFirefox) await copyToClipboardBestEffort(reportClipboardText(diagnostics, context));
-        const url = isFirefox ? pasteReportUrl() : buildReportUrl(diagnostics, context);
-        await openReportTab(url);
-    } finally {
-        isOpening = false;
-    }
+// Copies the diagnostics (after a store warning's title) to the clipboard.
+// Never rejects: a report that can't gather everything still copies what it
+// has. True when the copy went through.
+export async function copyDiagnostics(context?: ReportContext): Promise<boolean> {
+    const diagnostics = truncate(await collectDiagnosticsOrNote(), MAX_DIAGNOSTICS_LENGTH);
+    return copyToClipboardBestEffort(reportClipboardText(diagnostics, context));
 }
 
 async function collectDiagnosticsOrNote(): Promise<string> {
@@ -317,15 +266,6 @@ async function collectDiagnosticsOrNote(): Promise<string> {
         return await collectDiagnostics();
     } catch (error: unknown) {
         return `Diagnostics unavailable: ${messageOf(error)}`;
-    }
-}
-
-async function openReportTab(url: string): Promise<void> {
-    try {
-        await browser.tabs.create({ url });
-    } catch (error: unknown) {
-        console.error("[report] Could not open the report tab:", error);
-        window.open(url, "_blank", "noopener");
     }
 }
 

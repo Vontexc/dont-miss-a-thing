@@ -47,10 +47,11 @@ export default defineConfig({
     esbuild: { legalComments: 'inline' },
   }),
   manifest: {
-    // Text lives in public/_locales/<locale>/messages.json (English is the
-    // fallback); entrypoints/tests/localeParity.test.ts checks every locale,
-    // including the name's 45-character limit on addons.mozilla.org.
-    default_locale: 'en',
+    // Text lives in public/_locales/<locale>/messages.json: German, and English
+    // as the source the code's message keys are typed from. German is the
+    // fallback for every other browser language. localeParity.test.ts checks
+    // both, including the name's 45-character limit on addons.mozilla.org.
+    default_locale: 'de',
     name: '__MSG_extName__',
     description: '__MSG_extDescription__',
     permissions: ['storage', "tabs", "scripting", "alarms"],
