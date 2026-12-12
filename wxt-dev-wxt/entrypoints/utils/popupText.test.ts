@@ -1,6 +1,6 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing';
-import { canRetryClaim, firstClaimLabel, lastCheckLabel, loginDisplay, claimedCountLabel, gameDateLabel, gameMetaLine, healthHelp, healthTooltip, manualRunLabel, platformLabel, runStatusLabel } from './popupText';
+import { canRetryClaim, firstClaimLabel, lastCheckLabel, loginDisplay, claimedCountLabel, gameDateLabel, gameMetaLine, healthHelp, healthTooltip, manualRunLabel, platformLabel, runStatusLabel, timeLeft } from './popupText';
 import { HealthDetailKey, HealthError } from './health';
 import { Platforms } from '../enums/platforms';
 import { FreeGame } from '../types/freeGame';
@@ -275,5 +275,29 @@ describe('lastCheckLabel', () => {
     expect(lastCheckLabel(null, 0, now)).toBeNull();
     expect(lastCheckLabel('not a date', 0, now)).toBeNull();
     expect(lastCheckLabel(5, 0, now)).toBeNull();
+  });
+});
+
+describe('timeLeft', () => {
+  const at = (hours: number) => new Date(NOW.getTime() + hours * 3_600_000).toISOString();
+
+  it('counts whole days while a day or more is left', () => {
+    expect(timeLeft(game({ endDate: at(24 * 3 + 5) }), NOW)).toEqual({ label: '3 days left', urgent: false });
+    expect(timeLeft(game({ endDate: at(30) }), NOW)).toEqual({ label: '1 day left', urgent: false });
+  });
+
+  it('counts hours, urgent, on the last day', () => {
+    expect(timeLeft(game({ endDate: at(5.5) }), NOW)).toEqual({ label: '5 hours left', urgent: true });
+    expect(timeLeft(game({ endDate: at(1.2) }), NOW)).toEqual({ label: '1 hour left', urgent: true });
+  });
+
+  it('says it ends soon in the last hour', () => {
+    expect(timeLeft(game({ endDate: at(0.4) }), NOW)).toEqual({ label: 'Ends soon', urgent: true });
+  });
+
+  it('has nothing for an upcoming, ended or undated game', () => {
+    expect(timeLeft(game({ future: true, endDate: at(48) }), NOW)).toBeNull();
+    expect(timeLeft(game({ endDate: at(-1) }), NOW)).toBeNull();
+    expect(timeLeft(game(), NOW)).toBeNull();
   });
 });

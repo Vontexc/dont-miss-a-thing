@@ -85,6 +85,28 @@ export function gameMetaLine(game: FreeGame, now: Date = new Date(), locale: str
     return dateLabel ? `${platformLabel(game)} · ${dateLabel}` : platformLabel(game);
 }
 
+export interface TimeLeft {
+    label: string;
+    // The last day: the card's corner turns red.
+    urgent: boolean;
+}
+
+const HOUR_MS = 3_600_000;
+
+// The corner of a free game's image: "3 days left", "5 hours left", "Ends
+// soon". Whole units, rounded down. Null for an upcoming, ended or undated game.
+export function timeLeft(game: FreeGame, now: Date = new Date()): TimeLeft | null {
+    if (game.future) return null;
+    const end = parseGameDate(game.endDate);
+    if (!end) return null;
+    const ms = end.getTime() - now.getTime();
+    if (ms <= 0) return null;
+    const hours = Math.floor(ms / HOUR_MS);
+    if (hours < 1) return {label: t("timeLeftSoon"), urgent: true};
+    if (hours < 24) return {label: tPlural("timeLeftHours", hours), urgent: true};
+    return {label: tPlural("timeLeftDays", Math.floor(hours / 24)), urgent: false};
+}
+
 const HEALTH_LABEL_KEYS: Record<HealthProblem, MessageKey> = {
     network: "healthNetwork",
     changed: "healthChanged",

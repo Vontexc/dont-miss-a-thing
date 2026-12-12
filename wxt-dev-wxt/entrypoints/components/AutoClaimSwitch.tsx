@@ -1,10 +1,9 @@
 import {setStorageItem, useStorage} from "@/entrypoints/hooks/useStorage.ts";
 import {MessageRequest} from "@/entrypoints/types/messageRequest.ts";
-import {ManualClaimBtn} from "@/entrypoints/components/ManualClaimBtn.tsx";
 import {t} from "@/entrypoints/utils/i18n.ts";
 
-// The extension's on/off: off pauses scheduled checks (Claim now still works,
-// so it sits on the same row).
+// The extension's on/off: off pauses scheduled checks (Claim now, on the
+// start screen, still works).
 function AutoClaimSwitch() {
     const [active, setActive] = useStorage<boolean>("active", true);
 
@@ -35,7 +34,6 @@ function AutoClaimSwitch() {
                 {/* Outside the label: the switch's own off state already says it. */}
                 {!active && <span className="setting-note" aria-hidden="true">· {t("autoClaimPaused")}</span>}
             </div>
-            <ManualClaimBtn/>
         </div>
     );
 }

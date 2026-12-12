@@ -90,14 +90,8 @@
   "gameNewTag": {
     "message": "Neu"
   },
-  "tabsLabel": {
-    "message": "Bereiche"
-  },
   "settingsTab": {
     "message": "Einstellungen"
-  },
-  "freeGamesTab": {
-    "message": "Gratisspiele"
   },
   "autoClaimSwitch": {
     "message": "Automatisch holen"
@@ -371,9 +365,6 @@
   "gamesFilterEmpty": {
     "message": "Kein Spiel passt zu diesem Filter."
   },
-  "platformFilterLabel": {
-    "message": "Nach Plattform filtern"
-  },
   "comingNextTitle": {
     "message": "Demnächst ($COUNT$)",
     "placeholders": {
@@ -494,5 +485,104 @@
   },
   "footerBasedOnTooltip": {
     "message": "Free Game Claimer von spin311, lizenziert unter GPL-3.0"
+  },
+  "heroClaimedLabel_one": {
+    "message": "Spiel geholt"
+  },
+  "heroClaimedLabel_other": {
+    "message": "Spiele geholt"
+  },
+  "freeNowTitle": {
+    "message": "Jetzt gratis"
+  },
+  "backButton": {
+    "message": "Zurück"
+  },
+  "settingsAutomationTitle": {
+    "message": "Automatik"
+  },
+  "settingsHelpTitle": {
+    "message": "Hilfe"
+  },
+  "storeTileOff": {
+    "message": "Aus"
+  },
+  "storeTileCount_one": {
+    "message": "$COUNT$ gratis",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "storeTileCount_other": {
+    "message": "$COUNT$ gratis",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "storeTileFilterHint": {
+    "message": "$STORE$-Spiele ein- oder ausblenden",
+    "placeholders": {
+      "store": {
+        "content": "$1",
+        "example": "Steam"
+      }
+    }
+  },
+  "storeTileOffHint": {
+    "message": "$STORE$ ist aus: Einstellungen öffnen",
+    "placeholders": {
+      "store": {
+        "content": "$1",
+        "example": "Steam"
+      }
+    }
+  },
+  "storeTileSignedOut": {
+    "message": "Abgemeldet"
+  },
+  "timeLeftSoon": {
+    "message": "Endet gleich"
+  },
+  "timeLeftHours_one": {
+    "message": "Noch $COUNT$ Std.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "timeLeftHours_other": {
+    "message": "Noch $COUNT$ Std.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "timeLeftDays_one": {
+    "message": "Noch $COUNT$ Tag",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "timeLeftDays_other": {
+    "message": "Noch $COUNT$ Tage",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
   }
 }

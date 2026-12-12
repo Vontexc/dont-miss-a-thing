@@ -1,35 +1,36 @@
 /* Don't Miss a Thing — popup.
-   Night blue with one warm accent (the gift's gold), dark in every OS theme.
-   Cards on a deep background, store colours only on their badges. Chrome caps
-   a popup at 600 px tall, so the Settings tab with the welcome card fits in that. */
+   Two screens. Start: a hero with the claimed count and the main action,
+   store tiles, the free games as big picture cards, what comes next as a row
+   to scroll sideways. Settings: their own screen behind the gear.
+   Night violet with the gift's gold; each store in its own colour. */
 
 :root {
-  --bg: #0e1020;
-  --bg-glow: #1a1d45;
-  --surface: #161936;
-  --surface-hover: #1d2145;
-  --surface-raised: #20244d;
-  --field: #0b0d1c;
-  --line: #262a55;
-  --line-strong: #353a72;
-  --text: #eef0fb;
-  --muted: #a5aacb;
-  --faint: #8c92b8;
-  --accent: #ffb52e;
-  --accent-hover: #ffc75c;
-  --accent-soft: rgba(255, 181, 46, 0.14);
-  --accent-line: rgba(255, 181, 46, 0.45);
-  --on-accent: #241500;
-  --ok: #4ade9b;
-  --warn: #ffb52e;
-  --danger: #ff6b81;
-  --steam: #66c0f4;
-  --epic: #e8e8ee;
-  --gog: #c084fc;
+  --bg: #0b0c1a;
+  --surface: #15172e;
+  --surface-hover: #1c1f3d;
+  --surface-raised: #23264a;
+  --field: #0a0b18;
+  --line: #262a50;
+  --line-strong: #383d72;
+  --text: #f1f2fc;
+  --muted: #aeb2d4;
+  --faint: #8a8fb8;
+  --gold: #ffbe3d;
+  --gold-hot: #ff9f1c;
+  --gold-soft: rgba(255, 190, 61, 0.14);
+  --gold-line: rgba(255, 190, 61, 0.5);
+  --on-gold: #2a1700;
+  --violet: #7c5cff;
+  --ok: #45e0a0;
+  --warn: #ffbe3d;
+  --danger: #ff5c7a;
+  --steam: #5ec2ff;
+  --epic: #e9e9f2;
+  --gog: #c77dff;
+  --radius-xl: 18px;
   --radius-lg: 14px;
   --radius: 10px;
   --radius-sm: 7px;
-  --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 
   color-scheme: dark;
   background: var(--bg);
@@ -48,11 +49,8 @@ body {
   font-size: 13px;
   line-height: 1.45;
   color: var(--text);
-  background:
-    radial-gradient(120% 60% at 100% 0%, var(--bg-glow) 0%, transparent 60%),
-    var(--bg);
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Scroll here, never the page: a classic scrollbar on the page would cover
@@ -81,12 +79,12 @@ p {
 }
 
 a {
-  color: var(--accent);
+  color: var(--gold);
   text-decoration: none;
 }
 
 a:hover {
-  color: var(--accent-hover);
+  color: #ffd27a;
 }
 
 button,
@@ -97,18 +95,18 @@ input {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
 
 select {
   min-width: 0;
-  height: 30px;
-  padding: 0 28px 0 10px;
+  height: 32px;
+  padding: 0 30px 0 11px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a5aacb' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23aeb2d4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center,
     var(--field);
   appearance: none;
   cursor: pointer;
@@ -121,39 +119,102 @@ select:hover {
 .App {
   display: flex;
   flex-direction: column;
+  min-height: 100%;
 }
 
-/* ---------- Header ---------- */
+/* ================= Start screen: hero ================= */
 
-.app-header {
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(160px 160px at 88% 18%, rgba(255, 190, 61, 0.28), transparent 70%),
+    radial-gradient(220px 180px at 0% 100%, rgba(124, 92, 255, 0.45), transparent 70%),
+    linear-gradient(160deg, #2a1f6e 0%, #191a46 55%, #10112a 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__bar {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 14px 14px 12px;
+  gap: 9px;
 }
 
-.app-logo {
-  flex: none;
-  filter: drop-shadow(0 4px 10px rgba(255, 181, 46, 0.18));
+.hero__bar .app-logo {
+  width: 28px;
+  height: 28px;
 }
 
-.app-title {
+.hero__name {
   flex: 1;
-  min-width: 0;
-}
-
-.app-title h1 {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  white-space: nowrap;
+  letter-spacing: 0.01em;
 }
 
-.app-title p {
-  min-height: 18px;
+.icon-button {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.2s;
+}
+
+.icon-button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.hero .icon-button:hover svg {
+  transform: rotate(45deg);
+  transition: transform 0.3s;
+}
+
+.hero__stats {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hero__count {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero__number {
+  min-height: 46px;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #ffe29a, var(--gold) 55%, var(--gold-hot));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__label {
+  margin-top: 2px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
 }
 
 /* Auto-claim at a glance: on, paused, or the run going on. */
@@ -161,128 +222,90 @@ select:hover {
   flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  max-width: 150px;
-  padding: 4px 10px;
-  border: 1px solid var(--line-strong);
+  gap: 7px;
+  max-width: 170px;
+  margin-bottom: 4px;
+  padding: 5px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
-  background: var(--surface);
+  background: rgba(10, 11, 24, 0.45);
   color: var(--muted);
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 650;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  backdrop-filter: blur(6px);
 }
 
 .status-pill__dot {
   flex: none;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--faint);
 }
 
+.status-pill--on {
+  color: var(--text);
+}
+
 .status-pill--on .status-pill__dot {
   background: var(--ok);
-  box-shadow: 0 0 0 3px rgba(74, 222, 155, 0.18);
+  box-shadow: 0 0 0 3px rgba(69, 224, 160, 0.2), 0 0 10px var(--ok);
 }
 
 .status-pill--running {
-  border-color: var(--accent-line);
-  color: var(--accent);
+  border-color: var(--gold-line);
+  color: var(--gold);
 }
 
 .status-pill--running .status-pill__dot {
-  background: var(--accent);
-  animation: pulse 1.2s ease-in-out infinite;
+  background: var(--gold);
+  animation: pulse 1.1s ease-in-out infinite;
 }
 
 @keyframes pulse {
   50% {
-    opacity: 0.35;
+    opacity: 0.3;
+    transform: scale(0.7);
   }
 }
 
-/* ---------- Tabs (a segmented control) ---------- */
-
-.tabs {
-  display: flex;
-  gap: 4px;
-  margin: 8px 14px 0;
-  padding: 4px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--field);
+/* The main action, full width. */
+.hero .claim-now {
+  width: 100%;
+  height: 44px;
+  font-size: 14.5px;
+  border-radius: var(--radius-lg);
 }
 
-.tabs button {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  height: 32px;
-  border: none;
-  border-radius: var(--radius-sm);
-  background: transparent;
+.hero__last-check {
+  margin-top: -4px;
   color: var(--muted);
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s, color 0.15s;
+  font-size: 12px;
+  text-align: center;
 }
 
-.tabs button:hover {
-  color: var(--text);
-}
-
-.tabs button.active {
-  background: var(--surface-raised);
-  color: var(--text);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 2px 6px rgba(0, 0, 0, 0.3);
-}
-
-.tabs button.active svg {
-  color: var(--accent);
-}
-
-.tab-count {
-  min-width: 18px;
-  padding: 0 5px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 18px;
-}
-
-.tab-content {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 12px 14px 4px;
-}
-
-/* ---------- Buttons ---------- */
+/* ================= Buttons ================= */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 14px;
+  gap: 7px;
+  height: 34px;
+  padding: 0 15px;
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  font-weight: 650;
+  border-radius: var(--radius);
+  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+  transition: filter 0.15s, background-color 0.15s, border-color 0.15s, transform 0.1s;
 }
 
 .btn:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: translateY(1px) scale(0.99);
 }
 
 .btn:disabled {
@@ -290,13 +313,17 @@ select:hover {
   cursor: default;
 }
 
-.btn-primary {
-  background: linear-gradient(180deg, var(--accent-hover), var(--accent));
-  color: var(--on-accent);
+.btn-primary,
+.claim-now {
+  border: none;
+  background: linear-gradient(180deg, #ffd56e, var(--gold) 45%, var(--gold-hot));
+  color: var(--on-gold);
+  box-shadow: 0 6px 18px rgba(255, 159, 28, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
-.btn-primary:not(:disabled):hover {
-  background: var(--accent-hover);
+.btn-primary:not(:disabled):hover,
+.claim-now:not(:disabled):hover {
+  filter: brightness(1.07);
 }
 
 .btn-secondary {
@@ -310,46 +337,622 @@ select:hover {
   background: var(--surface-hover);
 }
 
-/* Claim now / Check now: the popup's main action, in the accent. */
-.claim-now {
-  border: none;
-  background: linear-gradient(180deg, var(--accent-hover), var(--accent));
-  color: var(--on-accent);
-  box-shadow: 0 4px 14px rgba(255, 181, 46, 0.22);
-}
-
-.claim-now:not(:disabled):hover {
-  border: none;
-  background: var(--accent-hover);
-}
-
 .link-button {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   padding: 0;
   border: none;
   background: none;
-  color: var(--accent);
+  color: var(--gold);
   font-size: inherit;
-  font-weight: 600;
+  font-weight: 650;
   cursor: pointer;
 }
 
 .link-button:hover {
-  color: var(--accent-hover);
+  color: #ffd27a;
 }
 
-/* ---------- Groups and switches ---------- */
+/* ================= Start screen: content ================= */
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 14px 18px;
+}
+
+/* ---------- Store tiles ---------- */
+
+.store-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.store-tile {
+  --store: var(--epic);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  padding: 10px 10px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--store) 16%, transparent), transparent 70%),
+    var(--surface);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.15s, transform 0.15s, opacity 0.15s;
+}
+
+.store-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--store);
+  opacity: 0.85;
+}
+
+.store-tile:hover {
+  border-color: color-mix(in srgb, var(--store) 55%, var(--line));
+  transform: translateY(-1px);
+}
+
+.store-tile--steam {
+  --store: var(--steam);
+}
+
+.store-tile--gog {
+  --store: var(--gog);
+}
+
+.store-tile .store-badge {
+  margin-bottom: 3px;
+}
+
+.store-tile__name {
+  font-weight: 700;
+}
+
+.store-tile__status {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.store-tile.has-games .store-tile__status {
+  color: var(--store);
+}
+
+.store-tile.is-signed-out .store-tile__status {
+  color: var(--warn);
+}
+
+/* Filtered out of the list. */
+.store-tile.is-hidden {
+  opacity: 0.45;
+}
+
+.store-tile.is-hidden::before {
+  opacity: 0;
+}
+
+/* Switched off in the settings. */
+.store-tile.is-off {
+  border-style: dashed;
+  background: transparent;
+  opacity: 0.6;
+}
+
+.store-tile.is-off::before {
+  opacity: 0;
+}
+
+/* ---------- Store badge: a store's monogram in its colour ---------- */
+
+.store-badge {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.store-badge--small {
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  font-size: 10px;
+}
+
+.store-badge--steam {
+  background: rgba(94, 194, 255, 0.18);
+  color: var(--steam);
+  box-shadow: inset 0 0 0 1px rgba(94, 194, 255, 0.4);
+}
+
+.store-badge--epic {
+  background: rgba(233, 233, 242, 0.13);
+  color: var(--epic);
+  box-shadow: inset 0 0 0 1px rgba(233, 233, 242, 0.32);
+}
+
+.store-badge--gog {
+  background: rgba(199, 125, 255, 0.18);
+  color: var(--gog);
+  box-shadow: inset 0 0 0 1px rgba(199, 125, 255, 0.4);
+}
+
+/* ---------- Sections ---------- */
+
+.games-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.section-heading svg {
+  color: var(--gold);
+}
+
+.section-heading__count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 11px;
+  line-height: 19px;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+/* ---------- Game cards: picture first ---------- */
+
+.game-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.game-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+.game-link {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--text);
+}
+
+.game-link:hover {
+  color: var(--text);
+}
+
+.game-media {
+  position: relative;
+  aspect-ratio: 16 / 8.2;
+  background: var(--field);
+  overflow: hidden;
+}
+
+/* A soft fade into the card under the picture. */
+.game-media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(transparent, rgba(11, 12, 26, 0.55));
+  pointer-events: none;
+}
+
+.game-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.game-card:hover .game-image:not(.is-fallback) {
+  transform: scale(1.04);
+}
+
+.game-image.is-fallback {
+  padding: 26px;
+  object-fit: contain;
+  background: radial-gradient(circle at 50% 50%, var(--surface-raised), var(--field) 70%);
+}
+
+.game-image.is-loading {
+  animation: card-image-loading 1.2s ease-in-out infinite;
+}
+
+@keyframes card-image-loading {
+  50% {
+    background-color: var(--surface-raised);
+  }
+}
+
+/* On the picture: new, time left, on the account. */
+.game-new,
+.game-countdown,
+.game-owned {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.game-new {
+  top: 9px;
+  left: 9px;
+  padding: 5px 9px;
+  background: linear-gradient(180deg, #ffd56e, var(--gold-hot));
+  color: var(--on-gold);
+  box-shadow: 0 3px 10px rgba(255, 159, 28, 0.45);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.game-countdown {
+  bottom: 9px;
+  left: 9px;
+  padding: 5px 9px;
+  background: rgba(10, 11, 24, 0.72);
+  color: var(--text);
+  backdrop-filter: blur(6px);
+}
+
+.game-countdown.is-urgent {
+  background: rgba(255, 92, 122, 0.92);
+  color: #fff;
+}
+
+.game-owned {
+  top: 50%;
+  left: 50%;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  background: var(--ok);
+  color: #04281a;
+  box-shadow: 0 0 0 4px rgba(69, 224, 160, 0.25);
+}
+
+.game-claimed {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.game-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px 12px;
+  min-width: 0;
+}
+
+.game-title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.game-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.game-warning {
+  color: var(--warn);
+  font-size: 12px;
+}
+
+.game-description {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--faint);
+  font-size: 12px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Already on the account: after the others, a slim row. */
+.game-card.claimed .game-link {
+  flex-direction: row;
+  align-items: center;
+}
+
+.game-card.claimed .game-media {
+  flex: 0 0 96px;
+  aspect-ratio: 16 / 9;
+  margin: 8px 0 8px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.game-card.claimed .game-media::after {
+  display: none;
+}
+
+.game-card.claimed .game-image {
+  filter: saturate(0.35) brightness(0.55);
+}
+
+.game-card.claimed .game-image.is-fallback {
+  padding: 8px;
+}
+
+.game-card.claimed .game-body {
+  padding: 8px 12px;
+  gap: 3px;
+}
+
+.game-card.claimed .game-title {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.game-card.claimed .game-description {
+  display: none;
+}
+
+/* List-only mode: Open and Claim side by side under the card. */
+.game-actions {
+  display: flex;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+
+.game-action {
+  flex: 1;
+  height: 32px;
+  font-size: 12.5px;
+}
+
+/* ---------- Coming next: a row to scroll sideways ---------- */
+
+.upcoming-row {
+  display: flex;
+  gap: 10px;
+  margin: 0 -14px;
+  padding: 2px 14px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.game-card--compact {
+  flex: 0 0 156px;
+  scroll-snap-align: start;
+  border-style: dashed;
+}
+
+.game-card--compact .game-media {
+  aspect-ratio: 16 / 9;
+}
+
+.game-card--compact .game-body {
+  padding: 8px 9px 10px;
+  gap: 4px;
+}
+
+.game-card--compact .game-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 12.5px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.game-card--compact .game-meta {
+  font-size: 11px;
+}
+
+.game-card--compact .game-new {
+  top: 6px;
+  left: 6px;
+  padding: 4px 7px;
+  font-size: 10px;
+}
+
+/* ---------- Empty ---------- */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-state svg {
+  color: var(--gold);
+}
+
+.empty-state--small {
+  padding: 16px;
+}
+
+/* ---------- Sign-in notice and welcome ---------- */
+
+/* An enabled store recorded signed out, one line each. */
+.sign-in-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 10px 12px;
+  list-style: none;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-lg);
+  background: var(--gold-soft);
+  font-size: 12px;
+}
+
+.sign-in-notice li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+/* On the first line when the text wraps. */
+.sign-in-notice__icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--warn);
+}
+
+.sign-in-notice a {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.prompt-card {
+  padding: 14px;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(200px 120px at 100% 0%, rgba(255, 190, 61, 0.18), transparent 70%),
+    var(--surface);
+}
+
+.prompt-card h2 {
+  margin-bottom: 5px;
+  font-size: 14.5px;
+  font-weight: 750;
+}
+
+.prompt-card p {
+  margin-bottom: 10px;
+  color: var(--muted);
+}
+
+.prompt-card .welcome-status {
+  color: var(--gold);
+  font-weight: 650;
+}
+
+.prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ================= Settings screen ================= */
+
+.screen-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(11, 12, 26, 0.88);
+  backdrop-filter: blur(10px);
+}
+
+.screen-bar__title {
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 14px 14px 18px;
+  animation: slide-in 0.22s ease-out;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
 
 .group {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px;
+  gap: 12px;
+  padding: 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--surface);
+}
+
+.store-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .setting-row {
@@ -369,7 +972,7 @@ select:hover {
 .setting-label {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   font-weight: 650;
   cursor: pointer;
 }
@@ -383,12 +986,12 @@ select:hover {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding-top: 10px;
+  padding-top: 12px;
   border-top: 1px solid var(--line);
 }
 
 .switch-hint {
-  padding-left: 46px;
+  padding-left: 49px;
 }
 
 /* A switch drawn on the native checkbox, so it keeps its keyboard and form behaviour. */
@@ -396,48 +999,39 @@ select:hover {
 .platform-group > .check-row input[type="checkbox"] {
   flex: none;
   position: relative;
-  width: 36px;
-  height: 20px;
+  width: 38px;
+  height: 22px;
   margin: 0;
   border: none;
   border-radius: 999px;
   background: var(--line-strong);
   appearance: none;
   cursor: pointer;
-  transition: background-color 0.15s;
+  transition: background-color 0.18s;
 }
 
 .switch::after,
 .platform-group > .check-row input[type="checkbox"]::after {
   content: "";
   position: absolute;
-  top: 2px;
-  left: 2px;
+  top: 3px;
+  left: 3px;
   width: 16px;
   height: 16px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-  transition: transform 0.15s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  transition: transform 0.18s;
 }
 
 .switch:checked,
 .platform-group > .check-row input[type="checkbox"]:checked {
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--gold-hot), var(--gold));
 }
 
 .switch:checked::after,
 .platform-group > .check-row input[type="checkbox"]:checked::after {
   transform: translateX(16px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .switch,
-  .switch::after,
-  .platform-group > .check-row input[type="checkbox"],
-  .platform-group > .check-row input[type="checkbox"]::after {
-    transition: none;
-  }
 }
 
 /* "Check [Once a day] at [Any time]": each label stays with its dropdown and
@@ -447,7 +1041,7 @@ select:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  padding-top: 10px;
+  padding-top: 12px;
   border-top: 1px solid var(--line);
 }
 
@@ -462,23 +1056,36 @@ select:hover {
   color: var(--text);
 }
 
-/* ---------- Store rows ---------- */
-
+/* A store's card in the settings. */
 .platform-group {
+  --store: var(--epic);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--store);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
 }
 
-.platform-group + .platform-group {
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
+.platform-group:has(.store-badge--steam) {
+  --store: var(--steam);
+}
+
+.platform-group:has(.store-badge--gog) {
+  --store: var(--gog);
+}
+
+.platform-group:has(> .check-row input:not(:checked)) {
+  border-left-color: var(--line-strong);
+  background: transparent;
 }
 
 .check-row {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   min-height: 24px;
 }
 
@@ -494,7 +1101,7 @@ select:hover {
   width: 16px;
   height: 16px;
   margin: 0;
-  accent-color: var(--accent);
+  accent-color: var(--gold);
   cursor: pointer;
 }
 
@@ -502,65 +1109,23 @@ select:hover {
   flex: 1;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   min-width: 0;
   cursor: pointer;
 }
 
 .platform-group > .check-row label {
   min-width: max-content;
-  font-weight: 650;
-}
-
-/* A store's monogram in its colour. */
-.store-badge {
-  flex: none;
-  display: inline-grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.store-badge--small {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  margin-right: 6px;
-  border-radius: 4px;
-  font-size: 10px;
-  vertical-align: -3px;
-}
-
-.store-badge--steam {
-  background: rgba(102, 192, 244, 0.16);
-  color: var(--steam);
-  box-shadow: inset 0 0 0 1px rgba(102, 192, 244, 0.35);
-}
-
-.store-badge--epic {
-  background: rgba(232, 232, 238, 0.12);
-  color: var(--epic);
-  box-shadow: inset 0 0 0 1px rgba(232, 232, 238, 0.3);
-}
-
-.store-badge--gog {
-  background: rgba(192, 132, 252, 0.16);
-  color: var(--gog);
-  box-shadow: inset 0 0 0 1px rgba(192, 132, 252, 0.35);
+  font-size: 14px;
+  font-weight: 700;
 }
 
 /* A store's own options, shown while it is on: indented under its name. */
 .sub-options {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  margin-left: 45px;
+  gap: 8px;
+  margin-left: 48px;
   color: var(--muted);
 }
 
@@ -580,6 +1145,27 @@ select:hover {
   color: var(--text);
 }
 
+/* A store's own options: round-cornered boxes with a gold tick. */
+.sub-options input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--field) center / 12px no-repeat;
+  appearance: none;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.sub-options input[type="checkbox"]:hover {
+  border-color: var(--faint);
+}
+
+.sub-options input[type="checkbox"]:checked {
+  border-color: var(--gold);
+  background-color: var(--gold);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%232a1700' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
 .hint {
   color: var(--faint);
   font-size: 12px;
@@ -589,7 +1175,6 @@ select:hover {
   color: var(--warn);
 }
 
-/* When the stores were last checked: under Check now, and over the game list. */
 .last-check {
   color: var(--faint);
   font-size: 12px;
@@ -601,15 +1186,15 @@ select:hover {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 650;
   white-space: nowrap;
 }
 
 .login-status.logged-in {
-  background: rgba(74, 222, 155, 0.12);
+  background: rgba(69, 224, 160, 0.13);
   color: var(--ok);
 }
 
@@ -623,7 +1208,7 @@ select:hover {
 
 .login-status.logged-out,
 .login-status.account-warning {
-  background: var(--accent-soft);
+  background: var(--gold-soft);
   color: var(--warn);
 }
 
@@ -634,7 +1219,7 @@ select:hover {
 
 .login-status.logged-out:hover,
 .login-status.unchecked:hover {
-  color: var(--accent-hover);
+  color: #ffd27a;
 }
 
 .login-status.account-warning {
@@ -646,19 +1231,19 @@ button.health-status {
   align-items: center;
   gap: 4px;
   margin-right: 4px;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border: none;
   border-radius: 999px;
-  background: rgba(255, 107, 129, 0.14);
+  background: rgba(255, 92, 122, 0.15);
   color: var(--danger);
   font-size: 11.5px;
-  font-weight: 650;
+  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
 }
 
 button.health-status:hover {
-  background: rgba(255, 107, 129, 0.22);
+  background: rgba(255, 92, 122, 0.25);
 }
 
 /* A store warning's explanation, opened from its button. */
@@ -670,7 +1255,7 @@ button.health-status:hover {
   border-radius: var(--radius-lg);
   background: var(--surface);
   color: var(--text);
-  box-shadow: var(--shadow);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
 }
 
 /* Padding lives here, not on the dialog: a click on the dialog element
@@ -680,13 +1265,13 @@ button.health-status:hover {
 }
 
 .health-dialog::backdrop {
-  background: rgba(5, 6, 15, 0.65);
-  backdrop-filter: blur(2px);
+  background: rgba(5, 6, 15, 0.7);
+  backdrop-filter: blur(3px);
 }
 
 .health-dialog__title {
   margin: 0 0 8px;
-  font-size: 14px;
+  font-size: 14.5px;
 }
 
 .health-dialog__help {
@@ -719,311 +1304,48 @@ button.health-status:hover {
   gap: 8px;
 }
 
-/* ---------- Sign-in notice ---------- */
+/* ---------- Help ---------- */
 
-/* An enabled store recorded signed out, one line each, above the tabs. */
-.sign-in-notice {
+.help-links {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  margin: 4px 14px 0;
-  padding: 9px 12px;
-  list-style: none;
-  border: 1px solid var(--accent-line);
-  border-radius: var(--radius);
-  background: var(--accent-soft);
-  color: var(--text);
-  font-size: 12px;
-}
-
-.sign-in-notice li {
-  display: flex;
-  align-items: flex-start;
-  gap: 7px;
-}
-
-/* On the first line when the text wraps. */
-.sign-in-notice__icon {
-  flex: none;
-  margin-top: 2px;
-  color: var(--warn);
-}
-
-.sign-in-notice a {
-  font-weight: 650;
-  white-space: nowrap;
-}
-
-/* ---------- Welcome card ---------- */
-
-.prompt-card {
-  margin: 4px 14px 0;
-  padding: 12px 14px;
-  border: 1px solid var(--accent-line);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background:
-    linear-gradient(135deg, rgba(255, 181, 46, 0.12), transparent 60%),
-    var(--surface);
+  background: var(--surface);
+  overflow: hidden;
 }
 
-.prompt-card h2 {
-  margin-bottom: 4px;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.prompt-card p {
-  margin-bottom: 10px;
-  color: var(--muted);
-}
-
-.prompt-card .welcome-status {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.prompt-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-/* ---------- Free games ---------- */
-
-.filter-bar {
-  display: flex;
-  align-items: center;
-}
-
-.platform-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.chip {
-  flex: none;
-  height: 28px;
-  padding: 0 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
-}
-
-.chip:hover {
-  color: var(--text);
-}
-
-.chip.active {
-  border-color: var(--accent-line);
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-.game-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-/* The card holds the game's link and, in list-only mode, its Claim button. */
-.game-card {
+.help-links > a,
+.help-links > .link-button {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  transition: border-color 0.15s, background-color 0.15s;
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--text);
+  font-weight: 600;
+  text-align: left;
 }
 
-.game-card:hover {
-  border-color: var(--line-strong);
+.help-links > * + * {
+  border-top: 1px solid var(--line);
+}
+
+.help-links > a:hover,
+.help-links > .link-button:hover {
   background: var(--surface-hover);
-}
-
-.game-link {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 11px;
   color: var(--text);
 }
 
-.game-link:hover {
-  color: var(--text);
-}
-
-/* List-only mode: Open above Claim, the same width. */
-.game-actions {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.game-action {
-  height: 28px;
-  padding: 0 12px;
-  font-size: 12px;
-}
-
-.game-card img {
-  flex: none;
-  width: 108px;
-  height: 61px;
-  border-radius: var(--radius-sm);
-  object-fit: cover;
-  background: var(--field);
-}
-
-.game-card img.is-fallback {
-  padding: 8px;
-  object-fit: contain;
-}
-
-.game-card img.is-loading {
-  animation: card-image-loading 1.2s ease-in-out infinite;
-}
-
-@keyframes card-image-loading {
-  50% {
-    background: var(--surface-raised);
-  }
+.help-links svg {
+  color: var(--gold);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .game-card img.is-loading,
-  .status-pill--running .status-pill__dot {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
-}
-
-/* A game the popup hasn't shown before. */
-.game-new {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 0 6px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 10.5px;
-  font-weight: 750;
-  line-height: 17px;
-  vertical-align: 1px;
-  white-space: nowrap;
-}
-
-.game-body {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.game-title {
-  font-weight: 650;
-  line-height: 1.3;
-}
-
-.game-meta {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.game-claimed {
-  color: var(--ok);
-  font-weight: 650;
-  white-space: nowrap;
-}
-
-/* The Coming next section: the heading and its hide/show toggle share a row,
-   the list below takes the full width. */
-.upcoming-section {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 0;
-  margin-top: 4px;
-}
-
-.upcoming-section .game-list {
-  flex: 0 0 100%;
-}
-
-.game-card.future {
-  border-style: dashed;
-}
-
-.section-heading {
-  color: var(--muted);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.game-description {
-  display: -webkit-box;
-  overflow: hidden;
-  color: var(--faint);
-  font-size: 12px;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-/* Already on the account: still listed while live, dimmed so the rest stand out. */
-.game-card.claimed {
-  opacity: 0.6;
-}
-
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 22px 12px;
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius-lg);
-  color: var(--muted);
-  text-align: center;
-}
-
-/* ---------- Footer ---------- */
-
-.app-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 12px;
-  margin-top: 10px;
-  padding: 10px 14px 12px;
-  border-top: 1px solid var(--line);
-  color: var(--faint);
-  font-size: 12px;
-}
-
-.app-footer a,
-.app-footer .link-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--faint);
-  font-weight: 500;
-}
-
-.app-footer a:hover,
-.app-footer .link-button:hover {
-  color: var(--text);
 }

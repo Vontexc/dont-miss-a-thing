@@ -1,18 +1,26 @@
 import {useStorageValue} from "@/entrypoints/hooks/useStorage.ts";
-import {claimedCountLabel, runStatusLabel} from "@/entrypoints/utils/popupText.ts";
+import {runStatusLabel} from "@/entrypoints/utils/popupText.ts";
 import AppLogo from "@/entrypoints/components/AppLogo.tsx";
-import {t} from "@/entrypoints/utils/i18n.ts";
+import Icon from "@/entrypoints/components/Icon.tsx";
+import LastCheckLine from "@/entrypoints/components/LastCheckLine.tsx";
+import {ManualClaimBtn} from "@/entrypoints/components/ManualClaimBtn.tsx";
+import {t, tPlural} from "@/entrypoints/utils/i18n.ts";
 import {isListOnly, LIST_ONLY_KEY} from "@/entrypoints/utils/listOnly.ts";
 import {CLAIM_PROGRESS_KEY, readClaimProgress} from "@/entrypoints/utils/claimProgress.ts";
 import {isActive} from "@/entrypoints/utils/scheduling.ts";
 
 interface PopupHeaderProps {
     // False until the popup's first storage read is back: the count stays
-    // blank until then, rather than opening on "0 games claimed".
+    // blank until then, rather than opening on "0".
     isReady: boolean;
+    // Listed games the popup hasn't shown before, for the last-check line.
+    newCount: number;
+    onOpenSettings: () => void;
 }
 
-function PopupHeader({isReady}: PopupHeaderProps) {
+// The start screen's hero: how many games were claimed, whether auto-claim is
+// on, when the stores were last checked, and the one main action.
+function PopupHeader({isReady, newCount, onOpenSettings}: PopupHeaderProps) {
     // Read-only and live: claim tabs count up while the popup is open. Unset
     // until the first claim.
     const counter = useStorageValue<number>("counter") ?? 0;
@@ -25,16 +33,29 @@ function PopupHeader({isReady}: PopupHeaderProps) {
     const state = isClaiming ? "running" : active ? "on" : "off";
 
     return (
-        <header className="app-header">
-            <AppLogo/>
-            <div className="app-title">
-                <h1>Don't Miss a Thing</h1>
-                <p>{isReady && claimedCountLabel(counter)}</p>
+        <header className="hero">
+            <div className="hero__bar">
+                <AppLogo/>
+                <h1 className="hero__name">Don't Miss a Thing</h1>
+                <button type="button" className="icon-button" onClick={onOpenSettings}
+                        aria-label={t("settingsTab")} title={t("settingsTab")}>
+                    <Icon name="gear" size={18}/>
+                </button>
             </div>
-            <span className={`status-pill status-pill--${state}`} role="status">
-                <span className="status-pill__dot" aria-hidden="true"/>
-                {isClaiming ? runStatusLabel(listOnly, progress) : t(active ? "headerAutoOn" : "headerAutoOff")}
-            </span>
+
+            <div className="hero__stats">
+                <div className="hero__count">
+                    <span className="hero__number">{isReady ? counter : " "}</span>
+                    <span className="hero__label">{tPlural("heroClaimedLabel", counter)}</span>
+                </div>
+                <span className={`status-pill status-pill--${state}`} role="status">
+                    <span className="status-pill__dot" aria-hidden="true"/>
+                    {isClaiming ? runStatusLabel(listOnly, progress) : t(active ? "headerAutoOn" : "headerAutoOff")}
+                </span>
+            </div>
+
+            <ManualClaimBtn/>
+            <LastCheckLine newCount={newCount} className="hero__last-check"/>
         </header>
     );
 }

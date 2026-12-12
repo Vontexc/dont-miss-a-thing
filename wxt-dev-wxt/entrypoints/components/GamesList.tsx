@@ -1,30 +1,30 @@
 import GameCard from "@/entrypoints/components/GameCard.tsx";
-import {ManualClaimBtn} from "@/entrypoints/components/ManualClaimBtn.tsx";
 import {useStorage, useStorageValue} from "@/entrypoints/hooks/useStorage.ts";
 import {FreeGame} from "@/entrypoints/types/freeGame.ts";
-import PlatformFilter, {ALL_PLATFORMS} from "@/entrypoints/components/PlatformFilter.tsx";
 import {Platforms} from "@/entrypoints/enums/platforms.ts";
 import {useCardClaims} from "@/entrypoints/hooks/useCardClaims.ts";
 import {NewGames} from "@/entrypoints/hooks/useNewGames.ts";
-import LastCheckLine from "@/entrypoints/components/LastCheckLine.tsx";
 import {withoutEnded} from "@/entrypoints/utils/gameDates.ts";
 import {t} from "@/entrypoints/utils/i18n.ts";
 import {canOpenFromCard, isListOnly, LIST_ONLY_KEY} from "@/entrypoints/utils/listOnly.ts";
+import Icon from "@/entrypoints/components/Icon.tsx";
 
 interface GamesListProps {
-    // From useCurrentGames, which the popup reads once for both tabs.
+    // From useCurrentGames, which the popup reads once.
     freeGames: FreeGame[];
     newGames: NewGames;
+    // The stores whose tiles are on (see StoreTiles).
+    visiblePlatforms: Platforms[];
 }
 
-function GamesList({freeGames, newGames}: GamesListProps) {
+// The free games, unclaimed first, as big cards; what comes next as a row
+// to scroll sideways.
+function GamesList({freeGames, newGames, visiblePlatforms}: GamesListProps) {
     const futureGames = withoutEnded(useStorageValue<FreeGame[]>("futureGames") ?? []);
     const [showFutureGames, setShowFutureGames] = useStorage<boolean>("showFutureGames", true);
-    // Defaults to every platform so existing users see no change until they
-    // actually touch the filter.
-    const [visiblePlatforms, setVisiblePlatforms] = useStorage<Platforms[]>("visiblePlatforms", ALL_PLATFORMS);
     const isVisible = (game: FreeGame) => visiblePlatforms.includes(game.platform);
-    const filteredGames = freeGames.filter(isVisible);
+    // Stable: what's still to get first, what's on the account after.
+    const filteredGames = freeGames.filter(isVisible).sort((a, b) => Number(a.claimed === true) - Number(b.claimed === true));
     const filteredFutureGames = futureGames.filter(isVisible);
     const canClaim = useCardClaims();
     const listOnly = isListOnly(useStorageValue<boolean>(LIST_ONLY_KEY));
@@ -32,56 +32,56 @@ function GamesList({freeGames, newGames}: GamesListProps) {
     // A card's Claim waits while a run is going: the background ignores it then.
     const isClaiming = useStorageValue<boolean>("isClaiming") === true;
 
-    return (
-        <div className="tab-content">
-            <LastCheckLine newCount={newGames.count}/>
+    if (freeGames.length === 0 && futureGames.length === 0) {
+        return (
+            <div className="empty-state">
+                <Icon name="gift" size={28}/>
+                <p>{t("gamesEmpty")}</p>
+            </div>
+        );
+    }
 
-            {freeGames.length === 0 && futureGames.length === 0 ? (
-                <div className="empty-state">
-                    <p>{t("gamesEmpty")}</p>
-                    <ManualClaimBtn/>
-                </div>
-            ) : (
-                <>
-                    <div className="filter-bar">
-                        <PlatformFilter visiblePlatforms={visiblePlatforms} onChange={setVisiblePlatforms}/>
+    return (
+        <>
+            <section className="games-section" aria-labelledby="free-now-title">
+                <h2 className="section-heading" id="free-now-title">
+                    {t("freeNowTitle")}
+                    <span className="section-heading__count">{filteredGames.length}</span>
+                </h2>
+                {filteredGames.length === 0
+                    ? <p className="empty-state empty-state--small">{t("gamesFilterEmpty")}</p>
+                    : (
+                        <div className="game-list">
+                            {filteredGames.map((game) => (
+                                <GameCard game={game} isNew={newGames.isNew(game)} canOpen={canOpen(game)} canClaim={canClaim(game)}
+                                          isRunning={isClaiming} key={`${game.platform}|${game.link}|${game.title}`}/>
+                            ))}
+                        </div>
+                    )}
+            </section>
+
+            {filteredFutureGames.length > 0 && (
+                <section className="games-section upcoming-section" aria-labelledby="upcoming-title">
+                    <div className="section-row">
+                        <h2 className="section-heading" id="upcoming-title">
+                            {t("comingNextTitle", String(filteredFutureGames.length))}
+                        </h2>
+                        <button type="button" className="link-button" aria-expanded={showFutureGames}
+                                onClick={() => setShowFutureGames(!showFutureGames)}>
+                            {t(showFutureGames ? "comingNextHide" : "comingNextShow")}
+                        </button>
                     </div>
-                    {filteredGames.length === 0 && filteredFutureGames.length === 0 && (
-                        <p className="empty-state">{t("gamesFilterEmpty")}</p>
+                    {showFutureGames && (
+                        <div className="upcoming-row">
+                            {filteredFutureGames.map((game) => (
+                                <GameCard game={game} compact isNew={newGames.isNew(game)}
+                                          key={`${game.platform}|${game.link}|${game.title}`}/>
+                            ))}
+                        </div>
                     )}
-                    {filteredGames.length > 0 && <GameList games={filteredGames} isNew={newGames.isNew} canOpen={canOpen} canClaim={canClaim} isRunning={isClaiming}/>}
-                    {filteredFutureGames.length > 0 && (
-                        <section className="upcoming-section">
-                            <h2 className="section-heading">{t("comingNextTitle", String(filteredFutureGames.length))}</h2>
-                            <button type="button" className="link-button" aria-expanded={showFutureGames}
-                                    onClick={() => setShowFutureGames(!showFutureGames)}>
-                                {t(showFutureGames ? "comingNextHide" : "comingNextShow")}
-                            </button>
-                            {showFutureGames && <GameList games={filteredFutureGames} isNew={newGames.isNew} canOpen={canOpen} canClaim={canClaim} isRunning={isClaiming}/>}
-                        </section>
-                    )}
-                </>
+                </section>
             )}
-        </div>
-    );
-}
-
-interface GameListProps {
-    games: FreeGame[];
-    isNew: (game: FreeGame) => boolean;
-    canOpen: (game: FreeGame) => boolean;
-    canClaim: (game: FreeGame) => boolean;
-    isRunning: boolean;
-}
-
-function GameList({games, isNew, canOpen, canClaim, isRunning}: GameListProps) {
-    return (
-        <div className="game-list">
-            {games.map((game) => (
-                <GameCard game={game} isNew={isNew(game)} canOpen={canOpen(game)} canClaim={canClaim(game)} isRunning={isRunning}
-                          key={`${game.platform}|${game.link}|${game.title}`}/>
-            ))}
-        </div>
+        </>
     );
 }
 

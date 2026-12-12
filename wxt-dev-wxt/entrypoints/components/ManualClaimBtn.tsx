@@ -12,7 +12,7 @@ export function ManualClaimBtn() {
     const listOnly = isListOnly(useStorageValue<boolean>(LIST_ONLY_KEY));
 
     return (
-        <button type="button" className="btn btn-secondary claim-now" onClick={claimGames} disabled={isClaiming}>
+        <button type="button" className="btn btn-primary claim-now" onClick={claimGames} disabled={isClaiming}>
             {manualRunLabel(listOnly, isClaiming)}
         </button>
     );

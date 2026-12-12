@@ -1,31 +1,32 @@
 import './App.css';
-import {useEffect} from "react";
+import {useEffect, useState} from "react";
 import {markBadgeSeen} from "@/entrypoints/utils/runResult.ts";
 import {useStorage} from "@/entrypoints/hooks/useStorage.ts";
 import GamesList from "@/entrypoints/components/GamesList.tsx";
-import {ActiveTabs} from "@/entrypoints/enums/activeTabs.ts";
 import Settings from "@/entrypoints/components/Settings.tsx";
-import Footer from "@/entrypoints/components/Footer.tsx";
 import PopupHeader from "@/entrypoints/components/PopupHeader.tsx";
+import StoreTiles, {ALL_PLATFORMS} from "@/entrypoints/components/StoreTiles.tsx";
 import WelcomeCard from "@/entrypoints/components/WelcomeCard.tsx";
 import SignInNotice from "@/entrypoints/components/SignInNotice.tsx";
-import Icon from "@/entrypoints/components/Icon.tsx";
 import {usePromptChoice} from "@/entrypoints/hooks/usePromptChoice.ts";
 import {useCurrentGames} from "@/entrypoints/hooks/useCurrentGames.ts";
 import {useNewGames} from "@/entrypoints/hooks/useNewGames.ts";
 import {usePreloadImages} from "@/entrypoints/hooks/usePreloadImages.ts";
 import {cardImageUrl} from "@/entrypoints/utils/cardImage.ts";
-import {t, tPlural} from "@/entrypoints/utils/i18n.ts";
+import {Platforms} from "@/entrypoints/enums/platforms.ts";
 
+type View = "home" | "settings";
+
+// Two screens: the games first (what the popup is opened for), the settings
+// behind the header's gear. Always opens on the games.
 function App() {
-    const [activeTab, setActiveTab] = useStorage<ActiveTabs>("activeTab", ActiveTabs.MAIN);
+    const [view, setView] = useState<View>("home");
     const {choice, answered} = usePromptChoice();
-    // Read here for both tabs: what's new is decided once, as the popup opens.
+    // Read once, as the popup opens: what's new is decided then.
     const freeGames = useCurrentGames();
     const newGames = useNewGames(freeGames);
     usePreloadImages(freeGames.map((game) => cardImageUrl(game.img)));
-    // On the Settings tab, how many games wait on the other one.
-    const tabNewCount = activeTab === ActiveTabs.MAIN ? newGames.count : 0;
+    const [visiblePlatforms, setVisiblePlatforms] = useStorage<Platforms[]>("visiblePlatforms", ALL_PLATFORMS);
 
     // In an effect, not the render body: a throw here used to take the whole
     // popup down with it, and clearing the badge is a side effect either way.
@@ -40,31 +41,29 @@ function App() {
         browser.runtime.sendMessage({target: "background", action: "recheckLogins"}).catch(() => {});
     }, []);
 
+    // A new screen starts at its top.
+    useEffect(() => {
+        document.getElementById("root")?.scrollTo({top: 0});
+    }, [view]);
+
+    if (view === "settings") {
+        return (
+            <div className="App App--settings">
+                <Settings onBack={() => setView("home")}/>
+            </div>
+        );
+    }
+
     return (
-        <div className="App">
-            <PopupHeader isReady={choice !== undefined}/>
-            {/* Above the tabs, so it shows on whichever tab opens. */}
-            {choice === 'welcome' && <WelcomeCard onAnswered={answered}/>}
-            <SignInNotice/>
-            <nav className="tabs" aria-label={t("tabsLabel")}>
-                <button type="button" onClick={() => setActiveTab(ActiveTabs.MAIN)}
-                        className={activeTab === ActiveTabs.MAIN ? 'active' : ''}
-                        aria-current={activeTab === ActiveTabs.MAIN ? 'page' : undefined}>
-                    <Icon name="gear" size={14}/>
-                    {t("settingsTab")}
-                </button>
-                <button type="button" onClick={() => setActiveTab(ActiveTabs.FREE_GAMES)}
-                        className={activeTab === ActiveTabs.FREE_GAMES ? 'active' : ''}
-                        aria-current={activeTab === ActiveTabs.FREE_GAMES ? 'page' : undefined}
-                        aria-label={tabNewCount > 0 ? `${t("freeGamesTab")}, ${tPlural("newGamesCount", tabNewCount)}` : undefined}>
-                    <Icon name="gift" size={14}/>
-                    {t("freeGamesTab")}
-                    {tabNewCount > 0 && <span className="tab-count">{tabNewCount}</span>}
-                </button>
-            </nav>
-            {activeTab === ActiveTabs.MAIN && <Settings newGamesCount={newGames.count}/>}
-            {activeTab === ActiveTabs.FREE_GAMES && <GamesList freeGames={freeGames} newGames={newGames}/>}
-            <Footer/>
+        <div className="App App--home">
+            <PopupHeader isReady={choice !== undefined} newCount={newGames.count} onOpenSettings={() => setView("settings")}/>
+            <main className="home">
+                {choice === 'welcome' && <WelcomeCard onAnswered={answered}/>}
+                <SignInNotice/>
+                <StoreTiles games={freeGames} visiblePlatforms={visiblePlatforms} onChange={setVisiblePlatforms}
+                            onOpenSettings={() => setView("settings")}/>
+                <GamesList freeGames={freeGames} newGames={newGames} visiblePlatforms={visiblePlatforms}/>
+            </main>
         </div>
     );
 }

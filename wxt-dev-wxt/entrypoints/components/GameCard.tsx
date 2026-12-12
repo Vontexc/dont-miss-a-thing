@@ -1,17 +1,12 @@
 import {useEffect, useId, useRef, useState} from "react";
 import {FreeGame} from "@/entrypoints/types/freeGame.ts";
-import {Platforms} from "@/entrypoints/enums/platforms.ts";
-import {gameMetaLine} from "@/entrypoints/utils/popupText.ts";
+import {gameDateLabel, timeLeft} from "@/entrypoints/utils/popupText.ts";
 import {t} from "@/entrypoints/utils/i18n.ts";
 import {cardImageUrl} from "@/entrypoints/utils/cardImage.ts";
 import StoreBadge from "@/entrypoints/components/StoreBadge.tsx";
+import Icon from "@/entrypoints/components/Icon.tsx";
 
 const FALLBACK_IMAGE = "/icon/128.png";
-
-// The game is on the account.
-function claimedLabel(): string {
-    return t("gameInLibrary");
-}
 
 // The card-sized image first, then the store's own in case that is refused,
 // then the extension's icon. Pulses while it loads.
@@ -29,9 +24,9 @@ function CardImage({img}: {img: string}) {
         if (image?.complete && image.naturalWidth > 0) setIsLoaded(true);
     }, [src]);
 
-    const classes = [isFallback && "is-fallback", !isLoaded && "is-loading"].filter(Boolean).join(" ");
+    const classes = ["game-image", isFallback && "is-fallback", !isLoaded && "is-loading"].filter(Boolean).join(" ");
     return (
-        <img ref={imageRef} className={classes || undefined} src={src} alt="" decoding="async"
+        <img ref={imageRef} className={classes} src={src} alt="" decoding="async"
              onLoad={() => setIsLoaded(true)}
              onError={() => {
                  if (!isFallback) setAttempt(attempt + 1);
@@ -49,17 +44,22 @@ interface GameCardProps {
     canClaim?: boolean;
     // A run is going, which the background's claim waits out.
     isRunning?: boolean;
+    // The small card of the "Coming next" row.
+    compact?: boolean;
 }
 
-// The link and the Open and Claim buttons sit side by side: a button inside
-// the link would be invalid markup, and its click would open the page too.
-function GameCard({game, isNew = false, canOpen = false, canClaim = false, isRunning = false}: GameCardProps) {
+// A game as a picture with its title under it. The link and the Open and
+// Claim buttons sit apart: a button inside the link would be invalid markup,
+// and its click would open the page too.
+function GameCard({game, isNew = false, canOpen = false, canClaim = false, isRunning = false, compact = false}: GameCardProps) {
     const titleId = useId();
     // The background claims in a tab of its own and never answers when it's
     // done, so the click is only shown as started. The card says "In
     // library" once the store's record does (the button goes then). A
     // message that never reached the background frees the button again.
     const [isStarted, setIsStarted] = useState(false);
+    const left = timeLeft(game);
+    const dateLabel = gameDateLabel(game);
 
     function claim() {
         setIsStarted(true);
@@ -70,22 +70,32 @@ function GameCard({game, isNew = false, canOpen = false, canClaim = false, isRun
             });
     }
 
+    const classes = ["game-card", compact && "game-card--compact", game.future && "future", game.claimed && "claimed"]
+        .filter(Boolean).join(" ");
+
     return (
-        <div className={`game-card${game.future ? " future" : ""}${game.claimed ? " claimed" : ""}`}>
+        <article className={classes} aria-labelledby={titleId}>
             <a className="game-link" href={game.link} target="_blank" rel="noopener noreferrer">
-                <CardImage key={game.img} img={game.img}/>
+                <div className="game-media">
+                    <CardImage key={game.img} img={game.img}/>
+                    {isNew && <span className="game-new">{t("gameNewTag")}</span>}
+                    {!compact && left && !game.claimed && (
+                        <span className={`game-countdown${left.urgent ? " is-urgent" : ""}`}>
+                            <Icon name="clock" size={11}/>{left.label}
+                        </span>
+                    )}
+                    {game.claimed && <span className="game-owned" aria-hidden="true"><Icon name="check" size={12}/></span>}
+                </div>
                 <div className="game-body">
-                    <p className="game-title" id={titleId}>
-                        {game.title}
-                        {isNew && <> <span className="game-new">{t("gameNewTag")}</span></>}
-                    </p>
+                    <p className="game-title" id={titleId}>{game.title}</p>
                     <p className="game-meta">
                         <StoreBadge platform={game.platform} small/>
-                        {gameMetaLine(game)}
-                        {game.claimed && <> · <span className="game-claimed">{claimedLabel()}</span></>}
-                        {game.unavailable && !game.claimed && <> · {t("gameUnavailableRegion")}</>}
+                        {game.claimed
+                            ? <span className="game-claimed">{t("gameInLibrary")}</span>
+                            : <span>{dateLabel ?? game.platform}</span>}
                     </p>
-                    {game.description && <p className="game-description">{game.description}</p>}
+                    {game.unavailable && !game.claimed && <p className="game-warning">{t("gameUnavailableRegion")}</p>}
+                    {!compact && game.description && <p className="game-description">{game.description}</p>}
                 </div>
             </a>
             {(canOpen || canClaim) && (
@@ -93,18 +103,18 @@ function GameCard({game, isNew = false, canOpen = false, canClaim = false, isRun
                     {canOpen && (
                         <a className="btn btn-secondary game-action" href={game.link} target="_blank" rel="noopener noreferrer"
                            aria-describedby={titleId}>
-                            {t("gameOpenButton")}
+                            <Icon name="external"/>{t("gameOpenButton")}
                         </a>
                     )}
                     {canClaim && (
-                        <button type="button" className="btn btn-secondary game-action" onClick={claim}
+                        <button type="button" className="btn btn-primary game-action" onClick={claim}
                                 disabled={isStarted || isRunning} aria-describedby={titleId}>
-                            {t(isStarted ? "gameClaimStarted" : "gameClaimButton")}
+                            <Icon name="gift"/>{t(isStarted ? "gameClaimStarted" : "gameClaimButton")}
                         </button>
                     )}
                 </div>
             )}
-        </div>
+        </article>
     );
 }
 

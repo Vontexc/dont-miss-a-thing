@@ -99,17 +99,9 @@
     "message": "New",
     "description": "Popup, Free Games tab: a small tag after a game's title when the popup hasn't shown that game before."
   },
-  "tabsLabel": {
-    "message": "Sections",
-    "description": "Screen-reader name for the two tabs at the top of the popup (Settings, Free Games)."
-  },
   "settingsTab": {
     "message": "Settings",
     "description": "First of the two tabs at the top of the popup. Each tab gets half of the popup's 360 px width."
-  },
-  "freeGamesTab": {
-    "message": "Free Games",
-    "description": "Second of the two tabs at the top of the popup: the games that are free now. Each tab gets half of the popup's 360 px width."
   },
   "autoClaimSwitch": {
     "message": "Auto-claim",
@@ -405,10 +397,6 @@
     "message": "No games match this filter.",
     "description": "Free Games tab, when the store filter hides every game."
   },
-  "platformFilterLabel": {
-    "message": "Filter by platform",
-    "description": "Screen-reader name for the row of store buttons that filter the Free Games tab."
-  },
   "comingNextTitle": {
     "message": "Coming next ($COUNT$)",
     "description": "Free Games tab: heading of the section under the current games that lists games becoming free soon. $COUNT$ is how many, shown in brackets.",
@@ -541,5 +529,121 @@
   "footerBasedOnTooltip": {
     "message": "Free Game Claimer by spin311, licensed under GPL-3.0",
     "description": "Tooltip on \"Based on Free Game Claimer\"."
+  },
+  "heroClaimedLabel_one": {
+    "message": "game claimed",
+    "description": "Popup header, under the big number of games claimed so far. Singular form."
+  },
+  "heroClaimedLabel_other": {
+    "message": "games claimed",
+    "description": "Popup header, under the big number of games claimed so far. Every other count."
+  },
+  "freeNowTitle": {
+    "message": "Free right now",
+    "description": "Heading over the games free at the moment."
+  },
+  "backButton": {
+    "message": "Back",
+    "description": "Button that leaves the settings for the game list."
+  },
+  "settingsAutomationTitle": {
+    "message": "Automatic claiming",
+    "description": "Settings section: auto-claim switch, list-only mode and schedule."
+  },
+  "settingsHelpTitle": {
+    "message": "Help",
+    "description": "Settings section: copy diagnostics and the project link."
+  },
+  "storeTileOff": {
+    "message": "Off",
+    "description": "Store tile on the start page when the store is switched off in the settings."
+  },
+  "storeTileCount_one": {
+    "message": "$COUNT$ free",
+    "description": "Store tile: how many of its games are free now. Singular form.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "storeTileCount_other": {
+    "message": "$COUNT$ free",
+    "description": "Store tile: how many of its games are free now. Every other count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "storeTileFilterHint": {
+    "message": "Show or hide $STORE$ games",
+    "description": "Tooltip of a store tile, which filters the list.",
+    "placeholders": {
+      "store": {
+        "content": "$1",
+        "example": "Steam"
+      }
+    }
+  },
+  "storeTileOffHint": {
+    "message": "$STORE$ is off: open the settings",
+    "description": "Tooltip of a switched-off store's tile.",
+    "placeholders": {
+      "store": {
+        "content": "$1",
+        "example": "Steam"
+      }
+    }
+  },
+  "storeTileSignedOut": {
+    "message": "Signed out",
+    "description": "Store tile when the store is on but signed out."
+  },
+  "timeLeftSoon": {
+    "message": "Ends soon",
+    "description": "Corner label on a free game's image: less than an hour left."
+  },
+  "timeLeftHours_one": {
+    "message": "$COUNT$ hour left",
+    "description": "Corner label on a free game's image. Singular form.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "timeLeftHours_other": {
+    "message": "$COUNT$ hours left",
+    "description": "Corner label on a free game's image. Every other count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "timeLeftDays_one": {
+    "message": "$COUNT$ day left",
+    "description": "Corner label on a free game's image. Singular form.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "timeLeftDays_other": {
+    "message": "$COUNT$ days left",
+    "description": "Corner label on a free game's image. Every other count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
   }
 }
