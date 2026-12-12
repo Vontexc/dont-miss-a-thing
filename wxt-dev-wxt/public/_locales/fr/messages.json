@@ -181,12 +181,6 @@
   "loginUncheckedTooltip": {
     "message": "Pas encore vérifié. Cliquez pour vous connecter."
   },
-  "primeNoMembership": {
-    "message": "Sans Prime"
-  },
-  "primeNoMembershipTooltip": {
-    "message": "Connecté, mais ce compte Amazon n’a pas d’abonnement Prime : les offres Prime Gaming ne peuvent pas être récupérées."
-  },
   "healthNetwork": {
     "message": "Boutique injoignable"
   },
@@ -384,82 +378,6 @@
   "healthRetry": {
     "message": "Réessayer"
   },
-  "indieGalaWheel": {
-    "message": "Roue de la Fortune"
-  },
-  "indieGalaLastPrize": {
-    "message": "Dernier lot : $PRIZE$ ($DATE$)",
-    "placeholders": {
-      "prize": {
-        "content": "$1",
-        "example": "50 Galasilver"
-      },
-      "date": {
-        "content": "$2",
-        "example": "11/14/2026"
-      }
-    }
-  },
-  "indieGalaSteamKeyActivated": {
-    "message": "Clé Steam activée : $GAME$ ($DATE$)",
-    "placeholders": {
-      "game": {
-        "content": "$1",
-        "example": "Some Game"
-      },
-      "date": {
-        "content": "$2",
-        "example": "11/14/2026"
-      }
-    }
-  },
-  "indieGalaSteamKeyOwned": {
-    "message": "Jeu de la clé Steam déjà possédé : $GAME$ ($DATE$)",
-    "placeholders": {
-      "game": {
-        "content": "$1",
-        "example": "Some Game"
-      },
-      "date": {
-        "content": "$2",
-        "example": "11/14/2026"
-      }
-    }
-  },
-  "primeRegionalAccess": {
-    "message": "Amazon vous envoie vers $HOST$. $BUTTON$ pour que les jeux Prime Gaming puissent y être récupérés.",
-    "placeholders": {
-      "host": {
-        "content": "$1",
-        "example": "luna.amazon.de"
-      },
-      "button": {
-        "content": "$2",
-        "example": "Allow access"
-      }
-    }
-  },
-  "primeRegionalAccessButton": {
-    "message": "Autoriser l’accès"
-  },
-  "primeClaimOffersFor": {
-    "message": "Récupérer les offres pour :"
-  },
-  "primePickAtLeastOne": {
-    "message": "Choisissez-en au moins un, sinon rien ne sera récupéré."
-  },
-  "legacyEmailLabel": {
-    "message": "E-mail Legacy Games"
-  },
-  "legacyEmailPlaceholder": {
-    "message": "vous@exemple.com"
-  },
-  "legacyEmailInvalid": {
-    "message": "E-mail invalide : les codes sont pré-remplis, à vous de terminer."
-  },
-  "legacyEmailHint": {
-    "message": "Les codes sont envoyés à cette adresse (pas de newsletter). Laissez vide pour terminer chacun vous-même."
-  },
   "gamesEmpty": {
     "message": "Aucun jeu gratuit pour le moment."
   },
@@ -483,9 +401,6 @@
   },
   "comingNextShow": {
     "message": "Afficher"
-  },
-  "gameClaimedPrime": {
-    "message": "Récupéré"
   },
   "gameInLibrary": {
     "message": "Dans la bibliothèque"
@@ -532,84 +447,6 @@
         "example": "Nov 20"
       }
     }
-  },
-  "pendingTitle": {
-    "message": "À utiliser manuellement"
-  },
-  "pendingStore": {
-    "message": "($STORE$)",
-    "placeholders": {
-      "store": {
-        "content": "$1",
-        "example": "GOG"
-      }
-    }
-  },
-  "pendingCopy": {
-    "message": "Copier"
-  },
-  "pendingCopied": {
-    "message": "Copié"
-  },
-  "pendingActivate": {
-    "message": "Activer"
-  },
-  "pendingTryAgain": {
-    "message": "Réessayer"
-  },
-  "pendingDismiss": {
-    "message": "Retirer"
-  },
-  "pendingReasonSteamInvalid": {
-    "message": "Steam indique que la clé n’est pas valide"
-  },
-  "pendingReasonSteamUsed": {
-    "message": "Steam indique qu’un autre compte a déjà utilisé cette clé"
-  },
-  "pendingReasonSteamRateLimited": {
-    "message": "Steam demande une pause après trop d’activations ; réessayez plus tard"
-  },
-  "pendingReasonSteamRegion": {
-    "message": "Steam indique que ce jeu n’est pas vendu dans votre pays"
-  },
-  "pendingReasonSteamNeedsBaseGame": {
-    "message": "Steam indique qu’il faut d’abord un autre jeu"
-  },
-  "pendingReasonSteamSignedOut": {
-    "message": "Connectez-vous à Steam, puis activez-la"
-  },
-  "pendingReasonSteamFailed": {
-    "message": "Steam ne l’a pas activée"
-  },
-  "pendingReasonSteamUnfinished": {
-    "message": "L’activation sur Steam n’a pas abouti"
-  },
-  "pendingReasonGiftNotShown": {
-    "message": "Gagnée à la roue ; le cadeau n’apparaît pas encore dans G. Giveaway"
-  },
-  "pendingReasonGiftPageNotOpened": {
-    "message": "La page du cadeau ne s’est pas ouverte"
-  },
-  "pendingReasonGiftNoKey": {
-    "message": "La page du cadeau n’affichait aucune clé"
-  },
-  "pendingReasonNotSteamKey": {
-    "message": "Pas une clé Steam ; utilisez-la là où IndieGala l’indique"
-  },
-  "pendingReasonKeyNotShown": {
-    "message": "IndieGala n’a pas affiché la clé"
-  },
-  "pendingIndieGalaKeyNotRead": {
-    "message": "Clé non lue ; elle est sur IndieGala."
-  },
-  "pendingOpenOnIndieGala": {
-    "message": "Ouvrir sur IndieGala"
-  },
-  "pendingAmazonCodeNotRead": {
-    "message": "Code non lu ; il est sur la page d’Amazon."
-  },
-  "pendingOpenOnAmazon": {
-    "message": "Ouvrir sur Amazon"
   },
   "reviewPromptTitle": {
     "message": "Vous aimez Free Game Claimer ?"

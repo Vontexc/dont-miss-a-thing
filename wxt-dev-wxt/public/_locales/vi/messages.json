@@ -181,12 +181,6 @@
   "loginUncheckedTooltip": {
     "message": "Chưa kiểm tra. Bấm để đăng nhập."
   },
-  "primeNoMembership": {
-    "message": "Không có Prime"
-  },
-  "primeNoMembershipTooltip": {
-    "message": "Đã đăng nhập, nhưng tài khoản Amazon này không có Prime nên không thể nhận ưu đãi Prime Gaming."
-  },
   "healthNetwork": {
     "message": "Không kết nối được"
   },
@@ -384,82 +378,6 @@
   "healthRetry": {
     "message": "Thử lại"
   },
-  "indieGalaWheel": {
-    "message": "Vòng quay may mắn"
-  },
-  "indieGalaLastPrize": {
-    "message": "Giải gần nhất: $PRIZE$ ($DATE$)",
-    "placeholders": {
-      "prize": {
-        "content": "$1",
-        "example": "50 Galasilver"
-      },
-      "date": {
-        "content": "$2",
-        "example": "11/14/2026"
-      }
-    }
-  },
-  "indieGalaSteamKeyActivated": {
-    "message": "Đã kích hoạt key Steam: $GAME$ ($DATE$)",
-    "placeholders": {
-      "game": {
-        "content": "$1",
-        "example": "Some Game"
-      },
-      "date": {
-        "content": "$2",
-        "example": "11/14/2026"
-      }
-    }
-  },
-  "indieGalaSteamKeyOwned": {
-    "message": "Đã sở hữu game của key Steam: $GAME$ ($DATE$)",
-    "placeholders": {
-      "game": {
-        "content": "$1",
-        "example": "Some Game"
-      },
-      "date": {
-        "content": "$2",
-        "example": "11/14/2026"
-      }
-    }
-  },
-  "primeRegionalAccess": {
-    "message": "Amazon chuyển bạn đến $HOST$. $BUTTON$ để có thể nhận game Prime Gaming ở đó.",
-    "placeholders": {
-      "host": {
-        "content": "$1",
-        "example": "luna.amazon.de"
-      },
-      "button": {
-        "content": "$2",
-        "example": "Allow access"
-      }
-    }
-  },
-  "primeRegionalAccessButton": {
-    "message": "Cho phép truy cập"
-  },
-  "primeClaimOffersFor": {
-    "message": "Nhận ưu đãi cho:"
-  },
-  "primePickAtLeastOne": {
-    "message": "Chọn ít nhất một, nếu không sẽ không nhận gì cả."
-  },
-  "legacyEmailLabel": {
-    "message": "Email Legacy Games"
-  },
-  "legacyEmailPlaceholder": {
-    "message": "ban@example.com"
-  },
-  "legacyEmailInvalid": {
-    "message": "Email không hợp lệ: mã sẽ được điền sẵn để bạn tự hoàn tất."
-  },
-  "legacyEmailHint": {
-    "message": "Mã sẽ gửi đến email này (không có bản tin). Để trống nếu muốn tự hoàn tất từng mã."
-  },
   "gamesEmpty": {
     "message": "Hiện chưa có game miễn phí."
   },
@@ -483,9 +401,6 @@
   },
   "comingNextShow": {
     "message": "Hiện"
-  },
-  "gameClaimedPrime": {
-    "message": "Đã nhận"
   },
   "gameInLibrary": {
     "message": "Đã có trong thư viện"
@@ -532,84 +447,6 @@
         "example": "Nov 20"
       }
     }
-  },
-  "pendingTitle": {
-    "message": "Cần đổi mã thủ công"
-  },
-  "pendingStore": {
-    "message": "($STORE$)",
-    "placeholders": {
-      "store": {
-        "content": "$1",
-        "example": "GOG"
-      }
-    }
-  },
-  "pendingCopy": {
-    "message": "Sao chép"
-  },
-  "pendingCopied": {
-    "message": "Đã chép"
-  },
-  "pendingActivate": {
-    "message": "Kích hoạt"
-  },
-  "pendingTryAgain": {
-    "message": "Thử lại"
-  },
-  "pendingDismiss": {
-    "message": "Xóa"
-  },
-  "pendingReasonSteamInvalid": {
-    "message": "Steam báo key không hợp lệ"
-  },
-  "pendingReasonSteamUsed": {
-    "message": "Steam báo key này đã được tài khoản khác dùng"
-  },
-  "pendingReasonSteamRateLimited": {
-    "message": "Steam yêu cầu tạm nghỉ vì kích hoạt quá nhiều; hãy thử lại sau"
-  },
-  "pendingReasonSteamRegion": {
-    "message": "Steam báo game này không bán ở quốc gia của bạn"
-  },
-  "pendingReasonSteamNeedsBaseGame": {
-    "message": "Steam báo cần có game khác trước"
-  },
-  "pendingReasonSteamSignedOut": {
-    "message": "Đăng nhập Steam rồi kích hoạt"
-  },
-  "pendingReasonSteamFailed": {
-    "message": "Steam không kích hoạt được"
-  },
-  "pendingReasonSteamUnfinished": {
-    "message": "Kích hoạt trên Steam chưa xong"
-  },
-  "pendingReasonGiftNotShown": {
-    "message": "Trúng từ vòng quay; quà chưa hiện trong G. Giveaway"
-  },
-  "pendingReasonGiftPageNotOpened": {
-    "message": "Trang quà không mở được"
-  },
-  "pendingReasonGiftNoKey": {
-    "message": "Trang quà không hiện key"
-  },
-  "pendingReasonNotSteamKey": {
-    "message": "Không phải key Steam; đổi ở nơi IndieGala hướng dẫn"
-  },
-  "pendingReasonKeyNotShown": {
-    "message": "IndieGala không hiện key"
-  },
-  "pendingIndieGalaKeyNotRead": {
-    "message": "Chưa đọc được key; key nằm trên IndieGala."
-  },
-  "pendingOpenOnIndieGala": {
-    "message": "Mở trên IndieGala"
-  },
-  "pendingAmazonCodeNotRead": {
-    "message": "Chưa đọc được mã; mã nằm trên trang Amazon."
-  },
-  "pendingOpenOnAmazon": {
-    "message": "Mở trên Amazon"
   },
   "reviewPromptTitle": {
     "message": "Bạn có thích Free Game Claimer không?"

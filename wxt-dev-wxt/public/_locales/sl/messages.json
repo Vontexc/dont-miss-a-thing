@@ -219,12 +219,6 @@
   "loginUncheckedTooltip": {
     "message": "Še ni preverjeno. Kliknite za prijavo."
   },
-  "primeNoMembership": {
-    "message": "Brez Prime"
-  },
-  "primeNoMembershipTooltip": {
-    "message": "Prijavljeni ste, vendar ta Amazonov račun nima naročnine Prime, zato ponudb Prime Gaming ni mogoče prevzeti."
-  },
   "healthNetwork": {
     "message": "Ni povezave"
   },
@@ -422,82 +416,6 @@
   "healthRetry": {
     "message": "Poskusi znova"
   },
-  "indieGalaWheel": {
-    "message": "Kolo sreče"
-  },
-  "indieGalaLastPrize": {
-    "message": "Zadnja nagrada: $PRIZE$ ($DATE$)",
-    "placeholders": {
-      "prize": {
-        "content": "$1",
-        "example": "50 Galasilver"
-      },
-      "date": {
-        "content": "$2",
-        "example": "11/14/2026"
-      }
-    }
-  },
-  "indieGalaSteamKeyActivated": {
-    "message": "Ključ za Steam aktiviran: $GAME$ ($DATE$)",
-    "placeholders": {
-      "game": {
-        "content": "$1",
-        "example": "Some Game"
-      },
-      "date": {
-        "content": "$2",
-        "example": "11/14/2026"
-      }
-    }
-  },
-  "indieGalaSteamKeyOwned": {
-    "message": "Ključ za Steam za igro, ki jo že imate: $GAME$ ($DATE$)",
-    "placeholders": {
-      "game": {
-        "content": "$1",
-        "example": "Some Game"
-      },
-      "date": {
-        "content": "$2",
-        "example": "11/14/2026"
-      }
-    }
-  },
-  "primeRegionalAccess": {
-    "message": "Amazon vas preusmeri na $HOST$. $BUTTON$, da je mogoče tam prevzemati igre Prime Gaming.",
-    "placeholders": {
-      "host": {
-        "content": "$1",
-        "example": "luna.amazon.de"
-      },
-      "button": {
-        "content": "$2",
-        "example": "Allow access"
-      }
-    }
-  },
-  "primeRegionalAccessButton": {
-    "message": "Dovoli dostop"
-  },
-  "primeClaimOffersFor": {
-    "message": "Prevzemaj ponudbe za:"
-  },
-  "primePickAtLeastOne": {
-    "message": "Izberite vsaj eno, sicer ne bo prevzeto nič."
-  },
-  "legacyEmailLabel": {
-    "message": "E-pošta za Legacy Games"
-  },
-  "legacyEmailPlaceholder": {
-    "message": "vi@primer.si"
-  },
-  "legacyEmailInvalid": {
-    "message": "To ni veljaven e-poštni naslov: kode bodo izpolnjene, oddajo pa dokončate sami."
-  },
-  "legacyEmailHint": {
-    "message": "Kode bodo poslane na ta naslov (brez e-novic). Pustite prazno, če želite vsako dokončati sami."
-  },
   "gamesEmpty": {
     "message": "Trenutno ni brezplačnih iger."
   },
@@ -521,9 +439,6 @@
   },
   "comingNextShow": {
     "message": "Pokaži"
-  },
-  "gameClaimedPrime": {
-    "message": "Prevzeto"
   },
   "gameInLibrary": {
     "message": "V knjižnici"
@@ -570,84 +485,6 @@
         "example": "Nov 20"
       }
     }
-  },
-  "pendingTitle": {
-    "message": "Potrebna ročna unovčitev"
-  },
-  "pendingStore": {
-    "message": "($STORE$)",
-    "placeholders": {
-      "store": {
-        "content": "$1",
-        "example": "GOG"
-      }
-    }
-  },
-  "pendingCopy": {
-    "message": "Kopiraj"
-  },
-  "pendingCopied": {
-    "message": "Kopirano"
-  },
-  "pendingActivate": {
-    "message": "Aktiviraj"
-  },
-  "pendingTryAgain": {
-    "message": "Poskusi znova"
-  },
-  "pendingDismiss": {
-    "message": "Odstrani"
-  },
-  "pendingReasonSteamInvalid": {
-    "message": "Steam pravi, da ključ ni veljaven"
-  },
-  "pendingReasonSteamUsed": {
-    "message": "Steam pravi, da je ta ključ že uporabil drug račun"
-  },
-  "pendingReasonSteamRateLimited": {
-    "message": "Steam po preveč aktivacijah zahteva premor; poskusite pozneje"
-  },
-  "pendingReasonSteamRegion": {
-    "message": "Steam pravi, da se ta igra v vaši državi ne prodaja"
-  },
-  "pendingReasonSteamNeedsBaseGame": {
-    "message": "Steam pravi, da za to najprej potrebujete drugo igro"
-  },
-  "pendingReasonSteamSignedOut": {
-    "message": "Prijavite se v Steam in ga nato aktivirajte"
-  },
-  "pendingReasonSteamFailed": {
-    "message": "Steam ga ni aktiviral"
-  },
-  "pendingReasonSteamUnfinished": {
-    "message": "Aktivacija na Steamu se ni končala"
-  },
-  "pendingReasonGiftNotShown": {
-    "message": "Zadeto na kolesu; darilo se v G. Giveaway še ni prikazalo"
-  },
-  "pendingReasonGiftPageNotOpened": {
-    "message": "Stran z darilom se ni odprla"
-  },
-  "pendingReasonGiftNoKey": {
-    "message": "Na strani z darilom ni bilo ključa"
-  },
-  "pendingReasonNotSteamKey": {
-    "message": "Ni ključ za Steam; unovčite ga tam, kjer navaja IndieGala"
-  },
-  "pendingReasonKeyNotShown": {
-    "message": "IndieGala ni prikazala ključa"
-  },
-  "pendingIndieGalaKeyNotRead": {
-    "message": "Ključa ni bilo mogoče prebrati; najdete ga na IndieGali."
-  },
-  "pendingOpenOnIndieGala": {
-    "message": "Odpri na IndieGali"
-  },
-  "pendingAmazonCodeNotRead": {
-    "message": "Kode ni bilo mogoče prebrati; najdete jo na Amazonovi strani."
-  },
-  "pendingOpenOnAmazon": {
-    "message": "Odpri na Amazonu"
   },
   "reviewPromptTitle": {
     "message": "Vam je Free Game Claimer všeč?"

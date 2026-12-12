@@ -181,12 +181,6 @@
   "loginUncheckedTooltip": {
     "message": "尚未检查，点击登录。"
   },
-  "primeNoMembership": {
-    "message": "无 Prime"
-  },
-  "primeNoMembershipTooltip": {
-    "message": "已登录，但这个 Amazon 账号没有 Prime 会员，无法领取 Prime Gaming 的优惠。"
-  },
   "healthNetwork": {
     "message": "无法连接商店"
   },
@@ -384,82 +378,6 @@
   "healthRetry": {
     "message": "重试"
   },
-  "indieGalaWheel": {
-    "message": "幸运转盘"
-  },
-  "indieGalaLastPrize": {
-    "message": "上次奖品：$PRIZE$（$DATE$）",
-    "placeholders": {
-      "prize": {
-        "content": "$1",
-        "example": "50 Galasilver"
-      },
-      "date": {
-        "content": "$2",
-        "example": "11/14/2026"
-      }
-    }
-  },
-  "indieGalaSteamKeyActivated": {
-    "message": "Steam 密钥已激活：$GAME$（$DATE$）",
-    "placeholders": {
-      "game": {
-        "content": "$1",
-        "example": "Some Game"
-      },
-      "date": {
-        "content": "$2",
-        "example": "11/14/2026"
-      }
-    }
-  },
-  "indieGalaSteamKeyOwned": {
-    "message": "已拥有该 Steam 密钥的游戏：$GAME$（$DATE$）",
-    "placeholders": {
-      "game": {
-        "content": "$1",
-        "example": "Some Game"
-      },
-      "date": {
-        "content": "$2",
-        "example": "11/14/2026"
-      }
-    }
-  },
-  "primeRegionalAccess": {
-    "message": "Amazon 会把你转到 $HOST$。$BUTTON$，以便在那里领取 Prime Gaming 游戏。",
-    "placeholders": {
-      "host": {
-        "content": "$1",
-        "example": "luna.amazon.de"
-      },
-      "button": {
-        "content": "$2",
-        "example": "Allow access"
-      }
-    }
-  },
-  "primeRegionalAccessButton": {
-    "message": "允许访问"
-  },
-  "primeClaimOffersFor": {
-    "message": "领取以下商店的优惠："
-  },
-  "primePickAtLeastOne": {
-    "message": "至少选一个，否则不会领取任何内容。"
-  },
-  "legacyEmailLabel": {
-    "message": "Legacy Games 邮箱"
-  },
-  "legacyEmailPlaceholder": {
-    "message": "you@example.com"
-  },
-  "legacyEmailInvalid": {
-    "message": "邮箱无效：会帮你填好代码，剩下的由你完成。"
-  },
-  "legacyEmailHint": {
-    "message": "代码会发到这个邮箱（不订阅新闻邮件）。留空则每个都由你自己完成。"
-  },
   "gamesEmpty": {
     "message": "目前没有免费游戏。"
   },
@@ -483,9 +401,6 @@
   },
   "comingNextShow": {
     "message": "显示"
-  },
-  "gameClaimedPrime": {
-    "message": "已领取"
   },
   "gameInLibrary": {
     "message": "已在库中"
@@ -532,84 +447,6 @@
         "example": "Nov 20"
       }
     }
-  },
-  "pendingTitle": {
-    "message": "需要手动兑换"
-  },
-  "pendingStore": {
-    "message": "（$STORE$）",
-    "placeholders": {
-      "store": {
-        "content": "$1",
-        "example": "GOG"
-      }
-    }
-  },
-  "pendingCopy": {
-    "message": "复制"
-  },
-  "pendingCopied": {
-    "message": "已复制"
-  },
-  "pendingActivate": {
-    "message": "激活"
-  },
-  "pendingTryAgain": {
-    "message": "重试"
-  },
-  "pendingDismiss": {
-    "message": "移除"
-  },
-  "pendingReasonSteamInvalid": {
-    "message": "Steam 提示此密钥无效"
-  },
-  "pendingReasonSteamUsed": {
-    "message": "Steam 提示此密钥已被其他账号使用"
-  },
-  "pendingReasonSteamRateLimited": {
-    "message": "激活次数过多，Steam 要求稍后再试"
-  },
-  "pendingReasonSteamRegion": {
-    "message": "Steam 提示此游戏在你所在的国家/地区不发售"
-  },
-  "pendingReasonSteamNeedsBaseGame": {
-    "message": "Steam 提示需要先拥有本体游戏"
-  },
-  "pendingReasonSteamSignedOut": {
-    "message": "请先登录 Steam，再激活"
-  },
-  "pendingReasonSteamFailed": {
-    "message": "Steam 未能激活"
-  },
-  "pendingReasonSteamUnfinished": {
-    "message": "Steam 激活未完成"
-  },
-  "pendingReasonGiftNotShown": {
-    "message": "转盘赢得的礼物还没出现在 G. Giveaway 中"
-  },
-  "pendingReasonGiftPageNotOpened": {
-    "message": "礼物页面没有打开"
-  },
-  "pendingReasonGiftNoKey": {
-    "message": "礼物页面没有显示密钥"
-  },
-  "pendingReasonNotSteamKey": {
-    "message": "不是 Steam 密钥，请按 IndieGala 的说明兑换"
-  },
-  "pendingReasonKeyNotShown": {
-    "message": "IndieGala 没有显示密钥"
-  },
-  "pendingIndieGalaKeyNotRead": {
-    "message": "没有读取到密钥，它在 IndieGala 上。"
-  },
-  "pendingOpenOnIndieGala": {
-    "message": "在 IndieGala 打开"
-  },
-  "pendingAmazonCodeNotRead": {
-    "message": "没有读取到代码，它在 Amazon 页面上。"
-  },
-  "pendingOpenOnAmazon": {
-    "message": "在 Amazon 打开"
   },
   "reviewPromptTitle": {
     "message": "喜欢 Free Game Claimer 吗？"

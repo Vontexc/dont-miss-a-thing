@@ -218,14 +218,6 @@
     "message": "Not checked yet — click to log in.",
     "description": "Tooltip on \"Log in\" before any check has run."
   },
-  "primeNoMembership": {
-    "message": "No Prime",
-    "description": "Settings, at the right end of the Prime Gaming row, in place of \"Logged in\": the Amazon account has no Prime membership. Prime is Amazon's product name. Doesn't wrap: keep it short."
-  },
-  "primeNoMembershipTooltip": {
-    "message": "Signed in, but this Amazon account has no Prime membership, so Prime Gaming offers can't be claimed.",
-    "description": "Tooltip on \"No Prime\"."
-  },
   "healthNetwork": {
     "message": "Can't reach store",
     "description": "Settings: warning after a ⚠ sign on a store's row: the store didn't answer. Shares the row with the store name and \"Logged in\" and doesn't wrap: keep it short."
@@ -425,70 +417,6 @@
     "message": "Try again",
     "description": "Button in the dialog of the \"Needs captcha\", \"Needs you\" and \"Claim unfinished\" warnings: claims Epic's free games again right away."
   },
-  "indieGalaWheel": {
-    "message": "Wheel of Fortune",
-    "description": "Settings, under IndieGala: checkbox to spin IndieGala's daily prize wheel. Use the name IndieGala's site gives it in your language, if it has one."
-  },
-  "indieGalaLastPrize": {
-    "message": "Last prize: $PRIZE$ ($DATE$)",
-    "description": "Settings, under IndieGala: what the last wheel spin won, and when. The prize text comes from IndieGala's page.",
-    "placeholders": {
-      "prize": { "content": "$1", "example": "50 Galasilver" },
-      "date": { "content": "$2", "example": "11/14/2026" }
-    }
-  },
-  "indieGalaSteamKeyActivated": {
-    "message": "Steam key activated: $GAME$ ($DATE$)",
-    "description": "Settings, under IndieGala: a Steam key won on the wheel was activated on the user's Steam account.",
-    "placeholders": {
-      "game": { "content": "$1", "example": "Some Game" },
-      "date": { "content": "$2", "example": "11/14/2026" }
-    }
-  },
-  "indieGalaSteamKeyOwned": {
-    "message": "Steam key already owned: $GAME$ ($DATE$)",
-    "description": "Settings, under IndieGala: a Steam key won on the wheel was for a game already on the user's Steam account.",
-    "placeholders": {
-      "game": { "content": "$1", "example": "Some Game" },
-      "date": { "content": "$2", "example": "11/14/2026" }
-    }
-  },
-  "primeRegionalAccess": {
-    "message": "Amazon sends you to $HOST$. $BUTTON$ so Prime Gaming games can be claimed there.",
-    "description": "Settings, under Prime Gaming: Amazon sends this user to their country's Prime Gaming site, which the extension needs permission for. $BUTTON$ is a button labelled with primeRegionalAccessButton: put it where the sentence needs it.",
-    "placeholders": {
-      "host": { "content": "$1", "example": "luna.amazon.de" },
-      "button": { "content": "$2", "example": "Allow access" }
-    }
-  },
-  "primeRegionalAccessButton": {
-    "message": "Allow access",
-    "description": "Button inside the primeRegionalAccess sentence: asks the browser for permission to the country's Prime Gaming site."
-  },
-  "primeClaimOffersFor": {
-    "message": "Claim offers for:",
-    "description": "Settings, under Prime Gaming: heading of the checkboxes for the stores a Prime Gaming offer can go to (Amazon Games, Epic, GOG, Microsoft Store, Legacy Games)."
-  },
-  "primePickAtLeastOne": {
-    "message": "Pick at least one, or nothing is claimed.",
-    "description": "Warning under those checkboxes while all of them are off."
-  },
-  "legacyEmailLabel": {
-    "message": "Legacy Games email",
-    "description": "Settings, under Prime Gaming: label of an email field. Legacy Games is a store: keep its name in English."
-  },
-  "legacyEmailPlaceholder": {
-    "message": "you@example.com",
-    "description": "Example address shown in the empty Legacy Games email field."
-  },
-  "legacyEmailInvalid": {
-    "message": "Not a valid email: codes are filled in for you to finish.",
-    "description": "Under the Legacy Games email field while its text isn't an email address."
-  },
-  "legacyEmailHint": {
-    "message": "Codes go to this email (no newsletter). Leave empty to finish each one yourself.",
-    "description": "Under the Legacy Games email field: what the address is used for."
-  },
   "gamesEmpty": {
     "message": "No free games right now.",
     "description": "Free Games tab, when no store has a free game."
@@ -515,10 +443,6 @@
   "comingNextShow": {
     "message": "Show",
     "description": "Free Games tab: button next to the Coming next heading that expands the list again. One short word."
-  },
-  "gameClaimedPrime": {
-    "message": "Claimed",
-    "description": "On a Prime Gaming game in the Free Games tab, in its meta line: Amazon counts it as claimed (a code may still need redeeming)."
   },
   "gameInLibrary": {
     "message": "In library",
@@ -561,105 +485,6 @@
       "start": { "content": "$1", "example": "Nov 13" },
       "end": { "content": "$2", "example": "Nov 20" }
     }
-  },
-  "pendingTitle": {
-    "message": "Needs manual redeem",
-    "description": "Free Games tab: heading of the list of codes and keys the extension couldn't redeem by itself."
-  },
-  "pendingStore": {
-    "message": "($STORE$)",
-    "description": "In that list, after a game's title: the store the code is for.",
-    "placeholders": {
-      "store": { "content": "$1", "example": "GOG" }
-    }
-  },
-  "pendingCopy": {
-    "message": "Copy",
-    "description": "Small button next to a code that copies it. Shares the row with the code and two other buttons: keep it short."
-  },
-  "pendingCopied": {
-    "message": "Copied",
-    "description": "The Copy button's label for a moment after it copied. Keep it short."
-  },
-  "pendingActivate": {
-    "message": "Activate",
-    "description": "Small link next to a Steam key: opens Steam's activation page. Shares the row: keep it short."
-  },
-  "pendingTryAgain": {
-    "message": "Try again",
-    "description": "Small link next to a code: opens the store's redeem page to try again. Shares the row: keep it short."
-  },
-  "pendingDismiss": {
-    "message": "Dismiss",
-    "description": "Screen-reader name of the × button that removes an entry from the list."
-  },
-  "pendingReasonSteamInvalid": {
-    "message": "Steam says the key isn't valid",
-    "description": "In the Needs manual redeem list, under a Steam key: why Steam didn't activate it."
-  },
-  "pendingReasonSteamUsed": {
-    "message": "Steam says another account already used this key",
-    "description": "In the Needs manual redeem list, under a Steam key: why Steam didn't activate it."
-  },
-  "pendingReasonSteamRateLimited": {
-    "message": "Steam wants a break after too many activations; try again later",
-    "description": "In the Needs manual redeem list, under a Steam key: why Steam didn't activate it."
-  },
-  "pendingReasonSteamRegion": {
-    "message": "Steam says this game isn't sold in your country",
-    "description": "In the Needs manual redeem list, under a Steam key: why Steam didn't activate it."
-  },
-  "pendingReasonSteamNeedsBaseGame": {
-    "message": "Steam says this needs another game first",
-    "description": "In the Needs manual redeem list, under a Steam key: Steam wants the base game on the account first (the key is for a DLC)."
-  },
-  "pendingReasonSteamSignedOut": {
-    "message": "Sign in to Steam, then activate it",
-    "description": "In the Needs manual redeem list, under a Steam key: the user wasn't signed in to Steam. Next to it is an Activate link."
-  },
-  "pendingReasonSteamFailed": {
-    "message": "Steam didn't activate it",
-    "description": "In the Needs manual redeem list, under a Steam key: Steam refused for another reason, or didn't answer."
-  },
-  "pendingReasonSteamUnfinished": {
-    "message": "Activation on Steam didn't finish",
-    "description": "In the Needs manual redeem list, under a Steam key: the Steam page that activates it closed before it reported back."
-  },
-  "pendingReasonGiftNotShown": {
-    "message": "Won on the wheel; its gift didn't show up in G. Giveaway yet",
-    "description": "In the Needs manual redeem list: a Steam key won on IndieGala's wheel isn't in the user's IndieGala library yet. \"G. Giveaway\" is the name of a tab in that library: keep it as IndieGala shows it."
-  },
-  "pendingReasonGiftPageNotOpened": {
-    "message": "The gift page didn't open",
-    "description": "In the Needs manual redeem list: the IndieGala page with a won key didn't open."
-  },
-  "pendingReasonGiftNoKey": {
-    "message": "The gift page showed no key",
-    "description": "In the Needs manual redeem list: the IndieGala page with a won prize showed no key."
-  },
-  "pendingReasonNotSteamKey": {
-    "message": "Not a Steam key; redeem it where IndieGala says",
-    "description": "In the Needs manual redeem list, under a key won on IndieGala that is for another store."
-  },
-  "pendingReasonKeyNotShown": {
-    "message": "IndieGala didn't show the key",
-    "description": "In the Needs manual redeem list: IndieGala's page didn't show a won key."
-  },
-  "pendingIndieGalaKeyNotRead": {
-    "message": "Key wasn't read; it's on IndieGala.",
-    "description": "In the list, in place of a key the extension couldn't read: it is still on IndieGala's page."
-  },
-  "pendingOpenOnIndieGala": {
-    "message": "Open on IndieGala",
-    "description": "Small link that opens that IndieGala page. Shares the row: keep it short."
-  },
-  "pendingAmazonCodeNotRead": {
-    "message": "Code wasn't read; it's on Amazon's page.",
-    "description": "In the list, in place of a code the extension couldn't read: it is still on Amazon's page."
-  },
-  "pendingOpenOnAmazon": {
-    "message": "Open on Amazon",
-    "description": "Small link that opens that Amazon page. Shares the row: keep it short."
   },
   "reviewPromptTitle": {
     "message": "Enjoying Free Game Claimer?",
