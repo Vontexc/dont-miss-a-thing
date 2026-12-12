@@ -5,6 +5,7 @@ import {
   epicProductKey,
   forgetEpicClaimAttempt,
   withEpicClaimStatus,
+  withoutUnavailable,
   formatEpicFreeGame,
   isEpicIosGiveaway,
   mergeEpicGames,
@@ -217,6 +218,20 @@ describe('forgetEpicClaimAttempt', () => {
   it('keeps every record for a page that is no product, or no address', () => {
     expect(forgetEpicClaimAttempt(attempts, EPIC_FREE_GAMES_URL)).toEqual(attempts);
     expect(forgetEpicClaimAttempt(attempts, undefined)).toEqual(attempts);
+  });
+});
+
+describe('withoutUnavailable', () => {
+  const game = (title: string, extra: object = {}) => ({ title, link: `https://store.epicgames.com/de/p/${title}`, img: '', platform: Platforms.Epic, ...extra });
+
+  // German stores only: a game behind Epic's region gate can't be claimed here.
+  it('drops the games found behind the region gate and keeps the rest', () => {
+    const games = [game('a'), game('b', { unavailable: true }), game('c', { claimed: true })];
+    expect(withoutUnavailable(games).map((g) => g.title)).toEqual(['a', 'c']);
+  });
+
+  it('keeps games marked as claimed', () => {
+    expect(withoutUnavailable([game('d', { claimed: true, unavailable: true })])).toHaveLength(1);
   });
 });
 

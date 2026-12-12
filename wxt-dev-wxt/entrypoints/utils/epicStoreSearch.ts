@@ -20,12 +20,14 @@ const MAX_SALES_PAGES = 5;
 // country. Germany, like the curated feed. A game not free in the user's own
 // country is still never bought: the claim tab clicks only "Get".
 const SALES_COUNTRY = "DE";
+// Titles and descriptions in German, as in the curated feed.
+const SALES_LOCALE = "de";
 
 const FULL_GAME_OFFER_TYPES: ReadonlySet<string> = new Set(["BASE_GAME", "BUNDLE"]);
 
-export const EPIC_FREE_SALES_QUERY = `query searchStoreQuery($count: Int, $start: Int, $country: String!) {
+export const EPIC_FREE_SALES_QUERY = `query searchStoreQuery($count: Int, $start: Int, $country: String!, $locale: String) {
   Catalog {
-    searchStore(onSale: true, priceRange: "[0, 0]", count: $count, start: $start, sortBy: "currentPrice", sortDir: "ASC", country: $country) {
+    searchStore(onSale: true, priceRange: "[0, 0]", count: $count, start: $start, sortBy: "currentPrice", sortDir: "ASC", country: $country, locale: $locale) {
       elements {
         title description offerType productSlug
         categories { path }
@@ -95,7 +97,7 @@ async function fetchSalesPage(fetchImpl: typeof fetch, start: number): Promise<{
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       query: EPIC_FREE_SALES_QUERY,
-      variables: { count: SALES_PAGE_SIZE, country: SALES_COUNTRY, start },
+      variables: { count: SALES_PAGE_SIZE, country: SALES_COUNTRY, locale: SALES_LOCALE, start },
     }),
   }), "Epic's store search");
   return readSalesPage(await response.json());

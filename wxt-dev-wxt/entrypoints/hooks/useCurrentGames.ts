@@ -1,6 +1,6 @@
 import {useStorageValue} from "@/entrypoints/hooks/useStorage.ts";
 import {FreeGame} from "@/entrypoints/types/freeGame.ts";
-import {EPIC_CLAIMED_KEY, EPIC_UNAVAILABLE_KEY, withEpicClaimStatus} from "@/entrypoints/utils/epicGames.ts";
+import {EPIC_CLAIMED_KEY, EPIC_UNAVAILABLE_KEY, withEpicClaimStatus, withoutUnavailable} from "@/entrypoints/utils/epicGames.ts";
 import {withoutEnded} from "@/entrypoints/utils/gameDates.ts";
 
 // Every store's listed games that are free now or soon, with Epic's claim
@@ -12,7 +12,8 @@ export function useCurrentGames(): FreeGame[] {
     const listedEpicGames = useStorageValue<FreeGame[]>("epicGames") ?? [];
     const epicClaimed = useStorageValue<string[]>(EPIC_CLAIMED_KEY);
     const epicUnavailable = useStorageValue<string[]>(EPIC_UNAVAILABLE_KEY);
-    const epicGames = withEpicClaimStatus(listedEpicGames, epicClaimed ?? [], epicUnavailable ?? []);
+    // Not claimable in Germany: not shown (see withoutUnavailable).
+    const epicGames = withoutUnavailable(withEpicClaimStatus(listedEpicGames, epicClaimed ?? [], epicUnavailable ?? []));
     const gogGames = useStorageValue<FreeGame[]>("gogGames") ?? [];
     // A stored list can still hold giveaways that have ended (see withoutEnded).
     return withoutEnded([...epicGames, ...steamGames, ...gogGames]);

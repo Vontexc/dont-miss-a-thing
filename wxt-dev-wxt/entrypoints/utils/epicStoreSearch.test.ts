@@ -171,7 +171,8 @@ describe('fetchEpicFreeSales', () => {
     const body = JSON.parse(String(init.body));
     expect(body.query).toContain('searchStore(onSale: true, priceRange: "[0, 0]"');
     expect(body.query).toContain('paging { count total }');
-    expect(body.variables).toEqual({ count: 40, country: 'DE', start: 0 });
+    expect(body.variables).toEqual({ count: 40, country: 'DE', locale: 'de', start: 0 });
+    expect(body.query).toContain('locale: $locale');
   });
 
   it('returns the free games it found', async () => {

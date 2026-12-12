@@ -65,6 +65,12 @@ export function withEpicClaimStatus(
   });
 }
 
+// The popup lists only what can be claimed in Germany: a game a claim tab
+// found behind Epic's region gate never can be, unless it's already owned.
+export function withoutUnavailable(games: FreeGame[]): FreeGame[] {
+  return games.filter((game) => !game.unavailable || game.claimed);
+}
+
 // A stored list of product keys, or none when the value is anything else.
 export function readProductKeys(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((key): key is string => typeof key === "string") : [];
