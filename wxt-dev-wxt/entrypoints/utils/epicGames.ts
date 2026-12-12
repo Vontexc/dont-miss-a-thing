@@ -3,15 +3,17 @@ import {FreeGame} from "@/entrypoints/types/freeGame.ts";
 import {Platforms} from "@/entrypoints/enums/platforms.ts";
 import type {ClaimAttempts} from "@/entrypoints/utils/claimAttempts.ts";
 
-export const EPIC_API_URL = "https://store-site-backend-static-ipv4.ak.epicgames.com/freeGamesPromotions?locale=en-US";
+// German store: German titles, EUR prices and the giveaways offered in Germany.
+export const EPIC_API_URL = "https://store-site-backend-static-ipv4.ak.epicgames.com/freeGamesPromotions?locale=de&country=DE&allowCountries=DE";
 export const EPIC_GAMES_URL =
     "https://store.epicgames.com/";
 // Product pages are built on store.epicgames.com rather than
 // www.epicgames.com/store/...: the www form is a redirect, and Epic bounces
 // some slugs onto /site/... paths that 404 *and* fall outside the Epic content
 // script's match patterns, so the claim tab ends up with no script injected.
-export const EPIC_PRODUCT_BASE = "https://store.epicgames.com/en-US";
-export const EPIC_FREE_GAMES_URL = "https://store.epicgames.com/en-US/free-games";
+// The German store. Claim tabs still get ?lang=en-US (see withEpicEnglishLocale).
+export const EPIC_PRODUCT_BASE = "https://store.epicgames.com/de";
+export const EPIC_FREE_GAMES_URL = "https://store.epicgames.com/de/free-games";
 
 // Product keys ("p/<slug>") of the free games a claim tab confirmed as claimed
 // or already owned. Written by epic.content.ts; read (and pruned to what's

@@ -54,7 +54,7 @@ describe('parseEpicFreeSales', () => {
     expect(game).toEqual({
       title: 'Contractor: The Clean Up Part II',
       platform: Platforms.Epic,
-      link: 'https://store.epicgames.com/en-US/p/contractor-the-clean-up-part-ii-1b1b57',
+      link: 'https://store.epicgames.com/de/p/contractor-the-clean-up-part-ii-1b1b57',
       img: 'https://cdn1.epicgames.com/spt-assets/contractor-wide.png',
       description: 'Take control of a powerful loader and clear construction sites.',
       startDate: '2026-11-17T10:00:00.000Z',
@@ -72,7 +72,7 @@ describe('parseEpicFreeSales', () => {
     });
 
     expect(parseEpicFreeSales(searchAnswer([bundle])).map((game) => game.link))
-        .toEqual(['https://store.epicgames.com/en-US/bundle/some-bundle']);
+        .toEqual(['https://store.epicgames.com/de/bundle/some-bundle']);
   });
 
   // The search returns every offer type at 0: add-ons, "digital extras" ...
@@ -171,7 +171,7 @@ describe('fetchEpicFreeSales', () => {
     const body = JSON.parse(String(init.body));
     expect(body.query).toContain('searchStore(onSale: true, priceRange: "[0, 0]"');
     expect(body.query).toContain('paging { count total }');
-    expect(body.variables).toEqual({ count: 40, country: 'US', start: 0 });
+    expect(body.variables).toEqual({ count: 40, country: 'DE', start: 0 });
   });
 
   it('returns the free games it found', async () => {

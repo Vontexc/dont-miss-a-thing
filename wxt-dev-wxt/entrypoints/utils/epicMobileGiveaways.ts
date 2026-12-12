@@ -35,10 +35,10 @@ const DISCOVER_URL = "https://egs-platform-service.store.epicgames.com/api/v2/pu
 // The shelf holding the week's free games (topicId "mobile-<platform>-free-game").
 const FREE_GAME_MODULE = "freeGame";
 
-// country is required (400 without), and the US answer lists the iOS
-// giveaway too.
+// country is required (400 without). Germany: in the EU, Epic's store runs
+// on iOS too.
 export function epicMobileDiscoverUrl(platform: EpicMobilePlatform): string {
-  const params = new URLSearchParams({ count: "10", country: "US", locale: "en", platform, start: "0", store: "EGS" });
+  const params = new URLSearchParams({ count: "10", country: "DE", locale: "de", platform, start: "0", store: "EGS" });
   return `${DISCOVER_URL}?${params}`;
 }
 

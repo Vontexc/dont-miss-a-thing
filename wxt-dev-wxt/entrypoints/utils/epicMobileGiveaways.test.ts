@@ -88,7 +88,7 @@ describe('parseEpicMobileGiveaways', () => {
       {
         title: 'A Tiny Sticker Tale (Android)',
         platform: Platforms.Epic,
-        link: 'https://store.epicgames.com/en-US/p/a-tiny-sticker-tale-android-7c58b7',
+        link: 'https://store.epicgames.com/de/p/a-tiny-sticker-tale-android-7c58b7',
         img: 'https://cdn1.epicgames.com/a-tiny-sticker-tale-android-7c58b7-wide.png',
         endDate: '2026-12-03T16:00:00.000Z',
         mobilePlatform: 'android',
@@ -96,7 +96,7 @@ describe('parseEpicMobileGiveaways', () => {
       {
         title: 'Firestone – Idle Clicker Online RPG (Android)',
         platform: Platforms.Epic,
-        link: 'https://store.epicgames.com/en-US/p/firestone-online-idle-rpg-android-fb0ce6',
+        link: 'https://store.epicgames.com/de/p/firestone-online-idle-rpg-android-fb0ce6',
         img: 'https://cdn1.epicgames.com/firestone-online-idle-rpg-android-fb0ce6-wide.png',
         mobilePlatform: 'android',
       },
@@ -111,7 +111,7 @@ describe('parseEpicMobileGiveaways', () => {
       'A Tiny Sticker Tale (iOS)',
       'Firestone – Idle Clicker Online RPG (iOS)',
     ]);
-    expect(games[0].link).toBe('https://store.epicgames.com/en-US/p/a-tiny-sticker-tale-ios-3aad92');
+    expect(games[0].link).toBe('https://store.epicgames.com/de/p/a-tiny-sticker-tale-ios-3aad92');
     expect(games.map((game) => game.mobilePlatform)).toEqual(['ios', 'ios']);
   });
 
@@ -197,7 +197,7 @@ describe('fetchEpicMobileGiveaways', () => {
     const url = new URL(epicMobileDiscoverUrl('ios'));
     expect(`${url.origin}${url.pathname}`).toBe('https://egs-platform-service.store.epicgames.com/api/v2/public/discover/home');
     expect(Object.fromEntries(url.searchParams)).toEqual({
-      count: '10', country: 'US', locale: 'en', platform: 'ios', start: '0', store: 'EGS',
+      count: '10', country: 'DE', locale: 'de', platform: 'ios', start: '0', store: 'EGS',
     });
   });
 

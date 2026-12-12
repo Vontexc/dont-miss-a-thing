@@ -31,7 +31,7 @@ describe('formatEpicFreeGame', () => {
     const game = formatEpicFreeGame(el, false);
     expect(game.title).toBe('Test Game');
     expect(game.platform).toBe(Platforms.Epic);
-    expect(game.link).toBe('https://store.epicgames.com/en-US/p/test-game');
+    expect(game.link).toBe('https://store.epicgames.com/de/p/test-game');
     expect(game.img).toBe('https://img/thumb.jpg');
     expect(game.future).toBe(false);
     expect(game.endDate).toBe('2026-01-08T00:00:00.000Z');
@@ -118,7 +118,7 @@ describe('formatEpicFreeGame link building', () => {
       offerMappings: [{ pageSlug: 'cardpocalypse' }],
       categories: [{ path: 'freegames' }, { path: 'games' }],
     } as any;
-    expect(formatEpicFreeGame(el, false).link).toBe('https://store.epicgames.com/en-US/p/cardpocalypse');
+    expect(formatEpicFreeGame(el, false).link).toBe('https://store.epicgames.com/de/p/cardpocalypse');
   });
 
   it('never emits a link with an empty slug', () => {
@@ -177,12 +177,12 @@ describe('epicProductKey', () => {
   // The claim tab only knows where it landed, the background only the link
   // it opened; both must reduce to the same key.
   it('is the same for the link the background builds and the page the tab lands on', () => {
-    expect(epicProductKey('https://store.epicgames.com/en-US/p/home-19212a')).toBe('p/home-19212a');
+    expect(epicProductKey('https://store.epicgames.com/de/p/home-19212a')).toBe('p/home-19212a');
     expect(epicProductKey('https://store.epicgames.com/p/home-19212a?lang=en-US')).toBe('p/home-19212a');
   });
 
   it('keeps bundles apart from products', () => {
-    expect(epicProductKey('https://store.epicgames.com/en-US/bundle/some-bundle')).toBe('bundle/some-bundle');
+    expect(epicProductKey('https://store.epicgames.com/de/bundle/some-bundle')).toBe('bundle/some-bundle');
   });
 
   it('is null for a page that is not one product, e.g. the free-games hub fallback', () => {
@@ -193,15 +193,15 @@ describe('epicProductKey', () => {
 
 describe('forgetEpicClaimAttempt', () => {
   const attempts = {
-    'https://store.epicgames.com/en-US/p/mafia-hotel-eaea4c': '2026-12-04T15:00:57.747Z',
-    'https://store.epicgames.com/en-US/p/strange-antiquities-e37660': '2026-12-04T15:00:57.747Z',
+    'https://store.epicgames.com/de/p/mafia-hotel-eaea4c': '2026-12-04T15:00:57.747Z',
+    'https://store.epicgames.com/de/p/strange-antiquities-e37660': '2026-12-04T15:00:57.747Z',
   };
 
   // The tab knows where it landed (locale dropped, ?lang added), the record
   // the link the background opened.
   it("drops the game of the claim tab's page, and only that one", () => {
     expect(forgetEpicClaimAttempt(attempts, 'https://store.epicgames.com/p/mafia-hotel-eaea4c?lang=en-US')).toEqual({
-      'https://store.epicgames.com/en-US/p/strange-antiquities-e37660': '2026-12-04T15:00:57.747Z',
+      'https://store.epicgames.com/de/p/strange-antiquities-e37660': '2026-12-04T15:00:57.747Z',
     });
     expect(Object.keys(attempts)).toHaveLength(2);
   });
@@ -218,7 +218,7 @@ describe('withEpicClaimStatus', () => {
   // A claim tab records a game as soon as it sees it claimed or "In Library",
   // so this is what the account owns among the current free games.
   it('marks the games a claim tab confirmed, whatever locale the link has', () => {
-    const games = [game('https://store.epicgames.com/en-US/p/flotsam-266287'), game('https://store.epicgames.com/en-US/p/other-game')];
+    const games = [game('https://store.epicgames.com/de/p/flotsam-266287'), game('https://store.epicgames.com/de/p/other-game')];
 
     const marked = withEpicClaimStatus(games, ['p/flotsam-266287']);
 
@@ -229,9 +229,9 @@ describe('withEpicClaimStatus', () => {
   // #103, #106: a claim tab found Epic's region gate. A confirmed claim wins.
   it('marks the games a claim tab found unavailable in the region, unless confirmed claimed', () => {
     const games = [
-      game('https://store.epicgames.com/en-US/p/pinlody-midnight-gold-0befd9'),
-      game('https://store.epicgames.com/en-US/p/flotsam-266287'),
-      game('https://store.epicgames.com/en-US/p/other-game'),
+      game('https://store.epicgames.com/de/p/pinlody-midnight-gold-0befd9'),
+      game('https://store.epicgames.com/de/p/flotsam-266287'),
+      game('https://store.epicgames.com/de/p/other-game'),
     ];
 
     const marked = withEpicClaimStatus(games, ['p/flotsam-266287'], ['p/pinlody-midnight-gold-0befd9', 'p/flotsam-266287']);
@@ -240,17 +240,17 @@ describe('withEpicClaimStatus', () => {
   });
 
   it('leaves the list alone when nothing was confirmed', () => {
-    const games = [game('https://store.epicgames.com/en-US/p/flotsam-266287')];
+    const games = [game('https://store.epicgames.com/de/p/flotsam-266287')];
     expect(withEpicClaimStatus(games, [])).toEqual(games);
   });
 });
 
 describe('mergeEpicGames', () => {
   const game = (title: string, link: string) => ({ title, link, img: '', platform: Platforms.Epic });
-  const curated = [game('Bread and Fred', 'https://store.epicgames.com/en-US/p/bread-and-fred-1db362')];
+  const curated = [game('Bread and Fred', 'https://store.epicgames.com/de/p/bread-and-fred-1db362')];
 
   it('adds the games the curated list lacks after it', () => {
-    const contractor = game('Contractor', 'https://store.epicgames.com/en-US/p/contractor-the-clean-up-part-ii-1b1b57');
+    const contractor = game('Contractor', 'https://store.epicgames.com/de/p/contractor-the-clean-up-part-ii-1b1b57');
 
     expect(mergeEpicGames(curated, [contractor])).toEqual([...curated, contractor]);
   });
@@ -258,13 +258,13 @@ describe('mergeEpicGames', () => {
   // Bread and Fred was in both this week: the curated entry has Epic's own
   // giveaway dates and description.
   it("keeps the curated entry of a game found in both", () => {
-    const fromSearch = game('Bread and Fred (search)', 'https://store.epicgames.com/en-US/p/bread-and-fred-1db362?x=1');
+    const fromSearch = game('Bread and Fred (search)', 'https://store.epicgames.com/de/p/bread-and-fred-1db362?x=1');
 
     expect(mergeEpicGames(curated, [fromSearch])).toEqual(curated);
   });
 
   it('lists a game found twice outside the curated list once', () => {
-    const twice = game('Contractor', 'https://store.epicgames.com/en-US/p/contractor');
+    const twice = game('Contractor', 'https://store.epicgames.com/de/p/contractor');
 
     expect(mergeEpicGames([], [twice, { ...twice }])).toEqual([twice]);
   });
@@ -272,16 +272,16 @@ describe('mergeEpicGames', () => {
   it('keeps distinct games that have no product page, by link', () => {
     const hub = game('No slug', 'https://store.epicgames.com/en-US/free-games');
 
-    expect(mergeEpicGames([hub], [game('Other', 'https://store.epicgames.com/en-US/p/other')])).toHaveLength(2);
+    expect(mergeEpicGames([hub], [game('Other', 'https://store.epicgames.com/de/p/other')])).toHaveLength(2);
     expect(mergeEpicGames([hub], [{ ...hub }])).toEqual([hub]);
   });
 });
 
 describe('isEpicIosGiveaway', () => {
   const listed = [
-    { title: 'A Tiny Sticker Tale (iOS)', link: 'https://store.epicgames.com/en-US/p/a-tiny-sticker-tale-ios-3aad92', img: '', platform: Platforms.Epic, mobilePlatform: 'ios' as const },
-    { title: 'A Tiny Sticker Tale (Android)', link: 'https://store.epicgames.com/en-US/p/a-tiny-sticker-tale-android-7c58b7', img: '', platform: Platforms.Epic, mobilePlatform: 'android' as const },
-    { title: 'Bread and Fred', link: 'https://store.epicgames.com/en-US/p/bread-and-fred-1db362', img: '', platform: Platforms.Epic },
+    { title: 'A Tiny Sticker Tale (iOS)', link: 'https://store.epicgames.com/de/p/a-tiny-sticker-tale-ios-3aad92', img: '', platform: Platforms.Epic, mobilePlatform: 'ios' as const },
+    { title: 'A Tiny Sticker Tale (Android)', link: 'https://store.epicgames.com/de/p/a-tiny-sticker-tale-android-7c58b7', img: '', platform: Platforms.Epic, mobilePlatform: 'android' as const },
+    { title: 'Bread and Fred', link: 'https://store.epicgames.com/de/p/bread-and-fred-1db362', img: '', platform: Platforms.Epic },
   ];
 
   // The claim tab's own address: locale dropped, ?lang added.

@@ -650,7 +650,7 @@ describe('found-issue fixes', () => {
     runner.sendMessageWithRetry = async () => undefined;
 
     try {
-      expect(await runner.openTabAndSendActionToContent('https://store.epicgames.com/en-US/p/a', 'claimGames')).toBe(9);
+      expect(await runner.openTabAndSendActionToContent('https://store.epicgames.com/de/p/a', 'claimGames')).toBe(9);
     } finally {
       create.mockRestore();
     }
@@ -1027,8 +1027,8 @@ describe('claimGames resilience', () => {
     runner.setBadgeText = async () => {};
 
     await runner.claimGames([
-      { title: 'A', platform: Platforms.Epic, link: 'https://store.epicgames.com/en-US/p/a' },
-      { title: 'B', platform: Platforms.Epic, link: 'https://store.epicgames.com/en-US/p/b' },
+      { title: 'A', platform: Platforms.Epic, link: 'https://store.epicgames.com/de/p/a' },
+      { title: 'B', platform: Platforms.Epic, link: 'https://store.epicgames.com/de/p/b' },
     ] as any);
 
     expect(opened).toHaveLength(2);
@@ -1072,8 +1072,8 @@ describe('claimGames resilience', () => {
     };
 
     await runner.claimGames([
-      { title: 'A', platform: Platforms.Epic, link: 'https://store.epicgames.com/en-US/p/a' },
-      { title: 'B', platform: Platforms.Epic, link: 'https://store.epicgames.com/en-US/p/b' },
+      { title: 'A', platform: Platforms.Epic, link: 'https://store.epicgames.com/de/p/a' },
+      { title: 'B', platform: Platforms.Epic, link: 'https://store.epicgames.com/de/p/b' },
     ] as any);
 
     expect(opened).toHaveLength(2);
@@ -1193,7 +1193,7 @@ describe('Steam ownership', () => {
 // to every scheduled run; only "Claim now", which clears the lists, retried.
 describe('the toolbar badge after a run', () => {
   const epicGame = (slug: string) =>
-    ({ title: slug, platform: Platforms.Epic, link: `https://store.epicgames.com/en-US/p/${slug}`, img: '' });
+    ({ title: slug, platform: Platforms.Epic, link: `https://store.epicgames.com/de/p/${slug}`, img: '' });
 
   beforeEach(() => {
     fakeBrowser.reset();
@@ -1302,7 +1302,7 @@ describe('the toolbar badge after a run', () => {
   it('shows "!" at once when a claim tab finds Epic signed out', async () => {
     const { runner, badges } = badgeRecorder();
 
-    await runner.handleMessage({ target: 'background', action: 'epicClaimSignedOut' }, { url: 'https://store.epicgames.com/en-US/p/a' });
+    await runner.handleMessage({ target: 'background', action: 'epicClaimSignedOut' }, { url: 'https://store.epicgames.com/de/p/a' });
 
     expect(badges).toEqual(['!']);
     expect(await getStorageItem('epicLoggedIn')).toBe(false);
@@ -1745,7 +1745,7 @@ function epicPromotions(...slugs: string[]) {
   return respondWith(200, JSON.stringify({ data: { Catalog: { searchStore: { elements } } } }));
 }
 
-const epicLink = (slug: string) => `https://store.epicgames.com/en-US/p/${slug}`;
+const epicLink = (slug: string) => `https://store.epicgames.com/de/p/${slug}`;
 
 // Holds the first read of one storage key (a run's read before its write) for
 // a moment, long enough for a claim tab's report to be handled in between
@@ -2036,7 +2036,7 @@ describe('Epic claims, one at a time', () => {
 
     await runner.claimGames([epicGame('a'), epicGame('b'), epicGame('c')]);
 
-    expect(opened.map((tab) => new URL(tab.url).pathname)).toEqual(['/en-US/p/a', '/en-US/p/b', '/en-US/p/c']);
+    expect(opened.map((tab) => new URL(tab.url).pathname)).toEqual(['/de/p/a', '/de/p/b', '/de/p/c']);
     for (let i = 1; i < opened.length; i++) {
       const pause = opened[i].at - (opened[i - 1].at + 5 * MINUTE);
       expect(pause).toBeGreaterThanOrEqual(30_000);
@@ -2065,7 +2065,7 @@ describe('Epic claims, one at a time', () => {
     expect(pause).toBeGreaterThanOrEqual(30_000);
     expect(pause).toBeLessThanOrEqual(90_000);
     expect(await logTexts()).toContain(
-      'Epic Games claim store.epicgames.com/en-US/p/a: tab still open after 12 minutes, so the next claim goes on'
+      'Epic Games claim store.epicgames.com/de/p/a: tab still open after 12 minutes, so the next claim goes on'
     );
   });
 
@@ -3178,8 +3178,8 @@ describe('store health', () => {
       await this.recordStoreOk(Platforms.Epic);
       await this.recordStoreFailure(Platforms.Steam, new NetworkError('Failed to fetch'));
       await this.claimGames([
-        { title: 'A', platform: Platforms.Epic, link: 'https://store.epicgames.com/en-US/p/a', img: '' },
-        { title: 'B', platform: Platforms.Epic, link: 'https://store.epicgames.com/en-US/p/b', img: '' },
+        { title: 'A', platform: Platforms.Epic, link: 'https://store.epicgames.com/de/p/a', img: '' },
+        { title: 'B', platform: Platforms.Epic, link: 'https://store.epicgames.com/de/p/b', img: '' },
       ]);
     };
 
@@ -3196,10 +3196,10 @@ describe('store health', () => {
     runner.waitForTabToLoad = async () => {};
     runner.sendMessageWithRetry = async () => { throw new Error('Could not establish connection. Receiving end does not exist.'); };
 
-    await expect(runner.openTabAndSendActionToContent('https://store.epicgames.com/en-US/p/game?lang=en-US', 'claimGames')).rejects.toThrow();
+    await expect(runner.openTabAndSendActionToContent('https://store.epicgames.com/de/p/game?lang=en-US', 'claimGames')).rejects.toThrow();
 
     expect((await readActivityLog()).at(-1)?.text).toBe(
-      'claimGames tab for store.epicgames.com/en-US/p/game got no answer; it was on www.epicgames.com/id/login ' +
+      'claimGames tab for store.epicgames.com/de/p/game got no answer; it was on www.epicgames.com/id/login ' +
       '(Could not establish connection. Receiving end does not exist.)'
     );
   });
@@ -3664,7 +3664,7 @@ describe('claiming one listed game', () => {
 
     expect(claimed).toEqual([[epicLink('sker-ritual-aac702')]]);
     expect(await getStorageItem('epicClaimAttempts')).toEqual({ [epicLink('sker-ritual-aac702')]: '2026-12-10T10:00:00.000Z' });
-    expect((await readActivityLog()).at(-1)?.text).toBe('Epic Games: claiming store.epicgames.com/en-US/p/sker-ritual-aac702, picked in the popup');
+    expect((await readActivityLog()).at(-1)?.text).toBe('Epic Games: claiming store.epicgames.com/de/p/sker-ritual-aac702, picked in the popup');
   });
 
   it('claims a game tried less than a day ago, keeping the other attempts', async () => {
@@ -3758,7 +3758,7 @@ describe('claiming one listed game', () => {
     await setStorageItem('epicGames', [epicGame('home-19212a')]);
     const { runner, claimed } = pickRunner();
 
-    await pick(runner, Platforms.Epic, 'https://store.epicgames.com/en-US/p/something-else');
+    await pick(runner, Platforms.Epic, 'https://store.epicgames.com/de/p/something-else');
     await pick(runner, Platforms.Steam, epicLink('home-19212a'));
 
     expect(claimed).toEqual([]);
