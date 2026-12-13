@@ -11,7 +11,7 @@ Stand / Last updated: 2026-12-13
 - **Keine Weitergabe:** Es gibt keinen Server des Entwicklers, keine Analyse, kein Tracking, keine Werbung. Daten werden nicht verkauft und nicht weitergegeben.
 - **Diagnose:** Der Knopf „Diagnose kopieren“ kopiert Diagnose-Infos nur in deine Zwischenablage. Ob du sie irgendwo einfügst, entscheidest du selbst.
 - **Löschen:** Wenn du die Erweiterung entfernst, löscht Chrome alle gespeicherten Daten.
-- **Kontakt:** über GitHub: https://github.com/Vontexc/dont-miss-a-thing
+- **Kontakt:** über GitHub: https://github.com/Vontexc/dont-miss-a-thing/issues
 
 ## English
 
@@ -22,4 +22,4 @@ Stand / Last updated: 2026-12-13
 - **No sharing:** there is no developer server, no analytics, no tracking, no ads. Data is never sold or shared.
 - **Diagnostics:** the "copy diagnostics" button only copies diagnostic info to your clipboard. Whether you paste it anywhere is up to you.
 - **Deletion:** removing the extension makes Chrome delete all stored data.
-- **Contact:** via GitHub: https://github.com/Vontexc/dont-miss-a-thing
+- **Contact:** via GitHub: https://github.com/Vontexc/dont-miss-a-thing/issues

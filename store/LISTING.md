@@ -67,7 +67,7 @@ Based on "Free Game Claimer for Steam & Epic" by spin311.
 **Screenshots:** `screenshot-1-1280x800.png`, `screenshot-2-1280x800.png`
 **Kleine Werbekachel (440×280):** `promo-small-440x280.png`
 **Website (optional):** https://github.com/Vontexc/dont-miss-a-thing
-**Support-URL (optional):** https://github.com/Vontexc/dont-miss-a-thing
+**Support-URL (optional):** https://github.com/Vontexc/dont-miss-a-thing/issues
 
 ---
 
